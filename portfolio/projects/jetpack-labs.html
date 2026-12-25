@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jetpack Labs | Michelle Zheng</title>
+  <meta name="description" content="Bottom-up sizing of a 458 kg GEO life-extension pod and a screen of every tracked GEO satellite." />
+  <meta property="og:title" content="Jetpack Labs | Michelle Zheng" />
+  <meta property="og:description" content="Bottom-up sizing of a 458 kg GEO life-extension pod and a screen of every tracked GEO satellite." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1426'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='14' text-anchor='middle' fill='%23FFFFFF'%3EMZ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/case-ascent.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="case-header">
+    <div class="container-article case-header-inner">
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <a href="../index.html#work" class="case-back-btn">&larr; Selected Work</a>
+        <span class="case-breadcrumb-tag">04 / 06</span>
+      </div>
+      <nav class="case-jump-links" aria-label="Sections on this page">
+        <a href="#jp-overview" class="case-jump-link">Overview</a>
+        <a href="#jp-requirements" class="case-jump-link">Requirements</a>
+        <a href="#jp-deep-dive" class="case-jump-link">Technical Deep-Dive</a>
+        <a href="#jp-explorer" class="case-jump-link">Customer Screening</a>
+        <a href="#jp-results" class="case-jump-link">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container-article">
+        <span class="case-kicker">Stanford AA 261 &middot; Startup venture project</span>
+        <h1 class="case-title">Jetpack Labs: Satellite Life-Extension Pod</h1>
+
+        <div class="tldr">
+          <div class="tldr-row"><span class="tldr-label">The project</span><p class="tldr-text">A satellite-servicing startup founded in AA 261 and pitched to an investor at N47 as the final exam: a propulsion pod that docks to geostationary satellites running out of fuel.</p></div>
+          <div class="tldr-row"><span class="tldr-label">My role</span><p class="tldr-text">Sized the 458 kg servicing pod from requirements and off-the-shelf parts, built the GEO target explorer, and presented the long-term market and docking sequence.</p></div>
+          <div class="tldr-row"><span class="tldr-label">Result</span><p class="tldr-text">189 of the 568 tracked objects in geostationary orbit pass every customer check. Delivered a $10M seed pitch in December 2026.</p></div>
+        </div>
+
+        <div class="case-cta-row">
+          <a class="btn-primary" href="../explorer/geo-target-explorer.html" target="_blank" rel="noopener">Try the GEO Target Explorer &#8599;</a>
+          <a class="btn-outline" href="../explorer/satellites-we-can-save.html" target="_blank" rel="noopener">Pitch Version &#8599;</a>
+        </div>
+
+        <figure class="figure-block">
+          <div class="figure-frame fit-dark">
+            <img src="../images/jetpack-explorer.jpg" alt="Rendering of the Jetpack Labs pod docked to a geostationary satellite above Earth" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>FIG 01.</strong> Pitch rendering. The pod grips the client satellite by its launch adapter ring (the ring that originally attached it to its rocket) and steers the combined spacecraft with a single gimbaled XIPS-25 ion thruster on a telescoping boom.
+          </figcaption>
+        </figure>
+
+        <div class="highlight-strip">
+          <div class="highlight-card">
+            <span class="highlight-num">458.4 kg</span>
+            <p class="highlight-desc">Launch mass, 166.6 kg under the 625 kg rideshare limit</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">114.9 kg</span>
+            <p class="highlight-desc">Xenon propellant for 12.85 years of station-keeping on a 3,400 kg satellite</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">189 / 568</span>
+            <p class="highlight-desc">Tracked objects in GEO that pass every customer screening check</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">1.51&times;</span>
+            <p class="highlight-desc">Thruster lifetime margin on total propellant throughput (1.5&times; required)</p>
+          </div>
+        </div>
+
+        <div class="case-meta-grid">
+          <div>
+            <span class="case-meta-label">Role</span>
+            <span class="case-meta-val">Spacecraft Integration &amp; Mission Sizing</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Team</span>
+            <span class="case-meta-val">5 co-founders: L. Brown, R. Finley, M. Hoffman, L. Brodrick, M. Zheng</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Scope</span>
+            <span class="case-meta-val">Requirements, Mass &amp; Propellant Budgets, Propulsion Trades, Customer Screening</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Status</span>
+            <span class="case-meta-val">Completed &middot; $10M seed pitch to N47, December 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="jp-overview" data-nav="Overview">
+      <div class="container-article">
+        <span class="case-section-eyebrow">01 / Context</span>
+        <h2 class="case-section-title">The Startup and the Problem</h2>
+
+        <div class="two-col-split">
+          <div class="prose">
+            <p>
+              AA 261 runs as a startup simulation. Teams of five form a company, build its technical and business case over the quarter, and pitch it to a venture capitalist for seed funding as the final exam. Our pitch asked for a $10M seed round to ground-test the capture clamp and thruster, backed by a pitch deck, a financial model and a technical package supporting the pitch's central claims.
+            </p>
+            <p>
+              The company plan ran in three phases, each funding and proving the next. U.S. Space Force servicing missions pay for development and give the pod flight heritage. That heritage opens commercial GEO life extension, run as an owned fleet of pods sold as a service. The long-term market is servicing orbital data centers, whose compute modules age out in three to five years while their solar arrays and radiators last much longer, making upgrade and module swap cheaper than replacing whole satellites.
+            </p>
+            <p>
+              The near-term problem is fuel. About 25 geostationary communications satellites are retired each year. An estimated 10 to 20 of those retire only because they have used up the propellant they need to hold position (station-keeping), while their payloads still work. A pod that docks to one of these satellites and takes over station-keeping can sell its operator years of additional revenue.
+            </p>
+            <p>
+              The pitch depended on three claims that needed engineering support: that <strong>sellable GEO satellites are running low on fuel today</strong>, that <strong>one electric pod of about 460 kg can hold a 3,400 kg satellite for five-year terms</strong> and serve up to three over its life, and that <strong>real customer satellites fall within the mass one pod can handle</strong>. The technical package answered with a first-order spacecraft design that closes with margin and a screen of every tracked object in GEO using public data.
+            </p>
+          </div>
+
+          <aside class="ownership-box">
+            <h3>My Role</h3>
+            <ul class="clean-list">
+              <li><strong>Spacecraft integration.</strong> Wrote the system requirements and built the mass and propellant (&Delta;v) budgets, sizing the pod across six propulsion configurations against a 625 kg launch limit.</li>
+              <li><strong>GEO Target Explorer.</strong> Built an interactive web tool, backed by public satellite databases (CelesTrak and the UCS Satellite Database), that re-sizes the pod for each propulsion option and re-screens all 568 tracked objects in GEO.</li>
+              <li><strong>Pitch.</strong> Presented the long-term market case for servicing orbital data centers and walked through the product and its docking sequence.</li>
+            </ul>
+            <p class="teammate-credit">
+              <strong>Co-founders.</strong> Ryan Finley (propulsion), LeSean Brown (operations and Space Force relationships), Liam Brodrick (contracts and regulation) and Mac Hoffman (finance).
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="jp-requirements" data-nav="Requirements">
+      <div class="container-article">
+        <span class="case-section-eyebrow">02 / Requirements</span>
+        <h2 class="case-section-title">Key Requirements</h2>
+
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>Requirement</th>
+                <th>What it drives</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>&ge; 9 years of docked service (a 5-year first job plus up to 4 years on a second) to client satellites of 1,500&ndash;3,400 kg</td>
+                <td>Service length, and a 3,400 kg design reference based on a U.S. military communications satellite (WGS)</td>
+              </tr>
+              <tr>
+                <td>Hold the docked pair within &plusmn;0.1&deg; of its assigned longitude and below 0.1&deg; of north&ndash;south drift (inclination)</td>
+                <td>International Telecommunication Union (ITU) orbital slot rules; the inclination limit alone costs about 50 m/s of &Delta;v per year</td>
+              </tr>
+              <tr>
+                <td>Fueled (wet) mass &le; 625 kg</td>
+                <td>700 kg limit for a rideshare launch slot, with margin</td>
+              </tr>
+              <tr>
+                <td>&ge; 60 m/s per year of station-keeping &Delta;v</td>
+                <td>~50 m/s inclination + ~10 m/s longitude</td>
+              </tr>
+              <tr>
+                <td>Design life &ge; 10 years (14-year goal)</td>
+                <td>Caps any single client job at 10 years</td>
+              </tr>
+              <tr>
+                <td>Thruster qualified for 1.5&times; the total impulse the mission uses</td>
+                <td>Upper limit on how much xenon one thruster can usefully burn</td>
+              </tr>
+              <tr>
+                <td>Dock to satellites that were never designed for servicing, without modifying them</td>
+                <td>Which satellites can be customers at all</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="jp-deep-dive" data-nav="Technical Deep-Dive">
+      <div class="container-article">
+        <span class="case-section-eyebrow">03 / Spacecraft Sizing</span>
+        <h2 class="case-section-title">Technical Deep-Dive</h2>
+
+        <div class="deep-tabs" role="tablist" aria-label="Technical deep-dive">
+          <button type="button" class="deep-tab-btn active" role="tab" aria-selected="true" data-deep-tab="mass">1. Mass Budget</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="dv">2. &Delta;v &amp; Propellant</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="trades">3. Propulsion Trades</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="capture">4. Capture System</button>
+        </div>
+
+        <!-- TAB 1: MASS -->
+        <div class="deep-panel active" id="deep-mass" role="tabpanel">
+          <div class="prose" style="margin-bottom:20px;">
+            <p>
+              Every function maps to a real, purchasable component, and the masses are summed bottom-up. The pod comes to <strong>274.8 kg dry</strong> as a best estimate and <strong>343.5 kg</strong> with a 25% growth allowance, which is the value every later calculation uses.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="eng-table">
+              <thead>
+                <tr>
+                  <th>Subsystem</th>
+                  <th>Main items</th>
+                  <th>Best est. (kg)</th>
+                  <th>w/ growth (kg)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Propulsion</td><td>XIPS-25 thruster, XPC power processor, xenon tank &amp; feed, boom &amp; gimbal</td><td class="num-cell">72.9</td><td class="num-cell">82.9</td></tr>
+                <tr><td>Power</td><td>Two Redwire roll-out solar array (ROSA) wings, array drives, EaglePicher batteries, Terma power control unit</td><td class="num-cell">56.9</td><td class="num-cell">66.0</td></tr>
+                <tr><td>Attitude &amp; navigation</td><td>3&times; Blue Canyon RW8, 2 star trackers, sun sensors, RVS3000-3D lidar, cameras</td><td class="num-cell">30.1</td><td class="num-cell">31.5</td></tr>
+                <tr><td>Mechanisms</td><td>Electroadhesive capture pads, backup release</td><td class="num-cell">20.0</td><td class="num-cell">26.0</td></tr>
+                <tr><td>Thermal</td><td>Radiators, insulation, heaters</td><td class="num-cell">10.0</td><td class="num-cell">12.0</td></tr>
+                <tr><td>Avionics &amp; comms</td><td>BAE RAD750, L3Harris CXS-2000/C S-band transponder, antennas</td><td class="num-cell">8.0</td><td class="num-cell">9.2</td></tr>
+                <tr><td>Structure, harness, fasteners</td><td>20%, 6% and 2% of dry mass</td><td class="num-cell">77.0</td><td class="num-cell">93.4</td></tr>
+                <tr class="governing-row"><td>Dry mass</td><td>+25% system growth &rarr; 343.5 kg</td><td class="num-cell">274.8</td><td class="num-cell">320.9</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sub-grid-2" style="margin-bottom:0;">
+            <div class="info-card">
+              <h4>Power Sizing</h4>
+              <p style="font-size:0.9rem; color:var(--ink-muted);">Arrays supply <span class="stat-inline">2.77 kW</span> at end of life: 2.2 kW to the thruster through a 91%-efficient power processor plus about 350 W of other loads. That requires about 28 kg of solar array at 110 W/kg.</p>
+            </div>
+            <div class="info-card">
+              <h4>Least Certain Items</h4>
+              <p style="font-size:0.9rem; color:var(--ink-muted);">The 22 kg boom has no public analog, and the 18 kg capture system is a placeholder. Together with structure, harness and fasteners they make up 117 of the 274.8 kg, which is why the design carries a growth allowance.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: DV -->
+        <div class="deep-panel" id="deep-dv" role="tabpanel">
+          <div class="prose" style="margin-bottom:8px;">
+            <p>
+              &Delta;v is the change in velocity each maneuver requires, which sets how much propellant it consumes. The mission is written as a sequence of phases from rideshare drop-off to disposal, and the rocket equation is run <em>backward</em> from the end-of-mission mass. Each phase carries a 10% &Delta;v margin. Docked phases also move the client's mass and lose some thrust to the boom's ~20&deg; angle.
+            </p>
+          </div>
+          <div class="equation-strip">
+            <div class="eq-box">
+              <span class="eq-label">Backward Rocket Equation</span>
+              <span class="eq-formula">m<sub>before</sub> = m<sub>after</sub>&middot;exp(&Delta;v<sub>eff</sub> / I<sub>sp</sub>g<sub>0</sub>)</span>
+            </div>
+            <div class="eq-box">
+              <span class="eq-label">Docked Phase</span>
+              <span class="eq-formula">&Delta;v<sub>eff</sub> = 1.10&middot;&Delta;v / cos 20&deg;</span>
+            </div>
+            <div class="eq-box">
+              <span class="eq-label">Inclination Recovery</span>
+              <span class="eq-formula">&Delta;v &asymp; 3,074.7 m/s &middot; &Delta;i</span>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--ink-muted); margin:-12px 0 20px;">I<sub>sp</sub> = thruster specific impulse; g<sub>0</sub> = 9.81 m/s&sup2;; &Delta;i = inclination change in radians; 3,074.7 m/s is orbital velocity in GEO.</p>
+          <div class="table-wrap">
+            <table class="eng-table">
+              <thead>
+                <tr>
+                  <th>Phase</th>
+                  <th>&Delta;v / event (m/s)</th>
+                  <th>Events</th>
+                  <th>Xenon (kg)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Descend from rideshare drop-off, 500 km above GEO</td><td class="num-cell">18.1</td><td>1</td><td class="num-cell">0.3</td></tr>
+                <tr><td>Drift 90&deg; to first client (30 days)</td><td class="num-cell">17.0</td><td>1</td><td class="num-cell">0.3</td></tr>
+                <tr><td>Long- and short-range approach and capture</td><td class="num-cell">2.0 + 3.0</td><td>2 attempts / client</td><td class="num-cell">0.5</td></tr>
+                <tr class="governing-row"><td>Station-keeping (docked)</td><td class="num-cell">60 / yr</td><td>5 + 5 + 2.85 yr</td><td class="num-cell">103.0</td></tr>
+                <tr><td>Repositioning reserve (docked)</td><td class="num-cell">10.0</td><td>1 / job</td><td class="num-cell">3.9</td></tr>
+                <tr><td>Raise client 300 km to a disposal orbit (docked)</td><td class="num-cell">10.9</td><td>1 / client</td><td class="num-cell">4.3</td></tr>
+                <tr><td>Return to GEO + drift 180&deg; to next client</td><td class="num-cell">10.9 + 17.0</td><td>1 / client change</td><td class="num-cell">0.6</td></tr>
+                <tr><td>Total + 2.0 kg residual</td><td></td><td></td><td class="num-cell">114.9</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-callout">
+            <strong>Thruster life.</strong> The mission uses 3.77 MN&middot;s of total impulse; 1.5&times; that is 5.65 MN&middot;s against ~5.67 MN&middot;s estimated from the XIPS-25 life test's 170 kg xenon throughput, a margin of 1.51. On firing hours the margin is thinner (13,240 h vs. 16,250 h, 1.23). Both need vendor confirmation for this duty cycle.
+          </p>
+        </div>
+
+        <!-- TAB 3: TRADES -->
+        <div class="deep-panel" id="deep-trades" role="tabpanel">
+          <div class="sub-grid-2">
+            <div>
+              <span class="case-meta-label" style="margin-bottom:10px;">Key Design Decisions</span>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead><tr><th>Decision</th><th>Choice &amp; why</th></tr></thead>
+                  <tbody>
+                    <tr><td>Thruster</td><td>XIPS-25 gridded ion thruster over the XR-5 Hall thruster: a 458 kg pod vs. 563 kg, and station-keeping does not need the extra thrust</td></tr>
+                    <tr><td>Thruster count</td><td>One: saves ~34 kg and ~$1M per pod; failure accepted as a risk</td></tr>
+                    <tr><td>Capture</td><td>Electrostatic grip pads (electroadhesion) for first contact plus a mechanical ring clamp for the long-term hold, chosen over a probe inserted into the client's engine nozzle; provisional until capture loads are validated</td></tr>
+                    <tr><td>Xenon load</td><td>12.85 yr instead of 9: optional third client for ~35 kg more launch mass</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <span class="case-meta-label" style="margin-bottom:10px;">Propulsion Options (pod re-sized for each)</span>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead><tr><th>Configuration</th><th>Launch (kg)</th><th>Xenon (kg)</th><th>Life margin</th></tr></thead>
+                  <tbody>
+                    <tr class="governing-row"><td>XIPS-25, extended xenon (baseline)</td><td class="num-cell">458.4</td><td class="num-cell">114.9</td><td class="num-cell">1.51</td></tr>
+                    <tr><td>XIPS-25, 9 yr only</td><td class="num-cell">423.9</td><td class="num-cell">80.4</td><td class="num-cell">2.17</td></tr>
+                    <tr><td>Two XIPS-25</td><td class="num-cell">511.3</td><td class="num-cell">133.8</td><td class="num-cell">2.58</td></tr>
+                    <tr><td>XR-5, extended xenon</td><td class="num-cell">562.8</td><td class="num-cell">201.5</td><td class="num-cell">2.27</td></tr>
+                    <tr><td>XR-5, 9 yr only</td><td class="num-cell">501.3</td><td class="num-cell">140.0</td><td class="num-cell">3.28</td></tr>
+                    <tr><td>Two XR-5 <em>(exceeds 625 kg)</em></td><td class="num-cell">630.5</td><td class="num-cell">235.2</td><td class="num-cell">3.88</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CAPTURE -->
+        <div class="deep-panel" id="deep-capture" role="tabpanel">
+          <div class="prose" style="margin-bottom:16px;">
+            <p>
+              The team's capture prototype grips the client by its launch adapter ring. Electrostatic pads make the first soft contact, then an 8-jaw mechanical clamp locks onto the ring and holds with no power, and the pads switch off. The design was checked with a 2D capture simulation (24 passing regression tests), CAD and a hand calculation of the joint's holding strength.
+            </p>
+          </div>
+          <span class="case-meta-label">7-Step Capture Sequence</span>
+          <div class="load-path-grid">
+            <div class="load-step"><span class="load-step-num">01</span><div class="load-step-text">Deploy 3.0 m telescoping boom</div></div>
+            <div class="load-step"><span class="load-step-num">02</span><div class="load-step-text">Approach at 15 mm/s, charge pads</div></div>
+            <div class="load-step"><span class="load-step-num">03</span><div class="load-step-text">8 pads grip the ring at 4 kV</div></div>
+            <div class="load-step"><span class="load-step-num">04</span><div class="load-step-text">Align to within 1 mm and 0.1&deg;</div></div>
+            <div class="load-step"><span class="load-step-num">05</span><div class="load-step-text">Retract ring into docking collar</div></div>
+            <div class="load-step"><span class="load-step-num">06</span><div class="load-step-text">8 jaws self-lock at ~3.4 kN preload</div></div>
+            <div class="load-step"><span class="load-step-num">07</span><div class="load-step-text">Hard docked; pads switch off</div></div>
+          </div>
+          <div class="sub-grid-2">
+            <div>
+              <span class="case-meta-label" style="margin-bottom:10px;">Joint Holding Strength, 3.6 t Client (2&times; dynamic load factor)</span>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead><tr><th>Thruster firing</th><th>Pads only, FoS</th><th>Clamp, FoS</th></tr></thead>
+                  <tbody>
+                    <tr><td>Electric, 0.3 N sideways</td><td class="num-cell">49</td><td class="num-cell">&ndash;</td></tr>
+                    <tr><td>22 N engine pulling</td><td class="num-cell">2.6</td><td class="num-cell">72</td></tr>
+                    <tr class="governing-row"><td>100 N engine pulling</td><td class="num-cell">0.6</td><td class="num-cell">16</td></tr>
+                    <tr><td>440 N engine pulling</td><td class="num-cell">0.1</td><td class="num-cell">3.6</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="info-card">
+              <h4>Simulation Results</h4>
+              <ul class="clean-list" style="margin-bottom:0;">
+                <li>Docks clients of <strong>0.5&ndash;5.1 t</strong> on the two most common ring sizes (937 and 1,194 mm), used on about 76% of recorded launches</li>
+                <li>Docks with client rotation up to 1&deg;/s and misalignment up to 10 mm (pad factor of safety 2.2)</li>
+                <li>The joint is far stiffer clamped (~20 Hz) than on pads alone (~0.8 Hz)</li>
+                <li>Holding on pads alone for 5 years would need a high-voltage supply with a 4.4-million-hour mean time between failures; the clamp needs no power</li>
+              </ul>
+            </div>
+          </div>
+          <div class="figure-grid-2">
+            <figure class="figure-block">
+              <div class="figure-frame fit-contain">
+                <img src="../images/jetpack-clamp-cad.jpg" alt="CAD of the capture head, docking collar and 8-jaw clamp on a 1,194 mm ring" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>FIG 02.</strong> Capture head, docking collar, scroll ring and jaws on the 1,194 mm ring.</figcaption>
+            </figure>
+            <figure class="figure-block">
+              <div class="figure-frame fit-dark">
+                <img src="../images/jetpack-clamp-render.jpg" alt="Rendering of the clamp closing on a client satellite's adapter ring" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>FIG 03.</strong> Clamp step from the pitch animation, with the jaws closing on the ring's 15&deg; taper.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="jp-explorer" data-nav="Customer Screening">
+      <div class="container-article">
+        <span class="case-section-eyebrow">04 / Finding Real Customers</span>
+        <h2 class="case-section-title">GEO Target Explorer</h2>
+
+        <div class="two-col-split">
+          <div class="prose">
+            <p>
+              The explorer runs the propellant model on every object in the public CelesTrak orbit catalog near GEO (568 as of Nov 12, 2026). For each satellite it uses that satellite's own mass, inclination and launch interface to ask whether the pod could serve it and for how many years. Masses, owners and design lives come from the UCS Satellite Database, with 17 gaps filled from Gunter's Space Page and similar sources.
+            </p>
+            <p>
+              Fuel state is not public, so low fuel is inferred from two signs: inclination above 0.15&deg;, which means the operator has stopped correcting north&ndash;south drift (98 satellites), or a design life ending within 3 years (91). For 168 of the 189 candidates, the length of a single job is limited by the pod's 10-year electronics life rather than its xenon supply.
+            </p>
+            <p>
+              The explorer comes in two versions: an <strong>engineering</strong> one that re-sizes the pod for each propulsion option and re-screens everything, and a <strong>pitch</strong> one that adds per-satellite fuel, revenue and contract-value estimates for a non-technical audience.
+            </p>
+            <div class="link-row">
+              <a class="btn-primary" href="../explorer/geo-target-explorer.html" target="_blank" rel="noopener">Engineering Explorer &#8599;</a>
+              <a class="btn-outline" href="../explorer/satellites-we-can-save.html" target="_blank" rel="noopener">Pitch Version &#8599;</a>
+            </div>
+          </div>
+
+          <div class="funnel-box" style="margin:0;">
+            <span class="funnel-title">GEO Target Screening Funnel</span>
+            <div class="funnel-row"><span>Tracked near GEO</span><div class="funnel-track"><div class="funnel-fill" style="width:100%"></div></div><span class="funnel-count">568</span></div>
+            <div class="funnel-row"><span>Operational</span><div class="funnel-track"><div class="funnel-fill" style="width:91.7%"></div></div><span class="funnel-count">521</span></div>
+            <div class="funnel-row"><span>Sellable (no export or ownership barriers)</span><div class="funnel-track"><div class="funnel-fill" style="width:65.7%"></div></div><span class="funnel-count">373</span></div>
+            <div class="funnel-row"><span>Ring fits the clamp, not spinning</span><div class="funnel-track"><div class="funnel-fill" style="width:54%"></div></div><span class="funnel-count">307</span></div>
+            <div class="funnel-row"><span>Signs of low fuel</span><div class="funnel-track"><div class="funnel-fill" style="width:33.3%"></div></div><span class="funnel-count">189</span></div>
+            <p class="funnel-note">All 189 can take a 5-year job. As a sanity check, the screen independently flagged Intelsat 10-02, which Northrop Grumman's MEV-2 servicing spacecraft is already extending.</p>
+          </div>
+        </div>
+
+        <div class="highlight-strip" style="margin-top:32px;">
+          <div class="highlight-card">
+            <span class="highlight-num">2,610 kg</span>
+            <p class="highlight-desc">Median end-of-life mass of screened satellites; 90% are under 3,550 kg</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">119</span>
+            <p class="highlight-desc">Satellites likely to run low on fuel in 2031&ndash;2040, about 12 a year</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">174</span>
+            <p class="highlight-desc">Targets after excluding satellites over 25 years old: 118 commercial, 56 U.S. government</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">209 m/s</span>
+            <p class="highlight-desc">&Delta;v to bring the median drifting satellite (4.2&deg; inclination) back on station</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-blush" id="jp-results" data-nav="Results">
+      <div class="container-article">
+        <span class="case-section-eyebrow">05 / Results</span>
+        <h2 class="case-section-title">Results &amp; Takeaways</h2>
+
+        <div class="challenges-grid">
+          <article class="challenge-card">
+            <span class="challenge-num">01</span>
+            <h3>What the Analysis Showed</h3>
+            <p>The pod closed at 458 kg with 167 kg of launch margin, 189 real satellites passed every screening check, and nine in ten screened satellites fell under the 3,400 kg design reference. Together these supported the three technical claims the seed pitch depended on.</p>
+          </article>
+
+          <article class="challenge-card">
+            <span class="challenge-num">02</span>
+            <h3>Where the Design Was Least Mature</h3>
+            <p>Capture was the weakest link. Pad adhesion was modeled rather than measured, and the simulation docked reliably only within about 10 mm and 1&ndash;2&deg; of alignment, short of the 5 cm and 5&deg; requirement. Ground tests of the pads and clamp became the first technical milestones in the seed-round plan.</p>
+          </article>
+
+          <article class="challenge-card">
+            <span class="challenge-num">03</span>
+            <h3>Linking Design to Market</h3>
+            <p>Connecting the sizing model to the satellite screen showed how each propulsion option changed the number of serviceable satellites, so the configuration trade could be argued on both engineering and business grounds in the pitch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="case-bottom-bar">
+    <div class="container-article case-bottom-inner">
+      <a class="case-nav-action" href="grass.html">&larr; GRASS Balloon Payload</a>
+      <a class="case-nav-action" href="../index.html#work">All Work</a>
+      <a class="case-nav-action" href="curling-robot.html">Next: Autonomous Curling Robot &rarr;</a>
+    </div>
+    <p class="footer-copy" style="text-align:center; margin-top:28px;">&copy; <span data-year>2026</span> Michelle Zheng &middot; <a href="mailto:miczheng@stanford.edu">miczheng@stanford.edu</a></p>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/case-ascent.js"></script>
+</body>
+</html>

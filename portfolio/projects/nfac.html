@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFAC Fan Blade Test Fixture | Michelle Zheng</title>
+  <meta name="description" content="Self-standing 2,500 lbf welded steel test fixture for off-hub acceptance testing of NASA Ames NFAC composite fan blades." />
+  <meta property="og:title" content="NFAC Fan Blade Test Fixture | Michelle Zheng" />
+  <meta property="og:description" content="Self-standing 2,500 lbf welded steel test fixture for off-hub acceptance testing of NASA Ames NFAC composite fan blades." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1426'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='14' text-anchor='middle' fill='%23FFFFFF'%3EMZ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/case-ascent.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="case-header">
+    <div class="container-article case-header-inner">
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <a href="../index.html#work" class="case-back-btn">&larr; Selected Work</a>
+        <span class="case-breadcrumb-tag">01 / 06</span>
+      </div>
+      <nav class="case-jump-links" aria-label="Sections on this page">
+        <a href="#nfac-overview" class="case-jump-link">Overview</a>
+        <a href="#nfac-requirements" class="case-jump-link">Requirements</a>
+        <a href="#nfac-deep-dive" class="case-jump-link">Technical Deep-Dive</a>
+        <a href="#nfac-verification" class="case-jump-link">Verification</a>
+        <a href="#nfac-status" class="case-jump-link">Next Steps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero header -->
+    <section class="case-hero">
+      <div class="container-article">
+        <span class="case-kicker">Stanford ME 170A/B &times; NASA Ames NFAC &middot; <span class="status-pill status-progress" style="letter-spacing:0;text-transform:none;">In progress</span></span>
+        <h1 class="case-title">NFAC Fan Blade Test Fixture</h1>
+
+        <div class="tldr">
+          <div class="tldr-row"><span class="tldr-label">The project</span><p class="tldr-text">A welded steel fixture that holds each of NASA Ames' 108 new carbon fiber fan blades by its root and loads it to 2,500 lbf, so the blades can be accepted without taking the world's largest wind tunnel offline.</p></div>
+          <div class="tldr-row"><span class="tldr-label">My role</span><p class="tldr-text">Sole designer of the frame and its analysis, and systems engineer for the team's requirements.</p></div>
+          <div class="tldr-row"><span class="tldr-label">Status</span><p class="tldr-text">Conditionally approved at the fall design review. Final design in January, then fabrication. <span style="color:var(--ink-soft);">Last updated December 2026.</span></p></div>
+        </div>
+
+        <figure class="figure-block">
+          <div class="figure-frame fit-contain">
+            <svg viewBox="0 0 680 340" fill="none" aria-hidden="true">
+              <!-- Isometric Welded Steel Frame & Blade Schematic -->
+              <line x1="60" y1="286" x2="620" y2="286" stroke="#151B2E" stroke-opacity="0.18" stroke-dasharray="4 4" />
+              <!-- Base Spines & Crossbeams -->
+              <polygon points="110,272 520,272 570,236 160,236" stroke="#26304F" stroke-width="1.6" fill="rgba(88,115,168,0.06)" />
+              <line x1="250" y1="272" x2="300" y2="236" stroke="#26304F" stroke-width="1.2" />
+              <line x1="395" y1="272" x2="445" y2="236" stroke="#26304F" stroke-width="1.2" />
+              <!-- Vertical Posts & Back Plate -->
+              <rect x="148" y="92" width="18" height="156" stroke="#151B2E" stroke-width="1.5" fill="#FFFFFF" />
+              <rect x="196" y="76" width="18" height="162" stroke="#151B2E" stroke-width="1.5" fill="#FFFFFF" />
+              <polygon points="154,110 210,110 210,186 154,186" stroke="#3662D6" stroke-width="1.8" fill="rgba(54,98,214,0.10)" />
+              <!-- Knee Braces -->
+              <line x1="166" y1="165" x2="255" y2="256" stroke="#26304F" stroke-width="2" />
+              <line x1="214" y1="150" x2="305" y2="236" stroke="#26304F" stroke-width="1.5" stroke-dasharray="4 3" />
+              <!-- 12.5 ft Composite Fan Blade -->
+              <path d="M 210 132 L 548 118 L 552 152 L 210 166 Z" stroke="#151B2E" stroke-width="1.7" fill="rgba(27,35,56,0.05)" />
+              <!-- Actuator & Load Cell at STA 5 (93 in) -->
+              <rect x="448" y="156" width="20" height="84" rx="3" stroke="#3662D6" stroke-width="1.6" fill="#FFFFFF" />
+              <circle cx="458" cy="148" r="7" stroke="#151B2E" stroke-width="1.4" fill="#EEF3FD" />
+              <!-- Dimension Callouts -->
+              <line x1="210" y1="74" x2="458" y2="74" stroke="#26304F" stroke-width="1" />
+              <text x="334" y="66" text-anchor="middle" fill="#26304F" font-family="Inter, Arial, sans-serif" font-size="11">LOAD POINT (L = 93 in)</text>
+              <text x="458" y="260" text-anchor="middle" fill="#3662D6" font-family="Inter, Arial, sans-serif" font-size="10">PARKER EHA · 2,500 lbf</text>
+              <text x="176" y="206" text-anchor="middle" fill="#151B2E" font-family="Inter, Arial, sans-serif" font-size="10">1&quot; A36 PLATE</text>
+            </svg>
+            <img src="../images/nfac-full-assembly.jpg" alt="NFAC Fan Blade Test Fixture full assembly" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>FIG 01.</strong> Full-scale fixture assembly (111.5 &times; 89.9 &times; 70 in). The blade mounts through its 12-bolt root flange, matching the fan hub interface, and Parker Compact electro-hydraulic actuators (EHAs) apply load 93 in from the flange.
+          </figcaption>
+        </figure>
+
+        <div class="highlight-strip">
+          <div class="highlight-card">
+            <span class="highlight-num">2,500 lbf</span>
+            <p class="highlight-desc">Push and pull load applied 93 in from the blade root, in flap, lag and torsion</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">1.67&times; / 2.69&times;</span>
+            <p class="highlight-desc">Minimum yield / ultimate factor of safety across all six load cases (hand calculations)</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">0.16&deg;</span>
+            <p class="highlight-desc">Peak flange rotation in preliminary FEA against a 2.0&deg; requirement</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">108 Blades</span>
+            <p class="highlight-desc">Blades to be accepted off-hub, without tunnel downtime</p>
+          </div>
+        </div>
+
+        <div class="case-meta-grid">
+          <div>
+            <span class="case-meta-label">Role</span>
+            <span class="case-meta-val">Systems Engineer &amp; Frame Designer</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Team</span>
+            <span class="case-meta-val">5 engineers</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Scope</span>
+            <span class="case-meta-val">Welded Steel Frame Design, Structural Analysis, Requirements Management</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Status</span>
+            <span class="case-meta-val">Detailed Design &middot; NFAC CDR in January</span>
+          </div>
+        </div>
+        <!-- Wide Hero Figure Frame -->
+
+        <!-- 4-Metric Highlight Strip -->
+      </div>
+    </section>
+
+    <!-- 3. Section 1: Mission Context & My Ownership -->
+    <section class="case-section wash-mist" id="nfac-overview" data-nav="Overview">
+      <div class="container-article">
+        <span class="case-section-eyebrow">01 / Mission Context</span>
+        <h2 class="case-section-title">Problem Statement</h2>
+
+        <div class="two-col-split">
+          <div class="prose">
+            <p>
+              The National Full-Scale Aerodynamics Complex (NFAC) at NASA Ames operates the world's largest wind tunnels, with test-section speeds up to 345 mph. NFAC is replacing its original 1944 laminated spruce fan blades with <strong>108 carbon fiber composite blades</strong>, each 152 in long and roughly 600 lb, instrumented with embedded structural health monitoring (SHM) sensors.
+            </p>
+            <p>
+              Each blade's sensors must be calibrated against a known applied load before installation. The current method loads the blade while it is bolted to the fan hub, using a manual lead-screw fixture limited to roughly 1,500 lbf, well below the <strong>2,500 lbf</strong> the new sensors require. Hub-mounted testing also takes the tunnel offline, and each batch of nine blades must complete acceptance within two weeks of delivery.
+            </p>
+            <p>
+              The fixture moves fit-checking, 3D surface scanning, static proof loading and modal tap testing off the fan hub, and is forklift-transportable within the facility. Proof loads are applied in three directions: flap (bending out of the blade's plane), lag (bending in its plane) and torsion (twist about its long axis).
+            </p>
+          </div>
+
+          <aside class="ownership-box">
+            <h3>My Role</h3>
+            <ul class="clean-list">
+              <li><strong>Frame design.</strong> Sole designer of the welded steel frame, including the 1&quot; A36 back plate with the 12-bolt hub pattern, stiffening ribs, flange support rails, posts and knee braces, A500 Grade C structural-tube base, actuator stands, and forklift pockets.</li>
+              <li><strong>Frame analysis.</strong> Six-load-case free-body diagrams and flange load models, all frame hand calculations, load path definition, and preliminary FEA.</li>
+              <li><strong>Systems engineering.</strong> Maintain the team's requirements sheet and update it as the design and NFAC's requirements change.</li>
+            </ul>
+            <p class="teammate-credit">
+              <strong>Team.</strong> Angel Gunaman, Nate Jones, Rana Taki and Gabriel Ajaegbu are responsible for the custom mounting-bracket analysis and actuator control code, as well as NFAC liaison, documentation and finance.
+            </p>
+          </aside>
+        </div>
+
+        <div class="figure-grid-2" style="margin:36px 0 0;">
+          <figure class="figure-block">
+            <div class="figure-frame">
+              <img src="../images/nfac-team-fans.jpg" alt="The team standing in front of the NFAC drive fans" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>FIG 00.</strong> Our team inside NFAC, in front of the six drive fans that will receive the new composite blades.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-dark">
+              <img src="../images/nfac-current-setup.jpg" alt="Current hub-mounted blade load test with a manual fixture" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Current method.</strong> The blade is loaded on the fan hub with a manual fixture. The process is labor-intensive, limited in force magnitude and direction, and requires the fans to be shut down.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Section 2: Key Engineering Requirements -->
+    <section class="case-section" id="nfac-requirements" data-nav="Requirements">
+      <div class="container-article">
+        <span class="case-section-eyebrow">02 / Requirements</span>
+        <h2 class="case-section-title">Key Engineering Requirements</h2>
+
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>ER Code</th>
+                <th>Requirement Category</th>
+                <th>Quantitative Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="code-cell">ER1-1a</td>
+                <td>Structural Strength Margin</td>
+                <td>Factor of safety (FoS) &ge; 1.50 on yield and &ge; 2.00 on ultimate in all six load cases (flap, lag and torsion, push and pull) at 2,500 lbf</td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-1b</td>
+                <td>Tipping &amp; Sliding Stability</td>
+                <td>Factor of safety &ge; 2.0 against tipping and sliding, with no floor anchors</td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-1c</td>
+                <td>Root Flange Stiffness</td>
+                <td>Maximum root-flange angular rotation &le; 2.0&deg; under peak combined loading</td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-1d</td>
+                <td>Blade Envelope &amp; Mass</td>
+                <td>Fit a 12.5 ft (152 in), ~600 lb composite blade with clearance for full 3D surface scanning</td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-1e / f</td>
+                <td>Vibration Separation</td>
+                <td>Fixture's first natural frequency &ge; 2&times; the blade's, so tap testing measures the blade and not the fixture</td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-1g / h</td>
+                <td>Facility Footprint &amp; Floor Bearing</td>
+                <td>Operate within 20 &times; 20 ft bay envelope; floor bearing pressure &le; 500 psi</td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-2a</td>
+                <td>Hub Bolt Pattern Interface</td>
+                <td>Match the fan hub's 12-bolt root flange pattern, torqued to 300 ft-lb (~14,400 lbf clamp per bolt)</td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-3a–d</td>
+                <td>Load Control &amp; Hold Accuracy</td>
+                <td>Apply &ge; 2,500 lbf in flap and lag, push and pull; reach within &plusmn;5% of target and hold within &plusmn;0.5% for 30 s; measured by an in-line load cell</td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-5a</td>
+                <td>Forklift Transportability</td>
+                <td>Movable by NFAC's forklift: 2 &times; 5 &times; 42 in fork pockets, &le; 131 in lift height</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Section 3: Interactive Technical Deep-Dive Tabs -->
+    <section class="case-section wash-mist" id="nfac-deep-dive" data-nav="Technical Deep-Dive">
+      <div class="container-article">
+        <span class="case-section-eyebrow">03 / Engineering Analysis</span>
+        <h2 class="case-section-title">Technical Deep-Dive</h2>
+
+        <div class="deep-tabs" role="tablist" aria-label="Technical Deep-Dive Tabs">
+          <button type="button" class="deep-tab-btn active" role="tab" aria-selected="true" data-deep-tab="frame">1. Frame &amp; Load Path</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="fea">2. Structural Analysis &amp; FEA</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="actuator">3. Load Applicator &amp; Integration</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="budget">4. Budget &amp; Roadmap</button>
+        </div>
+
+        <!-- TAB 1: FRAME & LOAD PATH -->
+        <div class="deep-panel active" id="deep-frame" role="tabpanel">
+          <div class="prose" style="margin-bottom:20px;">
+            <p>
+              The frame (<strong>111.5 &times; 89.9 &times; 70 in</strong>) uses standard A36 plate and A500 Grade C structural tubing so that NFAC's in-house shop can fabricate it with cut, weld and drill operations, without CNC machining. The actuators push against stands welded to the base, so each 2,500 lbf proof load is carried in a closed path through the blade and frame and no net overturning moment is transmitted to the floor.
+            </p>
+          </div>
+
+          <span class="case-meta-label">Load Path: how 2,500 lbf travels from the actuator back to the base</span>
+          <div class="load-path-grid">
+            <div class="load-step"><span class="load-step-num">01</span><div class="load-step-text">Actuator, load cell &amp; bracket</div></div>
+            <div class="load-step"><span class="load-step-num">02</span><div class="load-step-text">Load saddle clamped to the blade</div></div>
+            <div class="load-step"><span class="load-step-num">03</span><div class="load-step-text">Composite fan blade</div></div>
+            <div class="load-step"><span class="load-step-num">04</span><div class="load-step-text">12 flange bolts (300 ft-lb)</div></div>
+            <div class="load-step"><span class="load-step-num">05</span><div class="load-step-text">1&quot; A36 back plate, ribs &amp; rails</div></div>
+            <div class="load-step"><span class="load-step-num">06</span><div class="load-step-text">Posts &amp; knee braces</div></div>
+            <div class="load-step"><span class="load-step-num">07</span><div class="load-step-text">Base spines &amp; crossbeams</div></div>
+          </div>
+
+          <div class="equation-strip">
+            <div class="eq-box">
+              <span class="eq-label">Moment at the blade root</span>
+              <span class="eq-formula">M = P&middot;L + W_b&middot;l_cg + W_s&middot;L</span>
+            </div>
+            <div class="eq-box">
+              <span class="eq-label">Shear at the blade root</span>
+              <span class="eq-formula">V = P + W_b + W_s</span>
+            </div>
+            <div class="eq-box">
+              <span class="eq-label">Torque from an offset load</span>
+              <span class="eq-formula">T = P&middot;e</span>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--ink-muted); margin:-12px 0 24px;">P = applied load; L = distance from root to load point (93 in); W<sub>b</sub>, W<sub>s</sub> = blade and saddle weight; l<sub>cg</sub> = distance to the blade's center of gravity; e = load offset from the blade's twist axis.</p>
+
+          <figure class="figure-block" style="margin-bottom:0;">
+            <div class="figure-frame fit-dark" style="aspect-ratio:607/393;">
+              <img src="../images/nfac-load-path.jpg" alt="Fixture CAD with components numbered 1 to 7 along the load path: actuator, saddle, blade, flange bolts, back plate, posts and braces, base" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption">
+              <strong>FIG 02.</strong> Load path through the fixture, numbered to match the steps above.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- TAB 2: STRUCTURAL ANALYSIS & FEA -->
+        <div class="deep-panel" id="deep-fea" role="tabpanel">
+          <div class="sub-grid-2">
+            <div>
+              <span class="case-meta-label" style="margin-bottom:10px;">Factor of Safety by Frame Member (worst of 6 load cases)</span>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead>
+                    <tr>
+                      <th>Structural Element</th>
+                      <th>Yield FoS</th>
+                      <th>Ultimate FoS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="governing-row">
+                      <td>Back plate at bolts (Governing)</td>
+                      <td class="num-cell">1.67</td>
+                      <td class="num-cell">2.69</td>
+                    </tr>
+                    <tr>
+                      <td>Back-plate stiffening ribs</td>
+                      <td class="num-cell">2.37</td>
+                      <td class="num-cell">3.82</td>
+                    </tr>
+                    <tr>
+                      <td>Flange support rails</td>
+                      <td class="num-cell">2.79</td>
+                      <td class="num-cell">3.46</td>
+                    </tr>
+                    <tr>
+                      <td>Main vertical posts</td>
+                      <td class="num-cell">3.36</td>
+                      <td class="num-cell">4.16</td>
+                    </tr>
+                    <tr>
+                      <td>Knee braces</td>
+                      <td class="num-cell">6.10</td>
+                      <td class="num-cell">7.57</td>
+                    </tr>
+                    <tr>
+                      <td>Lag actuator stand</td>
+                      <td class="num-cell">5.48</td>
+                      <td class="num-cell">6.80</td>
+                    </tr>
+                    <tr>
+                      <td>Lag outrigger</td>
+                      <td class="num-cell">5.28</td>
+                      <td class="num-cell">6.54</td>
+                    </tr>
+                    <tr>
+                      <td>Far cross beam</td>
+                      <td class="num-cell">3.81</td>
+                      <td class="num-cell">4.72</td>
+                    </tr>
+                    <tr>
+                      <td>Base spines</td>
+                      <td class="num-cell">2.72</td>
+                      <td class="num-cell">3.38</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <span class="case-meta-label" style="margin-bottom:10px;">Preliminary FEA Displacement &amp; Flange Rotation</span>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead>
+                    <tr>
+                      <th>Load Case (2,500 lbf)</th>
+                      <th>Peak Disp.</th>
+                      <th>Flange Rot.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Flap Push</td>
+                      <td class="num-cell">0.093 in</td>
+                      <td class="num-cell">0.15&deg;</td>
+                    </tr>
+                    <tr class="governing-row">
+                      <td>Flap Pull</td>
+                      <td class="num-cell">0.097 in</td>
+                      <td class="num-cell">0.16&deg;</td>
+                    </tr>
+                    <tr>
+                      <td>Lag Push</td>
+                      <td class="num-cell">0.093 in</td>
+                      <td class="num-cell">0.15&deg;</td>
+                    </tr>
+                    <tr>
+                      <td>Lag Pull</td>
+                      <td class="num-cell">0.093 in</td>
+                      <td class="num-cell">0.15&deg;</td>
+                    </tr>
+                    <tr>
+                      <td>Torsion Push</td>
+                      <td class="num-cell">0.093 in</td>
+                      <td class="num-cell">0.15&deg;</td>
+                    </tr>
+                    <tr class="governing-row">
+                      <td>Torsion Pull</td>
+                      <td class="num-cell">0.098 in</td>
+                      <td class="num-cell">0.16&deg;</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.84rem; color:var(--ink-muted);">
+                Preliminary FEA shows a peak flange rotation of 0.16&deg;, more than an order of magnitude below the 2.0&deg; limit (ER1-1c). All frame members exceed the 1.50 yield / 2.00 ultimate factor-of-safety targets (ER1-1a).
+              </p>
+            </div>
+          </div>
+
+          <figure class="figure-block" style="margin-bottom:0;">
+            <div class="figure-frame fit-contain">
+              <svg viewBox="0 0 640 280" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="feaGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#26304F" stop-opacity="0.35" />
+                    <stop offset="60%" stop-color="#9A9EA6" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#3662D6" stop-opacity="0.65" />
+                  </linearGradient>
+                </defs>
+                <rect x="80" y="60" width="480" height="150" rx="8" fill="url(#feaGrad)" stroke="#26304F" stroke-width="1.2" />
+                <path d="M80 135 Q 240 120 400 150 T 560 115" stroke="#151B2E" stroke-width="1.2" stroke-dasharray="4 4" />
+                <circle cx="482" cy="128" r="14" stroke="#3662D6" stroke-width="1.8" />
+                <text x="320" y="236" text-anchor="middle" fill="#4A505B" font-family="Inter, Arial, sans-serif" font-size="11">VON MISES STRESS &amp; DISPLACEMENT CONTOUR (MAX 0.098 in / 0.16&deg;)</text>
+              </svg>
+              <img src="../images/nfac-fea-plot.jpg" alt="NFAC fixture FEA stress and displacement contour plot" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption">
+              <strong>FIG 03.</strong> Preliminary FEA stress and displacement. Stress concentrates around the back-plate bolt circle, the same location as the lowest hand-calculation margin (1.67 on yield).
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- TAB 3: LOAD APPLICATOR & INTEGRATION -->
+        <div class="deep-panel" id="deep-actuator" role="tabpanel">
+          <div class="sub-grid-2">
+            <div>
+              <span class="case-meta-label" style="margin-bottom:10px;">Weighted Actuator Trade Study</span>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead>
+                    <tr>
+                      <th>Actuator Architecture</th>
+                      <th>Score</th>
+                      <th>Decision</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Electric Linear Actuator</td>
+                      <td class="num-cell">41</td>
+                      <td>Eliminated</td>
+                    </tr>
+                    <tr>
+                      <td>Hydraulic Cylinder + Hydraulic Power Unit</td>
+                      <td class="num-cell">41</td>
+                      <td>Eliminated</td>
+                    </tr>
+                    <tr class="governing-row">
+                      <td>Parker Compact Electro-Hydraulic Actuator (EHA)</td>
+                      <td class="num-cell">45</td>
+                      <td>Selected</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.86rem; color:var(--ink-muted); line-height:1.65;">
+                The <strong>Parker Compact EHA</strong> (3,400 lbf double-acting, 4&quot; stroke) was selected for its self-locking backpressure circuit, integrated relief and check valves, and single-unit packaging with no external hydraulic lines.
+              </p>
+            </div>
+
+            <div class="info-card">
+              <h4>Mounting Brackets &amp; Pin Joint FoS <span style="text-transform:none;letter-spacing:0;color:var(--ink-soft);font-weight:400;">(teammate analysis)</span></h4>
+              <ul class="clean-list" style="margin-bottom:12px;">
+                <li><strong>Bolt Tension:</strong> <span class="mono">14.7&times;</span> &middot; <strong>Rod Bolt Shear:</strong> <span class="mono">8.1&times;</span></li>
+                <li><strong>Bearing Stress:</strong> <span class="mono">4.5&times;</span> &middot; <strong>Bracket Tension:</strong> <span class="mono">6.7&times;</span></li>
+                <li><strong>C-Bracket FEA Bending:</strong> <span class="mono">2.6&times;</span></li>
+                <li><strong>Off-the-shelf pin-and-clevis joint:</strong> pin FoS <span class="mono">2.51&times;</span></li>
+              </ul>
+              <p style="font-size:0.84rem; color:var(--ink-muted);">
+                A bench-scale control prototype (linear actuator, S-type load cell and a wooden blade analog) held a 10 lbf setpoint within the 0.5% tolerance band using proportional control. Integral and derivative terms have been implemented for evaluation at full-scale loads.
+              </p>
+            </div>
+          </div>
+
+          <figure class="figure-block" style="margin-bottom:0;">
+            <div class="figure-frame fit-contain">
+              <svg viewBox="0 0 640 260" fill="none" aria-hidden="true">
+                <rect x="110" y="95" width="110" height="60" rx="6" stroke="#26304F" stroke-width="1.5" fill="#FFFFFF" />
+                <text x="165" y="130" text-anchor="middle" fill="#151B2E" font-family="Inter, Arial, sans-serif" font-size="11">P / PID LOOP</text>
+                <line x1="220" y1="125" x2="275" y2="125" stroke="#3662D6" stroke-width="1.6" />
+                <rect x="275" y="95" width="120" height="60" rx="6" stroke="#151B2E" stroke-width="1.5" fill="#FFFFFF" />
+                <text x="335" y="130" text-anchor="middle" fill="#151B2E" font-family="Inter, Arial, sans-serif" font-size="11">PARKER EHA</text>
+                <line x1="395" y1="125" x2="450" y2="125" stroke="#3662D6" stroke-width="1.6" />
+                <rect x="450" y="95" width="110" height="60" rx="6" stroke="#26304F" stroke-width="1.5" fill="#FFFFFF" />
+                <text x="505" y="130" text-anchor="middle" fill="#151B2E" font-family="Inter, Arial, sans-serif" font-size="11">LOAD CELL</text>
+                <path d="M505 155 L505 205 L165 205 L165 155" stroke="#26304F" stroke-width="1.2" stroke-dasharray="4 4" />
+              </svg>
+              <img src="../images/nfac-control-rig.jpg" alt="Bench-scale load control rig: linear actuator and load cell pressing on a wooden blade stand-in" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption">
+              <strong>FIG 04.</strong> Bench-scale control rig, built by teammates to test the load control loop before the full-scale actuators arrive.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- TAB 4: BUDGET & CDR ROADMAP -->
+        <div class="deep-panel" id="deep-budget" role="tabpanel">
+          <div class="sub-grid-2">
+            <div class="info-card">
+              <h4>Program Budgets vs. Targets</h4>
+
+              <div class="budget-item">
+                <div class="budget-head">
+                  <strong>Full-Scale NFAC Fixture</strong>
+                  <span>$32,250.91 / $40,000</span>
+                </div>
+                <div class="budget-track">
+                  <div class="budget-fill" style="width: 80.6%;"></div>
+                </div>
+                <p class="budget-sub">Includes 15% contingency; $7,749.09 under the NFAC target budget.</p>
+              </div>
+
+              <div class="budget-item">
+                <div class="budget-head">
+                  <strong>Stanford Standalone Actuator Test Rig</strong>
+                  <span>$1,421.27 core &middot; $2,080.01 w/ add-ons</span>
+                </div>
+                <div class="budget-track">
+                  <div class="budget-fill" style="width: 82.9%;"></div>
+                </div>
+                <p class="budget-sub">Projected course funds of $2,508.77 leave $428.76 of margin with optional add-ons.</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <h4>Roadmap</h4>
+              <ul class="timeline-list">
+                <li>
+                  <span class="timeline-date">PHASE 01 &middot; COMPLETE</span>
+                  Preliminary design report; conditional approval at the fall-quarter design review.
+                </li>
+                <li>
+                  <span class="timeline-date">PHASE 02 &middot; IN PROGRESS</span>
+                  Weld sizing, full-assembly modal FEA, and back-plate rib revisions.
+                </li>
+                <li>
+                  <span class="timeline-date">PHASE 03 &middot; JANUARY</span>
+                  NFAC Critical Design Review (CDR) and release of fabrication drawings.
+                </li>
+                <li>
+                  <span class="timeline-date">PHASE 04 &middot; WINTER / SPRING</span>
+                  Actuator subsystem testing at Stanford and full-scale fixture integration.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Section 4: Verification Status Matrix -->
+    <section class="case-section" id="nfac-verification" data-nav="Verification">
+      <div class="container-article">
+        <span class="case-section-eyebrow">04 / Verification</span>
+        <h2 class="case-section-title">Verification Status <span style="font-size:0.55em;font-style:normal;color:var(--ink-soft);">(as of the fall-quarter design review)</span></h2>
+
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>ER Code</th>
+                <th>Verification Criteria</th>
+                <th>Current Result</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="code-cell">ER1-1a</td>
+                <td>Factor of safety &ge; 1.50 yield / 2.00 ultimate</td>
+                <td class="num-cell">1.67 / 2.69 (Back plate)</td>
+                <td><span class="status-pill status-meets">Meets</span></td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-1b</td>
+                <td>Factor of safety &ge; 2.0 against tipping and sliding</td>
+                <td>Checking off-center load positions</td>
+                <td><span class="status-pill status-progress">In Progress</span></td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-1c</td>
+                <td>Flange rotation &le; 2.0&deg;</td>
+                <td class="num-cell">0.16&deg; (0.098 in peak)</td>
+                <td><span class="status-pill status-meets">Meets</span></td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-1d</td>
+                <td>12.5 ft / ~600 lb blade fit and scan clearance</td>
+                <td>Verified in full-assembly CAD</td>
+                <td><span class="status-pill status-meets">Meets by Design</span></td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER1-1f</td>
+                <td>Fixture first natural frequency &ge; 2&times; blade's</td>
+                <td>Full modal FEA scheduled</td>
+                <td><span class="status-pill status-planned">Before CDR</span></td>
+              </tr>
+              <tr>
+                <td class="code-cell">ER3-1</td>
+                <td>Actuators removable for tap testing</td>
+                <td>Quick-release pin joint and detachable stand</td>
+                <td><span class="status-pill status-meets">Meets by Design</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Section 5: Challenges, Board Feedback & Reflection -->
+    <section class="case-section wash-blush" id="nfac-status" data-nav="Next Steps">
+      <div class="container-article">
+        <span class="case-section-eyebrow">05 / Next Steps</span>
+        <h2 class="case-section-title">Current Status &amp; Next Steps</h2>
+
+        <div class="challenges-grid">
+          <article class="challenge-card">
+            <span class="challenge-num">01</span>
+            <h3>Final Design in January</h3>
+            <p>The design received conditional approval at the fall-quarter design review. The remaining frame analysis, including back-plate margin, stability and vibration checks, and weld sizing, is being completed for the final design submitted at NFAC's Critical Design Review in January.</p>
+          </article>
+
+          <article class="challenge-card">
+            <span class="challenge-num">02</span>
+            <h3>Fabrication Risk</h3>
+            <p>After CDR, NFAC's shop will fabricate the frame, which depends on shop capacity and federal funding. If fabrication is delayed, the NFAC-approved design and the actuator subsystem tested at Stanford remain independent deliverables.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="case-bottom-bar">
+    <div class="container-article case-bottom-inner">
+      <a class="case-nav-action" href="structural-opt.html">&larr; Motor-Driven Impulse Machine</a>
+      <a class="case-nav-action" href="../index.html#work">All Work</a>
+      <a class="case-nav-action" href="circumnavigate.html">Next: Project Circumnavigate &rarr;</a>
+    </div>
+    <p class="footer-copy" style="text-align:center; margin-top:28px;">&copy; <span data-year>2026</span> Michelle Zheng &middot; <a href="mailto:miczheng@stanford.edu">miczheng@stanford.edu</a></p>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/case-ascent.js"></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Circumnavigate | Michelle Zheng</title>
+  <meta name="description" content="Stanford's first high-altitude balloon to circumnavigate the Earth: SSI-119 flew 94+ days, five times around the world." />
+  <meta property="og:title" content="Project Circumnavigate | Michelle Zheng" />
+  <meta property="og:description" content="Stanford's first high-altitude balloon to circumnavigate the Earth: SSI-119 flew 94+ days, five times around the world." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1426'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='14' text-anchor='middle' fill='%23FFFFFF'%3EMZ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/case-ascent.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="case-header">
+    <div class="container-article case-header-inner">
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <a href="../index.html#work" class="case-back-btn">&larr; Selected Work</a>
+        <span class="case-breadcrumb-tag">02 / 06</span>
+      </div>
+      <nav class="case-jump-links" aria-label="Sections on this page">
+        <a href="#cn-overview" class="case-jump-link">Overview</a>
+        <a href="#cn-architecture" class="case-jump-link">Architecture</a>
+        <a href="#cn-constraints" class="case-jump-link">Constraints</a>
+        <a href="#cn-flight" class="case-jump-link">Build &amp; Flight</a>
+        <a href="#cn-results" class="case-jump-link">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container-article">
+        <span class="case-kicker">Stanford Student Space Initiative &middot; Balloons</span>
+        <h1 class="case-title">Project Circumnavigate</h1>
+
+        <div class="tldr">
+          <div class="tldr-row"><span class="tldr-label">The project</span><p class="tldr-text">Ultralight solar-powered trackers flown on superpressure balloons. In 2024, SSI flew Stanford's first balloon to circle the Earth.</p></div>
+          <div class="tldr-row"><span class="tldr-label">My role</span><p class="tldr-text">Balloon materials testing, payload sizing, electrical assembly and launch operations, including international flight and radio rules. Co-wrote the payload build instructions.</p></div>
+          <div class="tldr-row"><span class="tldr-label">Result</span><p class="tldr-text">SSI-119 flew for 94+ days, circled the globe five times and crossed 20 countries. Featured by Stanford Engineering.</p></div>
+        </div>
+
+        <figure class="figure-block">
+          <div class="figure-frame">
+            <img src="../images/circumnavigate.jpg" alt="Circumnavigate tracker board hanging above its string of solar cells" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>FIG 01.</strong> A Circumnavigate payload before launch: the tracker board hangs above a string of solar cells, with a GPS module and capacitors for energy storage.
+          </figcaption>
+        </figure>
+
+        <div class="highlight-strip">
+          <div class="highlight-card">
+            <span class="highlight-num">94+ days</span>
+            <p class="highlight-desc">Flight duration of SSI-119</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">5&times;</span>
+            <p class="highlight-desc">Around the world, Stanford's first circumnavigating balloon</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">20</span>
+            <p class="highlight-desc">Countries crossed</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">7 in 6 mo</span>
+            <p class="highlight-desc">Payload and balloon iterations built and flown</p>
+          </div>
+        </div>
+
+        <div class="case-meta-grid">
+          <div>
+            <span class="case-meta-label">Role</span>
+            <span class="case-meta-val">Team Member: Materials Testing, Payload Sizing, Assembly, Launch Operations</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Team</span>
+            <span class="case-meta-val">SSI Balloons</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Scope</span>
+            <span class="case-meta-val">Envelope Materials, Mass &amp; Trajectory Analysis, Solar-Powered APRS Payload, International Compliance</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Status</span>
+            <span class="case-meta-val">Completed &middot; 2024</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="cn-overview" data-nav="Overview">
+      <div class="container-article">
+        <span class="case-section-eyebrow">01 / Mission</span>
+        <h2 class="case-section-title">Long-Duration Flight on a Few Grams</h2>
+
+        <div class="two-col-split">
+          <div class="prose">
+            <p>
+              A latex weather balloon expands as it climbs until it bursts. A <strong>superpressure</strong> balloon is sealed and filled with enough lift gas that it stays slightly above ambient pressure at float. Because its volume is nearly fixed, it settles at the altitude where its total mass matches the mass of air it displaces, and stays there as long as the envelope holds gas.
+            </p>
+            <p>
+              The envelope is the life-limiting component. Sunlight heats the lift gas during the day and raises internal pressure; at night the gas cools and pressure drops. The film has to carry the daytime overpressure without bursting and lose gas slowly enough to stay pressurized through every night. A slow leak shows up in telemetry as a float altitude that drifts lower day after day.
+            </p>
+            <p>
+              The payload side is a mass and power problem. Every gram added lowers float altitude, and the tracker has to run for months on solar power with no way to command or service it after launch.
+            </p>
+          </div>
+
+          <aside class="ownership-box">
+            <h3>My Role</h3>
+            <ul class="clean-list">
+              <li><strong>Materials testing.</strong> Tested balloon types and ultrathin plastics to find envelopes that could sustain long flights.</li>
+              <li><strong>Sizing.</strong> Used calculations and flight simulations to set payload mass limits and predict flight paths.</li>
+              <li><strong>Assembly.</strong> Built the payload electrical subsystems.</li>
+              <li><strong>Build documentation.</strong> Co-wrote the original payload build instructions with Michael Yu. Later members revised them, and the team still builds payloads from them.</li>
+              <li><strong>Launch operations.</strong> FAA coordination, insurance and safety applications, and launch logistics, including research into international flight and radio-transmission rules.</li>
+            </ul>
+            <p class="teammate-credit">
+              <strong>Team:</strong> Designed, built and flown by the Stanford Student Space Initiative Balloons team. The flight record is a team result.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="cn-architecture" data-nav="Payload Architecture">
+      <div class="container-article">
+        <span class="case-section-eyebrow">02 / Payload Architecture</span>
+        <h2 class="case-section-title">A Solar-Powered Tracker With No Battery</h2>
+
+        <div class="prose" style="margin-bottom:28px;">
+          <p>
+            The payload is built around a <strong>LightAPRS</strong> board, which combines a microcontroller, a GPS receiver and a VHF transmitter on the 2 m amateur-radio band. It sends position, altitude and voltage as <strong>APRS</strong> (Automatic Packet Reporting System) packets. Volunteer ground stations around the world receive these packets and forward them to the APRS-IS internet network, so the balloon can be tracked online anywhere it passes within radio range of a station.
+          </p>
+          <p>
+            Lithium batteries lose most of their capacity and cannot safely charge at float temperatures well below freezing, and they add mass. The payload therefore runs directly off its solar cells. A regulator holds the board's supply voltage steady as sunlight changes, and a small supercapacitor bank covers the current spikes of each GPS fix and transmission. After sunset the bank discharges and the tracker shuts down. It restarts each morning once the panels produce enough voltage.
+          </p>
+        </div>
+
+        <figure class="figure-block">
+          <div class="figure-frame" style="aspect-ratio:760/330; background:#FFFFFF;">
+            <svg viewBox="0 0 760 330" fill="none" style="width:96%; max-width:760px;" role="img" aria-label="Payload block diagram: solar array feeds the voltage regulator, which powers the LightAPRS board; a supercapacitor bank sits across the supply; the antenna radiates APRS packets to ground stations and the APRS-IS network">
+              <g font-family="Inter, Arial, sans-serif" font-size="11" fill="#151B2E">
+                <!-- solar -->
+                <rect x="20" y="110" width="150" height="70" rx="6" stroke="#26304F" stroke-width="1.4" fill="#F2F1F5"/>
+                <text x="95" y="138" text-anchor="middle" font-weight="500">SOLAR ARRAY</text>
+                <text x="95" y="156" text-anchor="middle" fill="#26304F">2 cells in series</text>
+                <!-- regulator -->
+                <rect x="215" y="110" width="140" height="70" rx="6" stroke="#26304F" stroke-width="1.4" fill="#F2F1F5"/>
+                <text x="285" y="138" text-anchor="middle" font-weight="500">VOLTAGE</text>
+                <text x="285" y="154" text-anchor="middle" font-weight="500">REGULATOR</text>
+                <!-- lightaprs -->
+                <rect x="440" y="90" width="170" height="110" rx="8" stroke="#3662D6" stroke-width="1.6" fill="#EEF3FD"/>
+                <text x="525" y="118" text-anchor="middle" font-weight="500">LightAPRS</text>
+                <text x="525" y="140" text-anchor="middle" fill="#26304F">MCU</text>
+                <text x="525" y="157" text-anchor="middle" fill="#26304F">GPS receiver</text>
+                <text x="525" y="174" text-anchor="middle" fill="#26304F">2 m VHF transmitter</text>
+                <!-- power arrows -->
+                <path d="M170 145 H209" stroke="#151B2E" stroke-width="1.3"/><path d="M209 141 L215 145 L209 149" fill="#151B2E"/>
+                <text x="192" y="136" text-anchor="middle" font-size="10" fill="#26304F">V<tspan font-size="8" dy="2">in</tspan></text>
+                <path d="M355 145 H434" stroke="#151B2E" stroke-width="1.3"/><path d="M434 141 L440 145 L434 149" fill="#151B2E"/>
+                <text x="418" y="136" text-anchor="middle" font-size="10" fill="#26304F">V<tspan font-size="8" dy="2">out</tspan></text>
+                <!-- supercap bank -->
+                <circle cx="397" cy="145" r="3" fill="#151B2E"/>
+                <path d="M397 145 V232" stroke="#151B2E" stroke-width="1.3"/>
+                <rect x="300" y="232" width="194" height="72" rx="6" stroke="#3662D6" stroke-width="1.4" fill="#FFFFFF"/>
+                <text x="397" y="254" text-anchor="middle" font-weight="500">SUPERCAP BANK</text>
+                <text x="397" y="272" text-anchor="middle" fill="#26304F">2 &#215; 3.3 F, 3.0 V in series</text>
+                <text x="397" y="289" text-anchor="middle" fill="#26304F">= 1.65 F, 6.0 V</text>
+                <!-- antenna -->
+                <path d="M610 120 H650 V40" stroke="#151B2E" stroke-width="1.3" fill="none"/>
+                <path d="M650 40 L640 28 M650 40 L660 28" stroke="#151B2E" stroke-width="1.3" fill="none"/>
+                <text x="566" y="44" text-anchor="end" font-size="10" fill="#26304F">~20 in wire antenna</text>
+                <text x="566" y="58" text-anchor="end" font-size="10" fill="#26304F">&#955;/4 at 144.39 MHz &#8776; 52 cm</text>
+                <path d="M672 50 q8 8 0 16 M684 42 q14 16 0 32 M696 34 q20 24 0 48" stroke="#3662D6" stroke-width="1.2" fill="none"/>
+                <text x="740" y="120" text-anchor="end" font-size="10" fill="#151B2E">APRS ground</text>
+                <text x="740" y="134" text-anchor="end" font-size="10" fill="#151B2E">stations</text>
+                <text x="740" y="152" text-anchor="end" font-size="10" fill="#26304F">&#8594; APRS-IS</text>
+                <text x="740" y="166" text-anchor="end" font-size="10" fill="#26304F">&#8594; tracking map</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="figure-caption"><strong>FIG 02.</strong> Power and signal path. The solar array feeds the regulator, which powers the LightAPRS board. The supercapacitor bank sits across the board's supply to buffer transmit current. Position packets go out over the antenna to the worldwide APRS network.</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Hardware</th>
+                <th>Design notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Tracker</td><td>LightAPRS board</td><td>GPS, microcontroller and 2 m transmitter on one board; reports position, altitude and supply voltage</td></tr>
+              <tr><td>Power generation</td><td>2 thin solar cells, wired in series</td><td>Three short solid-core jumpers join the cells; two balsa sticks taped across the back add stiffness at almost no mass</td></tr>
+              <tr><td>Regulation</td><td>Small regulator module, pinned directly to the board</td><td>Holds the supply steady as sun angle and cell temperature change; mounted with header pins instead of wire to save mass</td></tr>
+              <tr><td>Energy storage</td><td>2 &#215; 3.3 F, 3.0 V supercapacitors</td><td>Series wiring doubles the voltage rating to 6.0 V and halves capacitance to 1.65 F, storing at most ~30 J. That covers transmit bursts and brief shading, not a full night</td></tr>
+              <tr><td>Antenna</td><td>~20 in of thin enameled wire</td><td>About a quarter wavelength at 144.39 MHz; insulation sanded off at the joint, soldered and secured with Kapton tape</td></tr>
+              <tr class="governing-row"><td>Total</td><td>~30 g</td><td>Light enough to fly under a small superpressure envelope</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure-block" style="margin-top:36px;">
+          <div class="figure-frame fit-contain" style="aspect-ratio:1221/638;">
+            <img src="../images/circ-anatomy.jpg" alt="Labeled Circumnavigate tracker: antenna, APRS board, voltage regulator, capacitors and solar panels" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="figure-caption"><strong>FIG 03.</strong> A finished payload with each subsystem labeled.</figcaption>
+        </figure>
+
+        <div class="figure-grid-3">
+          <figure class="figure-block">
+            <div class="figure-frame">
+              <img src="../images/circ-power-board.jpg" alt="LightAPRS board with the voltage regulator pinned on and two yellow supercapacitors wired in series" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Power board.</strong> Regulator pinned to the LightAPRS, with the series supercapacitor pair.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame">
+              <img src="../images/circ-solar-stiffeners.jpg" alt="Two solar cells face down with balsa sticks taped across their backs" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Stiffening.</strong> Balsa sticks taped across the backs of the cells.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame">
+              <img src="../images/circ-solar-jumpers.jpg" alt="Two solar cells joined edge to edge by three small soldered wire jumpers" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Series connection.</strong> Three solid-core jumpers soldered across the cell junction.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="cn-constraints" data-nav="Design Constraints">
+      <div class="container-article">
+        <span class="case-section-eyebrow">03 / Constraints</span>
+        <h2 class="case-section-title">What Made Global Flight Hard</h2>
+
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>Constraint</th>
+                <th>Why it mattered</th>
+                <th>How it was handled</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="governing-row"><td>Mass</td><td>Float altitude is set by the total mass the fixed envelope volume can support, so every gram of payload lowers it</td><td>Payload mass limits from sizing calculations; ~30 g tracker with no battery, header-pin mounting and balsa stiffeners</td></tr>
+              <tr><td>No recovery</td><td>Payloads are never recovered, so failures can only be diagnosed from telemetry</td><td>Telemetry patterns pointed to the cause: float altitude decaying over several days suggests a slow leak, while reports stopping abruptly suggest a burst or an electrical failure</td></tr>
+              <tr><td>Envelope material</td><td>Purchased balloons and ultrathin films varied from batch to batch, and the film must hold daytime overpressure for months</td><td>Materials testing; a nylon and polyethylene blend, pre-stretched before flight, gave the longest flights</td></tr>
+              <tr><td>Global regulations</td><td>APRS frequencies differ by region (144.390 MHz in North America, 144.800 MHz in Europe), and some countries prohibit airborne amateur-radio transmissions</td><td>Researched flight and radio-transmission rules by country; geofences in the tracker firmware change frequency by region and stop transmissions where they aren't permitted (for example, North Korea)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="cn-flight" data-nav="Build &amp; Flight">
+      <div class="container-article">
+        <span class="case-section-eyebrow">04 / Build &amp; Flight</span>
+        <h2 class="case-section-title">From the Solder Bench to Around the World</h2>
+
+        <div class="figure-grid-3" style="margin:0 0 36px;">
+          <figure class="figure-block">
+            <div class="figure-frame">
+              <img src="../images/circ-weigh-in.jpg" alt="Michelle soldering a tracker board under a magnifier" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Assembly.</strong> Hand-soldering a tracker board.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame">
+              <img src="../images/circ-soldering.jpg" alt="Tracker board and solar panel string on a digital gram scale" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Weigh-in.</strong> Board and solar string on the gram scale against the payload mass limit.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame">
+              <img src="../images/circ-leak-check.jpg" alt="Clear superpressure balloon envelopes being pre-stretched indoors" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Pre-stretching.</strong> Envelopes inflated and held under pressure before launch, which gave the longest-lasting balloons.</figcaption>
+          </figure>
+        </div>
+
+        <div class="two-col-split">
+          <figure class="figure-block" style="margin:0;">
+            <div class="figure-frame" style="aspect-ratio:1316/872;">
+              <img src="../images/circ-launch.jpg" alt="SSI members watching two superpressure balloons rise into a blue sky" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Launch.</strong> Balloons climbing out over campus.</figcaption>
+          </figure>
+          <figure class="figure-block" style="margin:0;">
+            <div class="figure-frame fit-contain" style="aspect-ratio:669/572;">
+              <img src="../images/circ-global-track.jpg" alt="World map with the red flight track of balloon SSI119-11 crossing North America, Europe and Asia several times" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Global track.</strong> Reported track of SSI119-11 (red) circling the Northern Hemisphere; green markers show where position reports were received.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-blush" id="cn-results" data-nav="Results">
+      <div class="container-article">
+        <span class="case-section-eyebrow">05 / Results</span>
+        <h2 class="case-section-title">Results &amp; Takeaways</h2>
+
+        <div class="challenges-grid">
+          <article class="challenge-card">
+            <span class="challenge-num">01</span>
+            <h3>First Stanford Circumnavigation</h3>
+            <p>SSI-119 flew for more than 94 days, circled the Earth five times and crossed 20 countries, Stanford's first high-altitude balloon to circumnavigate the globe.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">02</span>
+            <h3>Iterating Without Recovery</h3>
+            <p>Seven iterations in six months, with telemetry as the only diagnostic. Changes to the envelope material, pre-stretching and payload mass were judged by how long each flight lasted and how it behaved.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">03</span>
+            <h3>Regulation as a Design Input</h3>
+            <p>A payload that crosses dozens of borders has to follow each country's rules. Building geofences into the telemetry turned that research into a firmware requirement rather than an afterthought.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="case-bottom-bar">
+    <div class="container-article case-bottom-inner">
+      <a class="case-nav-action" href="nfac.html">&larr; NFAC Fan Blade Test Fixture</a>
+      <a class="case-nav-action" href="../index.html#work">All Work</a>
+      <a class="case-nav-action" href="grass.html">Next: GRASS Balloon Payload &rarr;</a>
+    </div>
+    <p class="footer-copy" style="text-align:center; margin-top:28px;">&copy; <span data-year>2026</span> Michelle Zheng &middot; <a href="mailto:miczheng@stanford.edu">miczheng@stanford.edu</a></p>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/case-ascent.js"></script>
+</body>
+</html>

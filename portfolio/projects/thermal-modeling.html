@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payload Thermal Modeling | Michelle Zheng</title>
+  <meta name="description" content="Open-source transient 3D finite-element thermal model of a high-altitude balloon payload." />
+  <meta property="og:title" content="Payload Thermal Modeling | Michelle Zheng" />
+  <meta property="og:description" content="Open-source transient 3D finite-element thermal model of a high-altitude balloon payload." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1426'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='14' text-anchor='middle' fill='%23FFFFFF'%3EMZ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/case-ascent.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="case-header">
+    <div class="container-article case-header-inner">
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <a href="../index.html#more-projects" class="case-back-btn">&larr; More Projects</a>
+        <span class="case-breadcrumb-tag">More Projects</span>
+      </div>
+      <nav class="case-jump-links" aria-label="Sections on this page">
+        <a href="#thermal-model" class="case-jump-link">Model</a>
+        <a href="#thermal-results" class="case-jump-link">Results</a>
+        <a href="#thermal-next" class="case-jump-link">Verification &amp; Next Steps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container-article">
+        <span class="case-kicker">Stanford ME 123 &middot; Computational Engineering</span>
+        <h1 class="case-title">Payload Thermal Modeling</h1>
+
+        <div class="tldr">
+          <div class="tldr-row"><span class="tldr-label">The project</span><p class="tldr-text">A transient 3D finite-element model of an insulated balloon payload, with convection and radiation that update with altitude, built in Gmsh and FEniCSx (ME 123).</p></div>
+          <div class="tldr-row"><span class="tldr-label">My role</span><p class="tldr-text">Thermal analyst on a 5-person team; presented the motivation, minimum-power result and flight-data comparison.</p></div>
+          <div class="tldr-row"><span class="tldr-label">Result</span><p class="tldr-text">About 2.1 W keeps the core at or above 0 &deg;C through a sunless 1.5 h ascent, essentially the payload's full 2.0 W electronics budget.</p></div>
+        </div>
+
+        <figure class="figure-block">
+          <div class="figure-frame fit-contain">
+            <svg viewBox="0 0 680 320" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="coreGrad" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#3662D6" stop-opacity="0.75" />
+                  <stop offset="55%" stop-color="#9A9EA6" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#26304F" stop-opacity="0.35" />
+                </radialGradient>
+              </defs>
+              <!-- foam cube section -->
+              <rect x="70" y="60" width="200" height="200" rx="6" stroke="#151B2E" stroke-width="1.6" fill="rgba(88,115,168,0.18)" />
+              <rect x="97" y="87" width="146" height="146" rx="4" stroke="#151B2E" stroke-width="1.2" fill="url(#coreGrad)" />
+              <circle cx="170" cy="160" r="5" fill="#151B2E" />
+              <text x="170" y="285" text-anchor="middle" fill="#4A505B" font-family="Inter, Arial, sans-serif" font-size="10">0.15 m CUBE · 0.02 m FOAM · Q = 1,500 W/m³</text>
+              <!-- h(z) curve -->
+              <line x1="340" y1="250" x2="620" y2="250" stroke="#151B2E" stroke-opacity="0.4" />
+              <line x1="340" y1="250" x2="340" y2="60" stroke="#151B2E" stroke-opacity="0.4" />
+              <path d="M 340 90 C 420 120, 480 190, 620 222" stroke="#26304F" stroke-width="1.8" />
+              <path d="M 340 200 C 400 150, 430 70, 460 72 C 500 76, 560 190, 620 218" stroke="#3662D6" stroke-width="1.8" stroke-dasharray="5 4" />
+              <line x1="458" y1="250" x2="458" y2="66" stroke="#151B2E" stroke-opacity="0.25" stroke-dasharray="2 4" />
+              <text x="458" y="268" text-anchor="middle" fill="#151B2E" font-family="Inter, Arial, sans-serif" font-size="10">~11 km TROPOPAUSE</text>
+              <text x="610" y="210" text-anchor="end" fill="#26304F" font-family="Inter, Arial, sans-serif" font-size="10">h(z): 21 → 4 W/m²K</text>
+              <text x="470" y="62" fill="#3662D6" font-family="Inter, Arial, sans-serif" font-size="10">h falls ~21 → 3.5 W/m²K</text>
+              <text x="480" y="290" text-anchor="middle" fill="#4A505B" font-family="Inter, Arial, sans-serif" font-size="10">ALTITUDE →</text>
+            </svg>
+            <img src="../images/thermal-anim-heated.gif" alt="Animation of the simulated payload temperature field during ascent, with internal heat generation" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>FIG 01.</strong> The model running: temperature field through the payload cross-section as it climbs, with 2 W of internal heat generation plus a constant solar term keeping the core warm while the foam walls cool.
+          </figcaption>
+        </figure>
+
+        <div class="highlight-strip">
+          <div class="highlight-card">
+            <span class="highlight-num">&asymp; 2.1 W</span>
+            <p class="highlight-desc">Minimum internal power to keep the core &ge; 0 &deg;C for the full ascent, with no solar gain</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">27.4 km</span>
+            <p class="highlight-desc">Ascent at 5 m/s over 1.5 h, solved in 10 s implicit time steps</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">21 &rarr; 3.5</span>
+            <p class="highlight-desc">Convection coefficient (W/m&sup2;K) from launch to peak altitude as the air thins</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">$0</span>
+            <p class="highlight-desc">Licensing: reproducible with Gmsh + FEniCSx only</p>
+          </div>
+        </div>
+
+        <div class="case-meta-grid">
+          <div>
+            <span class="case-meta-label">Role</span>
+            <span class="case-meta-val">Thermal Analyst</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Team</span>
+            <span class="case-meta-val">5 engineers: M. Drewett, M. Zheng, A. Cai, H. Kasulka, K. Mottley</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Tools</span>
+            <span class="case-meta-val">Gmsh, FEniCSx (DOLFINx), Python</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Status</span>
+            <span class="case-meta-val">Final project &middot; compared qualitatively with flight data</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="thermal-model" data-nav="Model">
+      <div class="container-article">
+        <span class="case-section-eyebrow">01 / Model Setup</span>
+        <h2 class="case-section-title">Physics, Geometry &amp; Materials</h2>
+
+        <div class="equation-strip">
+          <div class="eq-box">
+            <span class="eq-label">Transient Heat Equation</span>
+            <span class="eq-formula">&rho;c<sub>p</sub> &part;T/&part;t = &nabla;&middot;(k&nabla;T) + Q</span>
+          </div>
+          <div class="eq-box">
+            <span class="eq-label">Robin Boundary</span>
+            <span class="eq-formula">&minus;k &part;T/&part;n = h(T&minus;T<sub>&infin;</sub>) + h<sub>rad</sub>(T&minus;T<sub>sky</sub>) &minus; q<sub>sun</sub></span>
+          </div>
+          <div class="eq-box">
+            <span class="eq-label">Linearized Radiation</span>
+            <span class="eq-formula">h<sub>rad</sub> = 4&epsilon;&sigma;T<sub>sky</sub>&sup3;, &nbsp;T<sub>sky</sub> = T<sub>&infin;</sub> &minus; 10 K</span>
+          </div>
+        </div>
+
+        <div class="two-col-split">
+          <div class="prose">
+            <p>
+              The payload is a <strong>0.15 m cube with 0.02 m Styrofoam walls</strong>. The interior is one lumped region standing in for air and electronics together, with an effective conductivity of 0.05 W/m&middot;K and heat capacity of 150,000 J/m&sup3;&middot;K. Gmsh builds the shell and interior as separate tagged volumes and meshes them with tetrahedra at a uniform 15 mm element size. A 2.00 W electronics load spread evenly over the (0.11 m)&sup3; interior gives Q &asymp; 1,500 W/m&sup3;. Everything starts at 20 &deg;C.
+            </p>
+            <p>
+              Ambient temperature and pressure come from NASA Glenn's piecewise Earth atmosphere model; density follows from the ideal gas law and viscosity from Sutherland's law. With the 5 m/s ascent speed as the relative airspeed, a flat-plate Nusselt correlation (laminar below Re = 5 &times; 10<sup>5</sup>, turbulent above) gives h(z) = Nu&middot;k<sub>air</sub>/L with L = 0.15 m and constant k<sub>air</sub> = 0.024 W/m&middot;K. FEniCSx solves the heat equation with implicit (backward Euler) 10 s time steps, updating T<sub>&infin;</sub>, h and h<sub>rad</sub> at every step through the 1.5 h climb to 27.4 km.
+            </p>
+            <p>
+              Radiation is linearized about a sky temperature 10 K below ambient, with emissivity 0.9. Solar heating is a constant flux on the outer surface (absorptivity 0.2, 1,361 W/m&sup2; at 60&deg; incidence, scaled by the one-sixth of the surface facing the sun), about 3 W in total. It is on in the baseline 2 W run and off in the cold-soak and minimum-power runs, since assuming no help from the sun is the conservative case for cold survival.
+            </p>
+          </div>
+          <div>
+            <span class="case-meta-label" style="margin-bottom:10px;">Material Regions (interior = lumped air + electronics)</span>
+            <div class="table-wrap">
+              <table class="eng-table">
+                <thead><tr><th>Property</th><th>Foam</th><th>Interior</th></tr></thead>
+                <tbody>
+                  <tr><td>k (W/m&middot;K)</td><td class="num-cell">0.033</td><td class="num-cell">0.05</td></tr>
+                  <tr><td>&rho; (kg/m&sup3;)</td><td class="num-cell">30</td><td class="num-cell">150</td></tr>
+                  <tr><td>c<sub>p</sub> (J/kg&middot;K)</td><td class="num-cell">1300</td><td class="num-cell">1000</td></tr>
+                  <tr><td>&rho;c<sub>p</sub> (J/m&sup3;&middot;K)</td><td class="num-cell">39,000</td><td class="num-cell">150,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <span class="case-meta-label" style="margin:18px 0 10px;">Atmosphere Model (T in &deg;C, h in m)</span>
+            <div class="table-wrap">
+              <table class="eng-table">
+                <thead><tr><th>Layer</th><th>Temperature</th></tr></thead>
+                <tbody>
+                  <tr><td>Troposphere (&lt; 11 km)</td><td class="num-cell">15.04 &minus; 0.00649h</td></tr>
+                  <tr><td>Lower strat. (11&ndash;25 km)</td><td class="num-cell">&minus;56.46</td></tr>
+                  <tr><td>Upper strat. (&gt; 25 km)</td><td class="num-cell">&minus;131.21 + 0.00299h</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-grid-3">
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/thermal-modeling.jpg" alt="Gmsh tetrahedral mesh of the foam payload cube" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Mesh.</strong> Gmsh tetrahedral mesh of the 0.15 m cube.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/thermal-mesh-section.jpg" alt="Cross-section of the foam shell mesh" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Cross-section.</strong> Slice through the foam shell at a uniform 15 mm element size (interior hidden).</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/thermal-ambient.jpg" alt="Ambient temperature versus altitude from the NASA atmosphere model" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Atmosphere.</strong> Ambient temperature vs. altitude from the NASA model, bottoming at &minus;56 &deg;C.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="thermal-results" data-nav="Results">
+      <div class="container-article">
+        <span class="case-section-eyebrow">02 / Results</span>
+        <h2 class="case-section-title">Minimum Power for Cold Survival</h2>
+
+        <div class="sub-grid-2">
+          <div class="info-card">
+            <h4>Altitude Dependence</h4>
+            <p style="font-size:0.9rem; color:var(--ink-muted); line-height:1.7;">
+              h falls from about 21 W/m&sup2;K at launch to about 3.5 W/m&sup2;K at 27.4 km as density and Reynolds number drop. The heat-loss curves below were estimated from h and the payload's volume-average temperature, so they show the trend, not the true magnitude: the outer foam surface sits much closer to ambient than the average, and the real loss is limited by conduction through the walls to a few watts. The trend still holds: for a given interior temperature, loss is highest near 11 km, where the air first reaches &minus;56.5 &deg;C while it is still dense enough to carry heat away.
+            </p>
+          </div>
+          <div class="info-card">
+            <h4>Electronics Keep It Alive</h4>
+            <p style="font-size:0.9rem; color:var(--ink-muted); line-height:1.7;">
+              With 2.00 W and solar gain the core stays warm with a smooth gradient to the walls; with no power and no sun it tracks the falling ambient. A bisection search on power (0&ndash;20 W, 0.1 W tolerance, solar off) found that <strong>about 2.1 W</strong> keeps the core at or above 0 &deg;C: it climbs from 20 &deg;C to about 34 &deg;C near the half-hour mark, then falls back to 0 &deg;C at the end of the 1.5 h ascent.
+            </p>
+          </div>
+        </div>
+
+        <p class="note-callout">
+          <strong>Design implication:</strong> the as-built electronics dissipate 2.00 W, within the search tolerance of the 2.1 W threshold, so this payload has essentially no margin on a sunless ascent. A flight version would add insulation, a small heater or a power margin. The same physics (NASA atmosphere, altitude-varying convection, linearized radiation) carries into the <a href="grass.html" style="color:var(--periwinkle); border-bottom:1px solid var(--hairline-rose);">GRASS</a> thermal model, where the radar payload runs 10.7 W (nominal) to 16.0 W (max).
+        </p>
+
+        <div class="figure-grid-3">
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/thermal-h-altitude.jpg" alt="Convective heat transfer coefficient falling with altitude" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>h(z).</strong> Falls from ~21 to ~4 W/m&sup2;K as the air thins.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/thermal-convective-loss.jpg" alt="Estimated convective heat loss versus altitude, peaking near 11 km" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Convective loss (estimate).</strong> Based on volume-average temperature, so magnitudes are overstated; the peak near 11 km is the meaningful part.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/thermal-radiative-loss.jpg" alt="Estimated radiative heat loss versus altitude, peaking near 11 km" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Radiative loss (estimate).</strong> Same method and the same peak at the tropopause.</figcaption>
+          </figure>
+        </div>
+
+        <div class="figure-grid-2" style="margin-top:32px;">
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/thermal-anim-heated.gif" alt="Animated temperature field with internal heat generation" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>2 W + solar.</strong> The core stays warm with a smooth gradient to the walls.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/thermal-anim-coldsoak.gif" alt="Animated temperature field with no internal heat generation" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Cold soak (0 W, no sun).</strong> The interior tracks the falling ambient.</figcaption>
+          </figure>
+        </div>
+
+        <div class="figure-grid-2" style="margin-top:32px;">
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                <line x1="50" y1="250" x2="370" y2="250" stroke="#151B2E" stroke-opacity="0.4" />
+                <line x1="50" y1="250" x2="50" y2="40" stroke="#151B2E" stroke-opacity="0.4" />
+                <line x1="50" y1="190" x2="370" y2="190" stroke="#26304F" stroke-opacity="0.4" stroke-dasharray="3 4" />
+                <text x="365" y="184" text-anchor="end" fill="#26304F" font-family="Inter, Arial, sans-serif" font-size="10">0 °C</text>
+                <path d="M 50 150 C 110 110, 140 100, 170 102 C 230 108, 300 160, 370 190" stroke="#3662D6" stroke-width="2" />
+                <path d="M 50 150 C 120 190, 220 232, 370 244" stroke="#151B2E" stroke-width="1.4" stroke-dasharray="5 4" />
+                <text x="175" y="94" fill="#3662D6" font-family="Inter, Arial, sans-serif" font-size="10">2.11 W · peak ~34 °C</text>
+                <text x="260" y="236" fill="#151B2E" font-family="Inter, Arial, sans-serif" font-size="10">0 W cold-soak</text>
+                <text x="210" y="275" text-anchor="middle" fill="#4A505B" font-family="Inter, Arial, sans-serif" font-size="10">TIME → 1.5 h</text>
+              </svg>
+              <img src="../images/thermal-core-temp.jpg" alt="Core temperature versus time for heated and unheated cases" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>FIG 02.</strong> Core temperature at the minimum required power (2.11 W from the bisection, solar off) against the ambient profile: it peaks near 34 &deg;C and returns to 0 &deg;C at the end of the 1.5 h ascent.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                <rect x="70" y="60" width="110" height="150" rx="6" stroke="#26304F" stroke-width="1.4" fill="rgba(88,115,168,0.08)" />
+                <rect x="220" y="60" width="110" height="150" rx="6" stroke="#3662D6" stroke-width="1.4" fill="rgba(54,98,214,0.07)" />
+                <path d="M 80 180 C 100 160, 120 130, 170 100" stroke="#26304F" stroke-width="1.6" />
+                <path d="M 230 175 C 250 158, 270 128, 320 98" stroke="#3662D6" stroke-width="1.6" />
+                <text x="125" y="232" text-anchor="middle" fill="#4A505B" font-family="Inter, Arial, sans-serif" font-size="10">OUR MODEL</text>
+                <text x="275" y="232" text-anchor="middle" fill="#4A505B" font-family="Inter, Arial, sans-serif" font-size="10">ECLIPSE FLIGHT</text>
+                <text x="200" y="268" text-anchor="middle" fill="#4A505B" font-family="Inter, Arial, sans-serif" font-size="10">SAME TRENDS · FLIGHT RAN WARMER</text>
+              </svg>
+              <img src="../images/thermal-verification.jpg" alt="Model versus NASA Eclipse Ballooning flight data" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>FIG 03.</strong> Internal and external temperatures logged on a similar foam-box payload from the NASA Eclipse Ballooning project, used for a qualitative check. That payload was actively heated, so only the shape of the curves is comparable.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-blush" id="thermal-next" data-nav="Verification &amp; Next Steps">
+      <div class="container-article">
+        <span class="case-section-eyebrow">03 / Engineering Reflection</span>
+        <h2 class="case-section-title">Verification, Assumptions &amp; Next Steps</h2>
+
+        <div class="challenges-grid">
+          <article class="challenge-card">
+            <span class="challenge-num">01</span>
+            <h3>Verification</h3>
+            <p>We checked limiting behavior (the zero-power cold soak), sanity-checked gradients and time constants, and compared the curve shapes against a foam payload from NASA's Eclipse Ballooning project. That flight ran warmer because it was actively heated, so the comparison checks trends, not magnitudes.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">02</span>
+            <h3>Linearized Radiation</h3>
+            <p>Radiation is linearized about T<sub>sky</sub>. The error grows with the gap between the surface and the sky, but with only a few watts crossing a surface film of 1/(hA) &asymp; 1&ndash;2 K/W, the outer foam surface stays within several kelvin of ambient, so the surface-to-sky gap is small and the linear form holds up.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">03</span>
+            <h3>Lumped Interior</h3>
+            <p>Heat is spread uniformly through a lumped interior with an effective conductivity of 0.05 W/m&middot;K, and that value largely sets the core-to-wall gradient. Ascent rate is constant and loss estimates use the average temperature. Next: model individual boards, real materials and non-cubic housings like the <a href="grass.html" style="color:var(--periwinkle); border-bottom:1px solid var(--hairline-rose);">GRASS radar payload</a>.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">04</span>
+            <h3>Calibrate on Our Own Flights</h3>
+            <p>The strongest next step is comparing against logged SSI flight temperatures to compute error bars, calibrate the interior properties and convection correlation, and compute heat loss from the outer-surface temperature instead of the volume average.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="case-bottom-bar">
+    <div class="container-article case-bottom-inner">
+      <a class="case-nav-action" href="../index.html#more-projects">&larr; More Projects</a>
+      <a class="case-nav-action" href="../index.html#work">All Work</a>
+      <a class="case-nav-action" href="nfac.html">Featured: NFAC Fan Blade Test Fixture &rarr;</a>
+    </div>
+    <p class="footer-copy" style="text-align:center; margin-top:28px;">&copy; <span data-year>2026</span> Michelle Zheng &middot; <a href="mailto:miczheng@stanford.edu">miczheng@stanford.edu</a></p>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/case-ascent.js"></script>
+</body>
+</html>

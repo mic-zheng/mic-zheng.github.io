@@ -1,0 +1,178 @@
+/* ==========================================================================
+   ASCENT: the homepage as a balloon flight, ground to stratosphere
+   ========================================================================== */
+body.ascent { background: #05070F; }
+
+/* Fixed space layer: stars + the glow of the Earth's limb */
+#ascentSky {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(140% 60% at 50% 135%, rgba(80, 130, 230, 0.42) 0%, rgba(54, 98, 214, 0.16) 38%, rgba(5, 7, 15, 0) 62%),
+    linear-gradient(180deg, #070B18 0%, #05070F 100%);
+}
+#ascentStars { position: fixed; inset: 0; z-index: -1; pointer-events: none; width: 100%; height: 100%; }
+
+/* Lower atmosphere: About sits in daylight, Internships at dusk */
+body.ascent .about-band:not(.exp-band) {
+  background: linear-gradient(180deg, #EAF1FC 0%, #D3E2F7 100%);
+}
+body.ascent .exp-band {
+  background: linear-gradient(180deg, #2C4A8C 0%, #14234A 55%, #070B18 100%) !important;
+  padding-bottom: 120px;
+}
+
+/* Upper atmosphere and space: Work + footer are transparent over the stars */
+body.ascent .portfolio-section, body.ascent .site-footer { background: transparent !important; }
+body.ascent .portfolio-section { color: #E8EDF8; }
+body.ascent #work .section-title { color: #FFFFFF; }
+body.ascent #work .section-title::before { color: rgba(169, 193, 255, 0.6); }
+body.ascent .segmented-tabs { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); }
+body.ascent .tab-btn { color: rgba(232, 237, 248, 0.7); }
+body.ascent .tab-btn.active { background: #FFFFFF; color: #0A0F1E; }
+body.ascent .feature-panel + .feature-panel { border-top-color: rgba(255, 255, 255, 0.08); }
+body.ascent .feature-eyebrow { color: rgba(169, 193, 255, 0.8); }
+body.ascent .feature-num { color: #A9C1FF !important; }
+body.ascent .feature-num::after { color: rgba(232, 237, 248, 0.35); }
+body.ascent .feature-title, body.ascent .feature-title a { color: #FFFFFF !important; }
+body.ascent .feature-sub { color: rgba(232, 237, 248, 0.72); }
+body.ascent .feature-note { color: rgba(232, 237, 248, 0.5); }
+body.ascent .card-tag { background: transparent; color: rgba(232, 237, 248, 0.75); border-color: rgba(255, 255, 255, 0.18); }
+body.ascent #work .btn-primary { background: #FFFFFF; color: #0A0F1E; }
+body.ascent #work .btn-primary:hover { background: #A9C1FF; }
+body.ascent .sidequest-card .card-title { color: #FFFFFF; }
+body.ascent .sidequest-card .card-subtitle { color: rgba(232, 237, 248, 0.66); }
+body.ascent .sidequest-card .photo-frame { background: #0E1630; border-color: rgba(255, 255, 255, 0.08); }
+body.ascent .card-page-link { color: #A9C1FF; }
+body.ascent .sidequest-card:hover .card-page-link { border-color: #A9C1FF; }
+
+/* Images develop like film as they enter the frame */
+body.ascent .feature-media img, body.ascent .sidequest-card .photo-frame img {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.12);
+  transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.18, 1), transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+body.ascent .in-view .feature-media img, body.ascent .feature-media.in-view img,
+body.ascent .sidequest-card.in-view .photo-frame img { clip-path: inset(0 0 0 0); transform: scale(1); }
+body.ascent .feature-panel.in-view:hover .feature-media img { transform: scale(1.04); }
+body.ascent .sidequest-card.in-view:hover .photo-frame img { transform: scale(1.05); }
+
+/* Hero name: letters lift off one by one */
+.lift-char { display: inline-block; opacity: 0; transform: translateY(0.6em) rotate(4deg); animation: liftOff 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes liftOff { to { opacity: 1; transform: none; } }
+.intro-sub, .intro-actions, .intro-photo { opacity: 0; animation: fadeUp 1s 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.intro-photo { animation-delay: 0.5s; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Altimeter */
+.altimeter {
+  position: fixed; right: 26px; top: 50%; transform: translateY(-50%);
+  height: min(64vh, 560px); width: 150px; z-index: 40;
+  pointer-events: none; opacity: 0; transition: opacity 0.6s ease, color 0.6s ease;
+  color: #E8EDF8; font-family: var(--font-display);
+}
+.altimeter.visible { opacity: 1; }
+.altimeter.on-light { color: #111727; }
+.alt-track { position: absolute; right: 18px; top: 0; bottom: 0; width: 1px; background: currentColor; opacity: 0.35; }
+.alt-tick { position: absolute; right: 18px; width: 6px; height: 1px; background: currentColor; opacity: 0.45; transform: translateX(0); }
+.alt-tick.major { width: 12px; opacity: 0.75; }
+.alt-tick span { position: absolute; right: 18px; top: -7px; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; opacity: 0.9; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.alt-section { position: absolute; right: 62px; transform: translateY(-50%); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.55; pointer-events: auto; cursor: pointer; background: none; border: 0; color: inherit; padding: 2px 0; transition: opacity 0.3s ease; }
+.alt-section:hover, .alt-section.current { opacity: 1; }
+.alt-marker { position: absolute; right: 7px; width: 24px; height: 40px; transform: translateY(-34%); transition: top 0.12s linear; }
+.alt-marker svg { width: 100%; height: 100%; overflow: visible; }
+.alt-marker .chute { opacity: 0; transform-origin: 12px 14px; transform: scale(0.3); transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.alt-marker .balloon { transform-origin: 12px 10px; transition: opacity 0.25s ease, transform 0.35s ease; }
+.alt-marker.burst .balloon { opacity: 0; transform: scale(1.8); }
+.alt-marker.burst .chute { opacity: 1; transform: scale(1); }
+.alt-readout {
+  position: absolute; right: 44px; transform: translateY(-50%);
+  padding: 6px 10px; border: 1px solid currentColor; border-radius: 3px;
+  background: rgba(5, 7, 15, 0.55); backdrop-filter: blur(6px);
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; white-space: nowrap; font-variant-numeric: tabular-nums;
+  transition: top 0.12s linear;
+}
+.altimeter.on-light .alt-readout { background: rgba(255, 255, 255, 0.7); }
+.alt-readout small { display: block; font-size: 0.56rem; letter-spacing: 0.18em; opacity: 0.7; margin-top: 2px; }
+
+
+/* Footer: recovery */
+body.ascent .site-footer { padding-top: 140px; }
+
+@media (max-width: 1100px) { .altimeter { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .lift-char, .intro-sub, .intro-actions, .intro-photo { animation: none; opacity: 1; transform: none; }
+  body.ascent .feature-media img, body.ascent .sidequest-card .photo-frame img { clip-path: none; transform: none; transition: none !important; }
+  }
+
+/* ==========================================================================
+   ASCENT TYPE: big, variable, alive
+   ========================================================================== */
+.mega { font-family: var(--font-display); text-transform: uppercase; line-height: 0.8; white-space: nowrap; display: block; }
+
+/* Hero: hollow greeting over a solid, screen-filling name */
+.intro-title { line-height: 0.82 !important; margin-bottom: 30px !important; }
+.intro-title .t-light {
+  display: block; font-family: var(--font-display); font-weight: 800 !important; font-stretch: 62%;
+  font-size: var(--fit-greet, 4.5rem); color: transparent; -webkit-text-stroke: 1.5px rgba(169, 193, 255, 0.85);
+  letter-spacing: 0.01em; margin-bottom: 0.04em;
+}
+.intro-title .t-bold {
+  display: block; font-family: var(--font-display); font-weight: 800; font-stretch: 62%;
+  font-size: var(--fit-name, 8rem); color: #FFFFFF; letter-spacing: -0.005em;
+}
+.intro-title .lift-char { font-variation-settings: "wdth" var(--w, 62), "wght" var(--g, 800); transition: font-variation-settings 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease; }
+.intro-title .lift-char.near { color: #A9C1FF; }
+
+/* WORK: full-width outline that fills as you climb into it */
+#work .portfolio-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
+#work .section-title.mega-title { position: relative; display: inline-block; font-size: var(--fit-work, 9rem); line-height: 0.78; margin: 0; letter-spacing: -0.01em; font-stretch: 62%; font-weight: 800; }
+.mega-title .mt-outline { color: transparent; -webkit-text-stroke: 1.5px rgba(169, 193, 255, 0.55); display: block; }
+.mega-title .mt-fill { position: absolute; left: 0; top: 0; color: #FFFFFF; clip-path: inset(var(--fill-top, 100%) 0 0 0); display: block; }
+#work .segmented-tabs { margin-top: 8px; }
+
+/* Project titles: taller, and they stretch on hover */
+body.ascent .feature-title { font-family: var(--font-display) !important; font-weight: 800 !important; font-size: clamp(2.4rem, 4.4vw, 4rem) !important; line-height: 0.88 !important; font-stretch: 62% !important; letter-spacing: 0 !important; }
+body.ascent .feature-title a { font-variation-settings: "wdth" 62; transition: font-variation-settings 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease; }
+body.ascent .feature-panel:hover .feature-title a { font-variation-settings: "wdth" 68; color: #A9C1FF !important; }
+body.ascent .feature-body { position: relative; }
+body.ascent .feature-num {
+  font-family: var(--font-display) !important; font-weight: 800 !important; font-stretch: 62%;
+  font-size: clamp(5rem, 9vw, 8.5rem) !important; line-height: 0.8 !important; display: block; margin-bottom: 6px;
+  color: transparent !important; -webkit-text-stroke: 1.25px rgba(169, 193, 255, 0.7);
+}
+body.ascent .feature-num::after { content: "" !important; }
+body.ascent .sidequest-card .card-title { font-family: var(--font-display); font-weight: 800; font-stretch: 66%; text-transform: uppercase; font-size: 1.55rem; line-height: 0.95; letter-spacing: 0.01em; }
+
+/* Footer: edge-to-edge sign-off */
+body.ascent .footer-heading { font-family: var(--font-display); font-weight: 800; font-stretch: 62%; text-transform: uppercase; font-size: var(--fit-connect, 9rem) !important; line-height: 0.8 !important; white-space: nowrap; margin-bottom: 40px !important; letter-spacing: -0.005em; }
+body.ascent .footer-heading .fh-word { display: inline-block; transition: font-variation-settings 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease; font-variation-settings: "wdth" 62; }
+body.ascent .footer-heading:hover .fh-word { font-variation-settings: "wdth" 67; }
+body.ascent .footer-heading .fh-word + .fh-word { color: transparent; -webkit-text-stroke: 1.5px #A9C1FF; }
+
+#work .section-title.mega-title::before { display: none !important; }
+.intro-title .t-bold, .intro-title .t-light, .footer-heading { white-space: nowrap; }
+
+/* Comet cursor */
+.cursor-dot, .cursor-halo { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity 0.3s ease, width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1), margin 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, border-color 0.35s ease; }
+.cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #FFFFFF; box-shadow: 0 0 10px 3px rgba(246, 182, 216, 0.85), 0 0 22px 8px rgba(185, 168, 255, 0.45); }
+.cursor-halo { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1px solid rgba(201, 184, 255, 0.85); background: rgba(246, 182, 216, 0.06); box-shadow: 0 0 18px rgba(201, 184, 255, 0.35); }
+.cursor-dot.active, .cursor-halo.active { opacity: 1; }
+.cursor-halo.hot { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: rgba(246, 182, 216, 0.16); border-color: rgba(246, 182, 216, 0.95); }
+.cursor-dot.hot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
+.cursor-dust { position: fixed; z-index: 9998; pointer-events: none; border-radius: 50%; margin: -1.5px 0 0 -1.5px;
+  background: radial-gradient(circle, #FFFFFF 0%, rgba(246, 182, 216, 0.9) 45%, rgba(185, 168, 255, 0) 100%);
+  animation: dustFade 0.7s ease-out forwards; }
+@keyframes dustFade { from { opacity: 0.9; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(0.3); } }
+@media (hover: none), (pointer: coarse) { .cursor-dot, .cursor-halo, .cursor-dust { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor-dot, .cursor-halo, .cursor-dust { display: none; } }
+@media (max-width: 660px) { .intro-sub { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 4px; } }
+
+/* Comet cursor v2: a small glowing yellow star, no ring */
+.cursor-halo { display: none !important; }
+.cursor-dot { width: 18px !important; height: 18px !important; margin: -9px 0 0 -9px !important; background: none !important; box-shadow: none !important; }
+.cursor-dot svg { display: block; width: 100%; height: 100%; overflow: visible; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cursor-dot path { fill: #FFE48A; stroke: #FFD34D; stroke-width: 1.2;
+  filter: drop-shadow(0 0 3px rgba(255, 214, 90, 0.95)) drop-shadow(0 0 9px rgba(255, 196, 60, 0.6)); }
+.cursor-dot.hot { width: 18px !important; height: 18px !important; margin: -9px 0 0 -9px !important; }
+.cursor-dot.hot svg { transform: scale(1.45) rotate(36deg); }
+.cursor-dust { background: radial-gradient(circle, #FFF7D6 0%, rgba(255, 214, 90, 0.9) 45%, rgba(255, 196, 60, 0) 100%) !important; }

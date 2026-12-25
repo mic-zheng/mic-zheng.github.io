@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous Curling Robot | Michelle Zheng</title>
+  <meta name="description" content="ME 210 autonomous curling robot: gravity-ramp puck delivery, IR beacon and line sensing, and an eight-state mission controller on two Arduinos." />
+  <meta property="og:title" content="Autonomous Curling Robot | Michelle Zheng" />
+  <meta property="og:description" content="ME 210 autonomous curling robot: gravity-ramp puck delivery, IR beacon and line sensing, and an eight-state mission controller on two Arduinos." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1426'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='14' text-anchor='middle' fill='%23FFFFFF'%3EMZ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/case-ascent.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="case-header">
+    <div class="container-article case-header-inner">
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <a href="../index.html#work" class="case-back-btn">&larr; Selected Work</a>
+        <span class="case-breadcrumb-tag">05 / 06</span>
+      </div>
+      <nav class="case-jump-links" aria-label="Sections on this page">
+        <a href="#cr-overview" class="case-jump-link">Overview</a>
+        <a href="#cr-requirements" class="case-jump-link">Requirements</a>
+        <a href="#cr-mechanical" class="case-jump-link">Mechanical</a>
+        <a href="#cr-electrical" class="case-jump-link">Electrical</a>
+        <a href="#cr-sensing" class="case-jump-link">Sensing</a>
+        <a href="#cr-firmware" class="case-jump-link">Firmware</a>
+        <a href="#cr-results" class="case-jump-link">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container-article">
+        <span class="case-kicker">Stanford ME 210 &middot; Mechatronic Systems Design</span>
+        <h1 class="case-title">Autonomous Curling Robot</h1>
+
+        <div class="tldr">
+          <div class="tldr-row"><span class="tldr-label">The project</span><p class="tldr-text">An autonomous robot for ME 210's head-to-head curling tournament: infrared beacon scanning, gyro heading hold, PD line following and gravity-ramp puck delivery on two Arduinos.</p></div>
+          <div class="tldr-row"><span class="tldr-label">My role</span><p class="tldr-text">Designed the puck-delivery ramp, drivetrain and chassis, and integrated the mechanisms with the sensors and firmware.</p></div>
+          <div class="tldr-row"><span class="tldr-label">Result</span><p class="tldr-text">A complete robot that runs the full mission on its own, shown in the arena video below.</p></div>
+        </div>
+
+        <figure class="figure-block">
+          <div class="figure-frame fit-contain">
+            <img src="../images/curling-robot.jpg" alt="The finished ME 210 curling robot: laser-cut base, 3D-printed truss tower and curved delivery ramp, drive wheel, battery and wiring" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>FIG 01.</strong> The competition robot: a laser-cut Duron chassis carrying a 3D-printed PLA tower that supports a flexed Duron delivery ramp, with the drivetrain, battery and control electronics packed around it.
+          </figcaption>
+        </figure>
+
+        <div class="highlight-strip">
+          <div class="highlight-card">
+            <span class="highlight-num">8 states</span>
+            <p class="highlight-desc">Mission state machine from corner escape to reload</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">125 Hz</span>
+            <p class="highlight-desc">PD line-following loop on a 6-channel IR array</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">&mu;<sub>s</sub> = 0.36</span>
+            <p class="highlight-desc">Measured puck-on-Duron static friction, used to shape the ramp</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">1 servo</span>
+            <p class="highlight-desc">The only actuator in puck delivery; gravity does the launching</p>
+          </div>
+        </div>
+
+        <div class="case-meta-grid">
+          <div>
+            <span class="case-meta-label">Role</span>
+            <span class="case-meta-val">Mechanical Design: Drivetrain, Ramp &amp; Chassis</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Team</span>
+            <span class="case-meta-val">4 engineers</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Scope</span>
+            <span class="case-meta-val">Drivetrain &amp; Puck Delivery, Sensor Suite, Dual-Arduino Control, State-Machine Firmware</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Documentation</span>
+            <span class="case-meta-val"><a href="https://sites.google.com/stanford.edu/m3d/home" target="_blank" rel="noopener" style="color:var(--periwinkle);">Project site &#8599;</a> &middot; <a href="https://github.com/michaelnixonau/me210-curling" target="_blank" rel="noopener" style="color:var(--periwinkle);">Code &#8599;</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="cr-overview" data-nav="Overview">
+      <div class="container-article">
+        <span class="case-section-eyebrow">01 / Challenge</span>
+        <h2 class="case-section-title">The Game</h2>
+
+        <div class="two-col-split">
+          <div class="prose">
+            <p>
+              The <strong>sheet</strong> is two 4 ft &times; 8 ft particle boards laid end to end. The <strong>house</strong>, a target of 8, 18 and 24 in rings worth 5, 2 and 1 points, is centered on the seam. Two infrared beacons modulated at 909 Hz sit 10 in high on either side of the sheet, level with the house, and black tape marks the center line, the hog lines and the 16 &times; 24 in starting zones.
+            </p>
+            <p>
+              Each robot starts at a random orientation in its starting zone carrying three pucks and has two minutes to play up to eight. After each set of three it must drive fully out of the zone and back in before a person can reload it. If the front of the robot crosses its own <strong>hog line</strong> (the foul line short of the house), it takes a penalty and the shot doesn't count, so pucks have to be released short of the line and slide the rest of the way. An opponent plays on the same sheet and can knock pucks out of scoring position. The minimum requirement, called "beating the brick," was to score at least three points within two minutes with no opponent present.
+            </p>
+          </div>
+
+          <aside class="ownership-box">
+            <h3>My Role</h3>
+            <ul class="clean-list">
+              <li><strong>Puck-delivery ramp.</strong> Designed the printed PLA frame and flexed Duron ramp, measured puck friction to set the ramp profile, and integrated the servo stopper.</li>
+              <li><strong>Drivetrain.</strong> Motor and wheel mounting with D-shafts, flanged bearings and couplers so the gearmotors carry no radial load; ball caster for zero-radius turns.</li>
+              <li><strong>Chassis.</strong> 12 &times; 12 in laser-cut Duron baseplate and the mounting for every mechanical, sensor and electrical component.</li>
+            </ul>
+            <p class="teammate-credit">
+              <strong>Team:</strong> Built with Da-Hee Kim, Mathieu Johnson and Michael Nixon.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="cr-requirements" data-nav="Requirements">
+      <div class="container-article">
+        <span class="case-section-eyebrow">02 / Requirements</span>
+        <h2 class="case-section-title">Rules That Drove the Design</h2>
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>Requirement</th>
+                <th>Limit</th>
+                <th>Design response</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="governing-row"><td>Footprint in starting zone</td><td>13 &times; 13 in, 12 in tall</td><td>12 &times; 12 in chassis; 8.5 in ramp tower</td></tr>
+              <tr><td>Front may not cross own hog line</td><td>&le; 1 cm past the tape</td><td>Line array and rangefinders stop the robot at the line; pucks slide the remaining distance into the house</td></tr>
+              <tr><td>Puck height after release</td><td>&le; 1 in above the sheet</td><td>Ramp profile flattens near the base so pucks leave nearly horizontal at sheet level</td></tr>
+              <tr><td>Pucks on board</td><td>3 at a time, 8 per match</td><td>Pucks held behind the servo stopper; robot returns to its zone to reload</td></tr>
+              <tr><td>Beacon signal</td><td>909 Hz, 50% duty</td><td>10.4 ms peak-to-peak window spans about 9.5 beacon periods</td></tr>
+              <tr><td>Power and safety</td><td>Two 7.2 V NiMH packs, fuse, external kill switch</td><td>Packs in series (14.4 V) through a fuse and toggle switch to a 12 V buck converter</td></tr>
+              <tr><td>Compute and budget</td><td>Arduino Uno only; $200 parts limit</td><td>Two Unos, low-cost Duron and PLA structure</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="cr-concepts" data-nav="Concept Selection">
+      <div class="container-article">
+        <span class="case-section-eyebrow">03 / Concept Selection</span>
+        <h2 class="case-section-title">Choosing How to Launch</h2>
+
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>Concept</th>
+                <th>Launch mechanism</th>
+                <th>Actuators</th>
+                <th>Sensing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Diagonal launcher</td><td>Counter-rotating wheels fire pucks from a tube magazine</td><td>2 drive + 1 launcher motor</td><td>IR + 3 ultrasonic</td></tr>
+              <tr><td>Rotating arm</td><td>360&deg; motor-driven arm slings each puck</td><td>2 drive + 1 arm motor</td><td>IR + 2 limit switches</td></tr>
+              <tr><td>Extending arm</td><td>Arm extends over the house; servo drops the puck</td><td>2 drive + arm motor + servo</td><td>IR, 2 limit switches, line sensor</td></tr>
+              <tr class="governing-row"><td>Gravity ramp (selected)</td><td>Pucks roll down a fixed curved ramp; a servo stopper releases them</td><td>2 drive + 1 servo</td><td>IR, line array, 4 ToF, IMU</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose" style="margin-top:24px;">
+          <p>
+            The ramp turns the puck's potential energy into a launch speed set by ramp height and geometry, so exit speed stays the same from shot to shot without a motor to tune. That moved the accuracy problem from the mechanism to the robot's position and heading, which the sensor suite was built to control. It also cut the hardware to two drive motors, one caster and one servo. The team's milestones followed from this choice: beacon localization, repeatable puck placement (which set motor sizing and chassis weight), reliable feeding of all pucks from the magazine to the ramp, and calibrated tape detection.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="cr-mechanical" data-nav="Mechanical">
+      <div class="container-article">
+        <span class="case-section-eyebrow">04 / Mechanical Design</span>
+        <h2 class="case-section-title">Ramp, Drivetrain &amp; Chassis</h2>
+
+        <div class="two-col-split">
+          <div class="prose">
+            <p>
+              <strong>Ramp.</strong> Before setting the ramp profile, I measured how steep Duron has to be for a puck to start sliding on its own. On a flat 23.5 in Duron board, the puck broke free when one end was raised 8 in, giving a static friction coefficient of 0.362 (a 19.9&deg; breakaway angle). The ramp needs a section steeper than 19.9&deg; at the stopper so pucks start moving the moment it opens. It then curves down to nearly flat at the base so pucks leave at sheet level, inside the 1 in height rule. The Duron surface is flexed over a 3D-printed PLA frame, 8.54 in tall and 2.75 in wide, which holds the curve without a machined part.
+            </p>
+            <p>
+              <strong>Drivetrain.</strong> Two 12 V DC gearmotors drive high-traction scooter wheels. D-shafts, flanged bearings and shaft couplers carry the wheel loads, so the gearbox shafts see only torque and wheel alignment stays put after wall and puck collisions. A ball caster is the third contact point, which gives a zero turning radius for the beacon scan.
+            </p>
+            <p>
+              <strong>Chassis.</strong> A 12 &times; 12 in laser-cut Duron plate, 0.12 in thick, sized to the 13 &times; 13 in starting-footprint limit. Every motor, sensor and board mounts to it. Corner wheels keep the robot from snagging on the 3.5 in perimeter wall.
+            </p>
+          </div>
+          <figure class="figure-block" style="margin:0;">
+            <div class="figure-frame fit-contain" style="aspect-ratio:488/248;">
+              <img src="../images/curling-friction-test.jpg" alt="Free-body diagram and calculation of the puck-on-Duron static friction coefficient: puck slides at h = 8 in over L = 23.5 in, theta = 19.9 degrees, mu_s = 0.362" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>FIG 02.</strong> Friction test. At breakaway, the component of gravity along the slope equals the maximum static friction, so &mu;<sub>s</sub> = tan&nbsp;&theta;.</figcaption>
+          </figure>
+        </div>
+
+        <div class="equation-strip">
+          <div class="eq-box">
+            <span class="eq-label">Breakaway condition</span>
+            <span class="eq-formula">mg&middot;sin&theta; = &mu;<sub>s</sub>&middot;mg&middot;cos&theta;</span>
+          </div>
+          <div class="eq-box">
+            <span class="eq-label">Test angle</span>
+            <span class="eq-formula">&theta; = arcsin(8 / 23.5) = 19.9&deg;</span>
+          </div>
+          <div class="eq-box">
+            <span class="eq-label">Static friction</span>
+            <span class="eq-formula">&mu;<sub>s</sub> = tan&theta; = 0.362</span>
+          </div>
+        </div>
+
+        <div class="figure-grid-2" style="margin:0 0 28px;">
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/curling-ramp-drawing.jpg" alt="Drawing of the puck-delivery ramp frame: front, side and isometric views, 8.54 in tall, 2.75 in wide, 8.4 in long" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>FIG 03.</strong> Ramp frame drawing (in): a printed truss tower and ribbed side profile that hold the flexed Duron surface.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/curling-chassis-drawing.jpg" alt="Drawing of the 12 by 12 by 0.12 inch chassis plate with mounting hole pattern" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>FIG 04.</strong> Chassis plate drawing (in), with the hole pattern for the motors, ramp and electronics.</figcaption>
+          </figure>
+        </div>
+
+        <div class="figure-grid-3">
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/curling-cad.jpg" alt="CAD render of the robot base, drive wheel and motor, and truss tower" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>CAD.</strong> Ramp tower, drive wheel and gearmotor on the base.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame">
+              <img src="../images/curling-early-build.jpg" alt="Early build with the printed tower, curved ramp, wheels, motor driver and buck converter" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>First hardware.</strong> Printed tower and flexed ramp on the chassis, with the drivetrain installed.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame">
+              <img src="../images/curling-integration.jpg" alt="Robot mid-integration on a workbench with breadboard, microcontroller and wiring" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Integration.</strong> Controllers, sensors and wiring mounted around the ramp.</figcaption>
+          </figure>
+        </div>
+
+        <div class="prose" style="margin-top:28px;">
+          <p>
+            Fabrication was set up for fast iteration. The Duron chassis and ramp gave a stiff base that was easy to modify, and printed PLA brackets held the motors, sensors and ramp frame. Removable fasteners and hand-drilled mounting holes let the team move sensors as navigation needs changed, so several hardware configurations could be tested within one build phase.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="cr-electrical" data-nav="Electrical">
+      <div class="container-article">
+        <span class="case-section-eyebrow">05 / Electrical Architecture</span>
+        <h2 class="case-section-title">Two Arduinos, One Bus</h2>
+
+        <figure class="figure-block">
+          <div class="figure-frame" style="aspect-ratio:760/340; background:#FFFFFF;">
+            <svg viewBox="0 0 760 340" fill="none" style="width:96%; max-width:760px;" role="img" aria-label="Block diagram: battery through buck converter to 12 V; Arduino A runs the state machine with IMU and four ToF sensors on an I2C multiplexer, the IR beacon circuit, the servo and an L298N driving two gearmotors; Arduino B reads the six-channel line array and sends framed data over UART">
+              <g font-family="Inter, Arial, sans-serif" font-size="10.5" fill="#151B2E">
+                <!-- power -->
+                <rect x="16" y="20" width="150" height="54" rx="6" stroke="#26304F" stroke-width="1.3" fill="#F2F1F5"/>
+                <text x="91" y="42" text-anchor="middle" font-weight="500">BATTERIES</text>
+                <text x="91" y="59" text-anchor="middle" fill="#26304F">2 &#215; 7.2 V NiMH, 14.4 V</text>
+                <path d="M166 47 H204" stroke="#151B2E" stroke-width="1.2" fill="none"/><path d="M198 43 L204 47 L198 51" fill="#151B2E"/>
+                <rect x="204" y="20" width="130" height="54" rx="6" stroke="#26304F" stroke-width="1.3" fill="#F2F1F5"/>
+                <text x="269" y="42" text-anchor="middle" font-weight="500">BUCK</text>
+                <text x="269" y="59" text-anchor="middle" fill="#26304F">&#8594; 12 V bus</text>
+                <text x="350" y="40" fill="#26304F" font-size="9.5">fuse + kill switch in series &#183; 12 V &#8594; motors, V<tspan font-size="8" dy="2">in</tspan></text>
+                <text x="350" y="56" fill="#26304F" font-size="9.5">on-board 5 V regulator &#8594; logic</text>
+
+                <!-- Arduino A -->
+                <rect x="250" y="120" width="190" height="96" rx="8" stroke="#3662D6" stroke-width="1.6" fill="#EEF3FD"/>
+                <text x="345" y="146" text-anchor="middle" font-weight="500">ARDUINO UNO A</text>
+                <text x="345" y="166" text-anchor="middle" fill="#26304F">mission state machine</text>
+                <text x="345" y="182" text-anchor="middle" fill="#26304F">heading hold &#183; PD line follow</text>
+                <text x="345" y="198" text-anchor="middle" fill="#26304F">beacon scan</text>
+
+                <!-- Arduino B -->
+                <rect x="16" y="246" width="170" height="76" rx="8" stroke="#3662D6" stroke-width="1.4" fill="#FFFFFF"/>
+                <text x="101" y="270" text-anchor="middle" font-weight="500">ARDUINO UNO B</text>
+                <text x="101" y="288" text-anchor="middle" fill="#26304F">reads 6-ch line array</text>
+                <text x="101" y="304" text-anchor="middle" fill="#26304F">analog inputs</text>
+                <path d="M186 284 H230 V200 H250" stroke="#151B2E" stroke-width="1.2" fill="none"/>
+                <path d="M244 196 L250 200 L244 204" fill="#151B2E"/>
+                <text x="196" y="236" fill="#26304F" font-size="9.5">UART 19.2 kbaud</text>
+                <text x="196" y="250" fill="#26304F" font-size="9.5">sync 0xA5 0x5A</text>
+
+                <!-- Sensors left -->
+                <rect x="16" y="110" width="170" height="50" rx="6" stroke="#26304F" stroke-width="1.2" fill="#F2F1F5"/>
+                <text x="101" y="131" text-anchor="middle" font-weight="500">IR BEACON CIRCUIT</text>
+                <text x="101" y="148" text-anchor="middle" fill="#26304F">analog &#8594; A0</text>
+                <path d="M186 135 H244" stroke="#151B2E" stroke-width="1.2" fill="none"/><path d="M244 131 L250 135 L244 139" fill="#151B2E"/>
+
+                <!-- I2C mux -->
+                <rect x="500" y="100" width="150" height="50" rx="6" stroke="#26304F" stroke-width="1.2" fill="#F2F1F5"/>
+                <text x="575" y="121" text-anchor="middle" font-weight="500">PCA9548A I&#178;C MUX</text>
+                <text x="575" y="138" text-anchor="middle" fill="#26304F">ch 0&#8211;3 ToF &#183; ch 4 IMU</text>
+                <path d="M440 140 H500" stroke="#151B2E" stroke-width="1.2" fill="none"/>
+                <text x="470" y="132" text-anchor="middle" fill="#26304F" font-size="9.5">I&#178;C</text>
+                <path d="M650 116 H680" stroke="#151B2E" stroke-width="1.2" fill="none"/>
+                <path d="M650 136 H680" stroke="#151B2E" stroke-width="1.2" fill="none"/>
+                <text x="686" y="112" font-size="9.5">4&#215; VL53L1X</text>
+                <text x="686" y="124" font-size="9.5" fill="#26304F">F / B / L / R</text>
+                <text x="686" y="142" font-size="9.5">LSM6DSOX</text>
+                <text x="686" y="154" font-size="9.5" fill="#26304F">6-DoF IMU</text>
+
+                <!-- outputs -->
+                <rect x="500" y="190" width="150" height="50" rx="6" stroke="#151B2E" stroke-opacity="0.6" stroke-width="1.2" fill="#FFFFFF"/>
+                <text x="575" y="211" text-anchor="middle" font-weight="500">L298N H-BRIDGE</text>
+                <text x="575" y="228" text-anchor="middle" fill="#26304F">2 &#215; 12 V gearmotors</text>
+                <path d="M440 200 H494" stroke="#151B2E" stroke-width="1.2" fill="none"/><path d="M494 196 L500 200 L494 204" fill="#151B2E"/>
+                <text x="468" y="192" text-anchor="middle" fill="#26304F" font-size="9.5">PWM</text>
+                <rect x="500" y="266" width="150" height="50" rx="6" stroke="#151B2E" stroke-opacity="0.6" stroke-width="1.2" fill="#FFFFFF"/>
+                <text x="575" y="287" text-anchor="middle" font-weight="500">HS-311 SERVO</text>
+                <text x="575" y="304" text-anchor="middle" fill="#26304F">ramp stopper 73&#8211;157&#176;</text>
+                <path d="M420 216 V291 H494" stroke="#151B2E" stroke-width="1.2" fill="none"/><path d="M494 287 L500 291 L494 295" fill="#151B2E"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="figure-caption"><strong>FIG 05.</strong> Electrical architecture. Arduino A runs the mission and reads the IMU and rangefinders through an I&#178;C multiplexer, since all four VL53L1X sensors share one fixed address. Arduino B handles the line array and streams framed packets to A, keeping six analog reads out of A's control loop.</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Hardware</th>
+                <th>Design notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Control</td><td>2 &times; Arduino Uno, L298N dual H-bridge</td><td>A: mission logic, motors, servo, I&#178;C sensors. B: line-array processing, sent over UART</td></tr>
+              <tr><td>Actuators</td><td>2 &times; 12 V DC gearmotors, HS-311 servo</td><td>PWM through the H-bridge; the servo stopper swings between 73&deg; and 157&deg; and holds open for 2 s per release</td></tr>
+              <tr><td>Sensing</td><td>Custom IR beacon circuit, 6-channel IR line array, 4 &times; VL53L1X ToF, LSM6DSOX IMU</td><td>Beacon bearing, line position, wall distance on all four sides, and yaw rate for heading</td></tr>
+              <tr class="governing-row"><td>Power</td><td>2 &times; 7.2 V NiMH in series, fuse, toggle kill switch, buck converter</td><td>14.4 V stepped down to 12 V for the motors and each Uno's V<sub>in</sub>, with the on-board regulator supplying 5 V logic</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="cr-sensing" data-nav="Sensing">
+      <div class="container-article">
+        <span class="case-section-eyebrow">06 / Sensing</span>
+        <h2 class="case-section-title">Finding the House</h2>
+
+        <div class="deep-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;">
+          <article class="challenge-card">
+            <span class="challenge-num">IR</span>
+            <h3>Beacon Detection</h3>
+            <p>A custom analog front end built on OPA1662 op-amps. A BPW40 phototransistor feeds a transimpedance stage that converts its current to voltage. A buffer isolates that stage from an RC high-pass filter (1 &micro;F, 1 M&Omega;) re-biased at 2.5 V, which removes the steady ambient-light level. A final amplifier stage, also biased at 2.5 V, has a trimmer for adjustable gain. Firmware measures peak-to-peak voltage over a 10.4 ms window, about 9.5 periods of the 909 Hz beacon signal.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">LINE</span>
+            <h3>Tape Tracking</h3>
+            <p>Arduino B reads six IR reflectance channels and streams 8-byte packets to Arduino A at 19,200 baud, each framed by sync bytes 0xA5 and 0x5A. A channel counts as on the tape above 900 ADC counts. If no fresh packet arrives within 120 ms, the robot stops instead of steering on old data.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">ToF</span>
+            <h3>Wall Ranging</h3>
+            <p>Four VL53L1X laser rangefinders face front, back, left and right. Because they share one I&#178;C address, a PCA9548A multiplexer switches between them on a 47 ms measurement cycle. They drive the corner escape and confirm the stopping distance from the back wall before release.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">IMU</span>
+            <h3>Heading</h3>
+            <p>The LSM6DSOX gyroscope's z-axis rate is integrated into heading. At startup, 800 samples taken with the robot still set the gyro bias, which limits drift over a run. Heading is the reference for the beacon scan, the turn to the target and straight-line driving.</p>
+          </article>
+        </div>
+
+        <figure class="figure-block" style="margin-top:32px;">
+          <div class="figure-frame fit-contain" style="aspect-ratio:1280/646;">
+            <img src="../images/curling-ir-schematic.jpg" alt="Schematic of the IR beacon sensing circuit: BPW40 phototransistor, OPA1662 transimpedance amplifier, buffer, RC high-pass biased at 2.5 V, and adjustable-gain output stage to A0" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="figure-caption"><strong>FIG 06.</strong> Beacon sensing circuit: transimpedance amplifier, buffer, 2.5 V-biased high-pass filter and adjustable-gain output stage feeding analog pin A0.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="cr-firmware" data-nav="Firmware">
+      <div class="container-article">
+        <span class="case-section-eyebrow">07 / Firmware &amp; Control</span>
+        <h2 class="case-section-title">An Eight-State Mission</h2>
+
+        <figure class="figure-block">
+          <div class="figure-frame" style="aspect-ratio:760/300; background:#FFFFFF;">
+            <svg viewBox="0 0 760 300" fill="none" style="width:96%; max-width:760px;" role="img" aria-label="State machine: Corner Start, Scanning, Turn to Midpoint, Forward, Line Follow, Open Hold, Reverse, Wait, then manual reload back to Corner Start">
+              <g font-family="Inter, Arial, sans-serif" font-size="10.5" fill="#151B2E">
+                <!-- row 1 -->
+                <rect x="20" y="40" width="150" height="62" rx="8" stroke="#26304F" stroke-width="1.4" fill="#F2F1F5"/>
+                <text x="95" y="64" text-anchor="middle" font-weight="500">1 CORNER START</text>
+                <text x="95" y="82" text-anchor="middle" fill="#26304F" font-size="9.5">ToF: pivot toward open side</text>
+                <rect x="206" y="40" width="150" height="62" rx="8" stroke="#26304F" stroke-width="1.4" fill="#F2F1F5"/>
+                <text x="281" y="64" text-anchor="middle" font-weight="500">2 SCANNING</text>
+                <text x="281" y="82" text-anchor="middle" fill="#26304F" font-size="9.5">360&#176; IR map, 8&#176; steps</text>
+                <rect x="392" y="40" width="160" height="62" rx="8" stroke="#26304F" stroke-width="1.4" fill="#F2F1F5"/>
+                <text x="472" y="64" text-anchor="middle" font-weight="500">3 TURN TO MIDPOINT</text>
+                <text x="472" y="82" text-anchor="middle" fill="#26304F" font-size="9.5">gyro turn, &#177;2&#176;</text>
+                <rect x="588" y="40" width="150" height="62" rx="8" stroke="#26304F" stroke-width="1.4" fill="#F2F1F5"/>
+                <text x="663" y="64" text-anchor="middle" font-weight="500">4 FORWARD</text>
+                <text x="663" y="82" text-anchor="middle" fill="#26304F" font-size="9.5">heading hold, 1 s</text>
+                <!-- row 2 -->
+                <rect x="588" y="190" width="150" height="62" rx="8" stroke="#3662D6" stroke-width="1.5" fill="#EEF3FD"/>
+                <text x="663" y="214" text-anchor="middle" font-weight="500">5 LINE FOLLOW</text>
+                <text x="663" y="232" text-anchor="middle" fill="#26304F" font-size="9.5">PD on line error</text>
+                <rect x="392" y="190" width="160" height="62" rx="8" stroke="#3662D6" stroke-width="1.5" fill="#EEF3FD"/>
+                <text x="472" y="214" text-anchor="middle" font-weight="500">6 OPEN HOLD</text>
+                <text x="472" y="232" text-anchor="middle" fill="#26304F" font-size="9.5">brake, servo open 2 s</text>
+                <rect x="206" y="190" width="150" height="62" rx="8" stroke="#26304F" stroke-width="1.4" fill="#F2F1F5"/>
+                <text x="281" y="214" text-anchor="middle" font-weight="500">7 REVERSE</text>
+                <text x="281" y="232" text-anchor="middle" fill="#26304F" font-size="9.5">gyro-straight, to 150 mm</text>
+                <rect x="20" y="190" width="150" height="62" rx="8" stroke="#26304F" stroke-width="1.4" fill="#F2F1F5"/>
+                <text x="95" y="214" text-anchor="middle" font-weight="500">8 WAIT</text>
+                <text x="95" y="232" text-anchor="middle" fill="#26304F" font-size="9.5">5 s pause</text>
+                <!-- arrows -->
+                <path d="M170 71 H200" stroke="#151B2E" stroke-width="1.2" fill="none"/><path d="M200 67 L206 71 L200 75" fill="#151B2E"/>
+                <path d="M356 71 H386" stroke="#151B2E" stroke-width="1.2" fill="none"/><path d="M386 67 L392 71 L386 75" fill="#151B2E"/>
+                <path d="M552 71 H582" stroke="#151B2E" stroke-width="1.2" fill="none"/><path d="M582 67 L588 71 L582 75" fill="#151B2E"/>
+                <path d="M663 102 V184" stroke="#151B2E" stroke-width="1.2" fill="none"/><path d="M659 184 L663 190 L667 184" fill="#151B2E"/>
+                <text x="671" y="150" fill="#26304F" font-size="9.5">1 s elapsed</text>
+                <path d="M588 221 H558" stroke="#151B2E" stroke-width="1.2" fill="none"/><path d="M558 217 L552 221 L558 225" fill="#151B2E"/>
+                <text x="570" y="262" text-anchor="middle" fill="#26304F" font-size="9">ToF + hog line</text>
+                <path d="M392 221 H362" stroke="#151B2E" stroke-width="1.2" fill="none"/><path d="M362 217 L356 221 L362 225" fill="#151B2E"/>
+                <path d="M206 221 H176" stroke="#151B2E" stroke-width="1.2" fill="none"/><path d="M176 217 L170 221 L176 225" fill="#151B2E"/>
+                <path d="M95 252 V282 H745 V71 H744" stroke="#151B2E" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><path d="M744 67 L738 71 L744 75" fill="#151B2E"/>
+                <text x="330" y="276" fill="#26304F" font-size="9.5">5 s elapsed &#8594; restart cycle at FORWARD</text>
+                <text x="16" y="28" fill="#26304F" font-size="9.5">start &#8595;</text>
+                <path d="M281 40 V18 H663 V34" stroke="#3662D6" stroke-width="1" stroke-dasharray="3 4" fill="none"/><path d="M659 34 L663 40 L667 34" fill="#3662D6"/>
+                <text x="472" y="13" text-anchor="middle" fill="#3662D6" font-size="9">no two peaks found &#8594; skip to FORWARD</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="figure-caption"><strong>FIG 07.</strong> Mission state machine. Each state has one job and an explicit exit condition. If the scan can't resolve two beacons, the robot skips the turn and drives forward rather than stalling. After each release it backs up, pauses and starts the next cycle from the forward leg.</figcaption>
+        </figure>
+
+        <div class="figure-grid-2" style="margin:32px 0;">
+        <figure class="figure-block video-block portrait" style="margin:0;">
+          <video controls playsinline preload="none" poster="../images/curling-run-poster.jpg"><source src="../videos/curling-run.mp4" type="video/mp4" />Your browser does not support embedded video.</video>
+          <figcaption class="figure-caption"><strong>VIDEO.</strong> A run on the arena: the robot leaves its starting zone, turns to find the beacons and drives down the sheet toward the house.</figcaption>
+        </figure>
+        <figure class="figure-block video-block portrait" style="margin:0;">
+          <video controls playsinline preload="none" poster="../images/curling-run-2-poster.jpg"><source src="../videos/curling-run-2.mp4" type="video/mp4" />Your browser does not support embedded video.</video>
+          <figcaption class="figure-caption"><strong>VIDEO.</strong> Driving the arena during testing, March 2026.</figcaption>
+        </figure>
+        </div>
+
+        <div class="equation-strip">
+          <div class="eq-box">
+            <span class="eq-label">Line position error</span>
+            <span class="eq-formula">e = (&Sigma; w<sub>i</sub>) / n<sub>active</sub></span>
+          </div>
+          <div class="eq-box">
+            <span class="eq-label">Low-pass filter</span>
+            <span class="eq-formula">&ecirc;<sub>k</sub> = 0.45&middot;&ecirc;<sub>k&minus;1</sub> + 0.55&middot;e<sub>k</sub></span>
+          </div>
+          <div class="eq-box">
+            <span class="eq-label">PD steering</span>
+            <span class="eq-formula">u = 25&middot;&ecirc;<sub>k</sub> + 65&middot;(&ecirc;<sub>k</sub> &minus; &ecirc;<sub>k&minus;1</sub>)</span>
+          </div>
+        </div>
+        <p style="font-size:0.84rem; color:var(--ink-muted); margin:-12px 0 24px;">w<sub>i</sub> = weights &minus;5, &minus;3, &minus;1, +1, +3, +5 for the six channels from right to left, summed over channels on the tape; n<sub>active</sub> = number of channels on the tape; u = PWM difference applied between the left and right wheels. The loop runs every 8 ms (125 Hz).</p>
+
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>Controller</th>
+                <th>Law</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="governing-row"><td>Line follow</td><td>PD, K<sub>p</sub> = 25, K<sub>d</sub> = 65</td><td>Forward speed drops by 18 PWM per unit of error, so the robot slows into curves instead of overshooting the tape. If the line is lost for 3 frames, it pivots toward the side where the line was last seen</td></tr>
+              <tr><td>Heading hold</td><td>P, K<sub>p</sub> = 2.0 PWM/deg</td><td>Correction clamped to &plusmn;35 PWM. Used for the forward and reverse legs. Base PWM is trimmed per side (144 left, 190 right) to offset the mismatch between the two motors</td></tr>
+              <tr><td>Beacon aim</td><td>Threshold and midpoint</td><td>Samples IR every 8&deg; over a full turn. Threshold is set at 50% between the minimum and maximum readings, and the scan is rejected if the contrast is under 50 counts. Two peaks at least 40&deg; apart give the bearing to the house as their midpoint</td></tr>
+              <tr><td>Corner escape</td><td>Rule-based on ToF</td><td>If the back is open (&gt; 254 mm), reverse-pivot toward the side with more room; if the front is open, forward-pivot toward it</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-blush" id="cr-results" data-nav="Results">
+      <div class="container-article">
+        <span class="case-section-eyebrow">08 / Results</span>
+        <h2 class="case-section-title">Results &amp; Takeaways</h2>
+
+        <div class="challenges-grid">
+          <article class="challenge-card">
+            <span class="challenge-num">01</span>
+            <h3>Simple Mechanism, Measured First</h3>
+            <p>Using gravity to launch the pucks left one actuator in the delivery system. A quick friction test set the ramp profile before anything was printed, and with exit speed fixed by geometry, accuracy came down to the robot's position and heading, which the sensors and controllers were built to manage.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">02</span>
+            <h3>Test Each Subsystem First</h3>
+            <p>The codebase holds more than 30 single-purpose test programs (motors, servo, gyro, compass, rangefinders, IR mapping, three generations of line following) before the full arena program. Each subsystem was proven alone, so integration failures could be traced to interactions rather than to individual parts.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">03</span>
+            <h3>Partition the Computing</h3>
+            <p>Moving line-sensor processing to a second Arduino kept the 125 Hz control loop free of six analog reads per cycle. The framed UART link and the 120 ms stale-data cutoff meant a dropped connection stopped the robot instead of letting it steer on old data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="case-bottom-bar">
+    <div class="container-article case-bottom-inner">
+      <a class="case-nav-action" href="jetpack-labs.html">&larr; Jetpack Labs</a>
+      <a class="case-nav-action" href="../index.html#work">All Work</a>
+      <a class="case-nav-action" href="structural-opt.html">Next: Motor-Driven Impulse Machine &rarr;</a>
+    </div>
+    <p class="footer-copy" style="text-align:center; margin-top:28px;">&copy; <span data-year>2026</span> Michelle Zheng &middot; <a href="mailto:miczheng@stanford.edu">miczheng@stanford.edu</a></p>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/case-ascent.js"></script>
+</body>
+</html>

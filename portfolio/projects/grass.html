@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRASS Balloon Payload | Michelle Zheng</title>
+  <meta name="description" content="Requirements, thermal design, recovery and Greenland launch planning for a balloon-borne ice-sheet radar experiment with the Stanford Radio Glaciology Lab." />
+  <meta property="og:title" content="GRASS Balloon Payload | Michelle Zheng" />
+  <meta property="og:description" content="Requirements, thermal design, recovery and Greenland launch planning for a balloon-borne ice-sheet radar experiment with the Stanford Radio Glaciology Lab." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1426'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='14' text-anchor='middle' fill='%23FFFFFF'%3EMZ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/case-ascent.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="case-header">
+    <div class="container-article case-header-inner">
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <a href="../index.html#work" class="case-back-btn">&larr; Selected Work</a>
+        <span class="case-breadcrumb-tag">03 / 06</span>
+      </div>
+      <nav class="case-jump-links" aria-label="Sections on this page">
+        <a href="#grass-overview" class="case-jump-link">Science &amp; Role</a>
+        <a href="#grass-requirements" class="case-jump-link">Requirements</a>
+        <a href="#grass-trades" class="case-jump-link">Experiment Trades</a>
+        <a href="#grass-thermal" class="case-jump-link">Thermal</a>
+        <a href="#grass-recovery" class="case-jump-link">Structures &amp; Recovery</a>
+        <a href="#grass-launch" class="case-jump-link">Launch Ops</a>
+        <a href="#grass-verification" class="case-jump-link">Verification</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container-article">
+        <span class="case-kicker">SSI Balloons &times; Stanford Radio Glaciology Lab</span>
+        <h1 class="case-title">Glacial Radar &amp; Stratospheric Sounder (GRASS)</h1>
+
+        <div class="tldr">
+          <div class="tldr-row"><span class="tldr-label">The project</span><p class="tldr-text">A 0&ndash;30 km balloon radar experiment with Stanford's Radio Glaciology Lab, testing whether Earth's ice sheets can be sounded by radar from orbit.</p></div>
+          <div class="tldr-row"><span class="tldr-label">My role</span><p class="tldr-text">Requirements flowdown, structures, thermal, recovery and launch planning for a flight over Greenland.</p></div>
+          <div class="tldr-row"><span class="tldr-label">Status</span><p class="tldr-text">Pathfinder flights complete; radar architecture being finalized with the lab. <span style="color:var(--ink-soft);">Last updated December 2026.</span></p></div>
+        </div>
+
+        <figure class="figure-block">
+          <div class="figure-frame">
+            <img src="../images/grass-payload.jpg" alt="GRASS pathfinder payload: stacked electronics shelves on a foam base" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>FIG 01.</strong> Pathfinder payload during integration. The pathfinders are modular so avionics can be debugged and re-zip-tied on site; the final structure will be built around the flight radar hardware.
+          </figcaption>
+        </figure>
+
+        <div class="highlight-strip">
+          <div class="highlight-card">
+            <span class="highlight-num">0&ndash;30 km</span>
+            <p class="highlight-desc">Continuous altitude sweep in a single latex-balloon ascent</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">45 + 435 MHz</span>
+            <p class="highlight-desc">Both ITU candidate bands, measured over the same scene at the same time</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">6 &rarr; 13</span>
+            <p class="highlight-desc">Mission requirements flowed down into derived, testable requirements</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">10.7 / 16.0 W</span>
+            <p class="highlight-desc">Cold- and hot-case heat loads kept inside the 0&ndash;45 &deg;C band in the preliminary model</p>
+          </div>
+        </div>
+
+        <div class="case-meta-grid">
+          <div>
+            <span class="case-meta-label">Role</span>
+            <span class="case-meta-val">Requirements, Structures, Thermal, Recovery, Launch Ops</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Partners</span>
+            <span class="case-meta-val">SSI Balloons Team &middot; Stanford Radio Glaciology Lab</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Scope</span>
+            <span class="case-meta-val">Requirements Flowdown, Experiment Trades, Interfaces &amp; Budgets, Verification, Greenland ConOps</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Status</span>
+            <span class="case-meta-val">Pathfinder flights &middot; radar architecture being finalized with the lab</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="grass-overview" data-nav="Science &amp; Role">
+      <div class="container-article">
+        <span class="case-section-eyebrow">01 / Science Context</span>
+        <h2 class="case-section-title">Can We Sound Earth's Ice from Orbit?</h2>
+
+        <div class="two-col-split">
+          <div class="prose">
+            <p>
+              Polar ice sheets are the largest source of uncertainty in IPCC sea-level projections for 2100, and the conditions under the ice that control how it flows are measured with ice-penetrating radar. Today that means ground teams or aircraft flying about 500 m above the ice, which is expensive and rarely repeated. Only about <strong>36% of Antarctica</strong> has ever been radar-surveyed.
+            </p>
+            <p>
+              A sounder in polar orbit could cover both ice sheets on a regular schedule, as MARSIS and SHARAD already do on Mars. On Earth the open question is <strong>clutter</strong>: off-nadir surface returns arriving at the same time as the echo you want. Whether clutter decays faster or slower than the target echo with altitude decides whether detectability gets better or worse from orbit.
+            </p>
+            <p>
+              A latex balloon climbs continuously to burst near 30 km, so it sweeps altitude while the in-ice illumination angle changes steeply below ~10 km and levels off near 30 km. The plan is to compare measured return profiles against five simulated clutter models. Thirty kilometers is the balloon's ceiling, <em>not</em> an orbital proxy: balloon data can constrain high-altitude scattering models, but extending to orbit still needs validated models and link budgets.
+            </p>
+          </div>
+
+          <div>
+            <aside class="ownership-box">
+              <h3>My Role</h3>
+              <ul class="clean-list">
+                <li><strong>Requirements:</strong> Defined the mission and derived requirements so the experiment and the vehicle would actually answer the lab's question.</li>
+                <li><strong>Mechanical:</strong> Payload structure and mass budget.</li>
+                <li><strong>Thermal:</strong> First-principles heat-load and thermal-mass analysis, and the enclosure decision.</li>
+                <li><strong>Recovery:</strong> Drogue and main parachutes, backup tracking.</li>
+                <li><strong>Launch operations:</strong> Site selection, trajectory prediction, scrub criteria, launch-day ops.</li>
+              </ul>
+              <p class="teammate-credit">
+                <strong>Radio Glaciology Lab:</strong> Posed the research question, set the ITU candidate bands (45 / 435 MHz) and site needs, and provided the ORCA SDR radar codebase, Peregrine designs and loaned hardware. The SSI Balloons team handled radar integration, avionics, comms, recovery and launch.
+              </p>
+            </aside>
+            <figure class="figure-block" style="margin:24px 0 0;">
+              <div class="figure-frame fit-contain tall" style="aspect-ratio:3/4;">
+                <img src="../images/grass-concept.jpg" alt="Measurement geometry: balloon at increasing altitude with signal and clutter paths to the ice surface and firn" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>FIG 02.</strong> Measurement geometry: the clutter footprint grows as the balloon climbs (adapted from Culberg, 2019).</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="figure-grid-3">
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/grass-radargram-antarctica.jpg" alt="Airborne radargram of an ice sheet with the ice surface, firn, englacial layers, a subglacial lake and the bed labeled" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>What glaciologists read.</strong> An airborne radargram: ice surface, firn, englacial layers, a subglacial lake and the bed, more than 3 km down.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/grass-radargram-clutter.jpg" alt="Radargram with hyperbolic returns crossing beneath the bright surface echo" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>What gets in the way.</strong> Hyperbolic returns from off-nadir scatterers arrive at the same time as echoes from below and can hide them. This is the clutter GRASS measures.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/grass-mars-polar.jpg" alt="Elevation maps of the Martian north and south polar caps, Planum Boreum and Planum Australe" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Done on Mars.</strong> Planum Boreum and Planum Australe, the Martian polar ice caps that orbital sounders like SHARAD have mapped from orbit.</figcaption>
+          </figure>
+        </div>
+
+        <figure class="figure-block" style="margin:32px 0 0;">
+          <div class="figure-frame fit-contain" style="aspect-ratio:1792/996;">
+            <img src="../images/grass-clutter-models.jpg" alt="Five panels of simulated signal-to-noise ratio versus depth at altitudes from 5 to 30 km, one panel per clutter model" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="figure-caption"><strong>Simulated clutter cases.</strong> Predicted signal-to-noise ratio vs. depth at 435 MHz for altitudes from 5 to 30 km, under five assumptions: no clutter, surface clutter (stationary or fractal roughness), and surface plus firn-layer clutter. The flight's measured profiles are compared against these cases to see which one the ice actually follows.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" id="grass-requirements" data-nav="Requirements">
+      <div class="container-article">
+        <span class="case-section-eyebrow">02 / Requirements Flowdown</span>
+        <h2 class="case-section-title">From a Science Question to Testable Numbers</h2>
+
+        <p class="note-callout" style="margin:0 0 24px;">
+          <strong>Mission objective:</strong> Measure radar received power vs. altitude (0&ndash;30 km) at 45 and 435 MHz over a representative ice sheet, to determine how clutter scales with altitude relative to the target echo.
+        </p>
+
+        <figure class="figure-block">
+          <div class="figure-frame fit-contain" style="aspect-ratio:2000/842;">
+            <img src="../images/grass-req-flowdown.png" alt="Requirements flowdown diagram from the mission objective to six mission requirements and their derived requirements" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="figure-caption"><strong>FIG 03.</strong> Requirements flowdown: the mission objective splits into six mission requirements (MR-1 to MR-6), each with derived requirements the payload is designed and tested against.</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Mission requirement</th>
+                <th>Derived requirements</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="code-cell">MR-1</td>
+                <td><strong>Altitude coverage:</strong> sample continuously from the surface to ~30 km</td>
+                <td>Reach &ge; 30 km (latex burst altitude) &middot; ascend continuously at ~5 m/s with no altitude holds</td>
+              </tr>
+              <tr>
+                <td class="code-cell">MR-2</td>
+                <td><strong>Frequency:</strong> measure 45 and 435 MHz simultaneously over the same scene</td>
+                <td>One radar transmits and receives both bands (Ettus SDR + ORCA; 45 MHz via frequency mixing) &middot; broad, nadir-facing beam with no aiming, within the mass cap (half-wave dipoles: 3.2 m, 33 cm)</td>
+              </tr>
+              <tr>
+                <td class="code-cell">MR-3</td>
+                <td><strong>Scene:</strong> ground track stays over homogeneous ice sheet</td>
+                <td>Predicted track stays over representative ice for the full ascent (HABSim, site selection) &middot; ~5 m/s ascent gives ~20 s of pulses per 100 m bin while limiting drift</td>
+              </tr>
+              <tr>
+                <td class="code-cell">MR-4</td>
+                <td><strong>Geometry:</strong> altitude, position and attitude known for every pulse</td>
+                <td>All sensors timestamped to a shared GPS time base &middot; attitude known to &plusmn;2&deg; (fixed mount; tilt corrected in processing)</td>
+              </tr>
+              <tr>
+                <td class="code-cell">MR-5</td>
+                <td><strong>Sensitivity:</strong> detect the surface echo at 30 km</td>
+                <td>Surface-echo SNR &ge; 10 dB after averaging the pulses in one 100 m bin &middot; transmit/receive isolation &ge; 30 dB so the receiver doesn't saturate</td>
+              </tr>
+              <tr>
+                <td class="code-cell">MR-6</td>
+                <td><strong>Data return:</strong> recover the payload and its onboard radar data</td>
+                <td>Landing descent &le; 5 m/s (1 ft drogue; 4 ft main released at 2,000 ft) &middot; &ge; 2 independently powered trackers &middot; predicted landing site reachable by the chase team</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.84rem; color:var(--ink-muted);">
+          Launch constraints: 4 lb design target; NOTAM and Stanford EH&amp;S review; SSI scrub criteria. FAA Part 101 / ICAO applicability is re-verified against the final package and suspension design before each launch.
+        </p>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="grass-trades" data-nav="Experiment Trades">
+      <div class="container-article">
+        <span class="case-section-eyebrow">03 / Experiment Design Trades</span>
+        <h2 class="case-section-title">Six Decisions That Shaped the Payload</h2>
+
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>Trade</th>
+                <th>Options</th>
+                <th>Key drivers</th>
+                <th>Decision</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Frequency</strong></td>
+                <td>45 only &middot; 435 only &middot; both</td>
+                <td>Both are ITU candidates for an orbital sounder. Measuring both together cancels drift and surface conditions. At 45 MHz (&lambda; = 6.7 m) the surface looks smooth below ~0.83 m bumps; at 435 MHz (&lambda; = 0.69 m), below ~0.09 m, so more clutter is expected</td>
+                <td>Both simultaneously (lab requirement)</td>
+                <td><span class="status-pill status-meets">Decided</span></td>
+              </tr>
+              <tr>
+                <td><strong>2. Radar hardware</strong></td>
+                <td>Custom radio board &middot; Ettus SDR + ORCA &middot; dedicated pulse modules</td>
+                <td>Lab advised against a custom radio. ORCA is open-source and flight-proven on Peregrine; the B205mini is 24 g with 56 MHz bandwidth at ~$1.5k. A custom board adds risk for no science gain</td>
+                <td>Ettus SDR running ORCA</td>
+                <td><span class="status-pill status-meets">Decided</span></td>
+              </tr>
+              <tr class="governing-row">
+                <td><strong>3. Antenna</strong></td>
+                <td>3-element Yagis &middot; horizontal half-wave dipoles</td>
+                <td>Two Yagis alone weighed ~4 lb, the entire mass cap. Dipoles weigh grams, are cheap, and are disposable on landing, at a cost of ~2 dBi vs. ~6 dBi (~8 dB less two-way). A wide beam suits observing clutter</td>
+                <td>Dipoles: ~3.2 m @ 45 MHz, ~33 cm @ 435 MHz</td>
+                <td><span class="status-pill status-progress">Designed; not built</span></td>
+              </tr>
+              <tr>
+                <td><strong>4. Pointing</strong></td>
+                <td>Gimbal to nadir &middot; fixed mount + attitude logging</td>
+                <td>A horizontal dipole radiates strongest straight down, and its nadir gain doesn't change as the payload spins; only pendulum tilt matters. A gimbal adds mass, power and a failure mode</td>
+                <td>Fixed horizontal mount + IMU attitude per pulse</td>
+                <td><span class="status-pill status-meets">Decided</span></td>
+              </tr>
+              <tr>
+                <td><strong>5. Altitude sampling</strong></td>
+                <td>Continuous ascent &middot; stops at set altitudes</td>
+                <td>Continuous ascent samples pulses fast enough. Stopping needs ValBal-style venting and ballast: mass, complexity and extra FAA coordination</td>
+                <td>Continuous ascent</td>
+                <td><span class="status-pill status-meets">Decided</span></td>
+              </tr>
+              <tr>
+                <td><strong>6. Drift tolerance</strong></td>
+                <td>Minimize drift &middot; accept drift over uniform ice</td>
+                <td>Tens of miles of drift per flight. Acceptable to the lab if the whole track stays over representative ice, since footprint growth is part of the measurement. Alaska ruled out as unrepresentative</td>
+                <td>Accept drift; track must stay over homogeneous ice</td>
+                <td><span class="status-pill status-meets">Decided</span> <span class="status-pill status-planned">via site selection + HABSim</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-grid-2" style="margin:28px 0 0;">
+          <div>
+            <span class="case-meta-label" style="margin-bottom:10px;">System Architecture: Interfaces &amp; Budgets</span>
+            <div class="table-wrap">
+              <table class="eng-table">
+                <thead><tr><th>Subsystem</th><th>Hardware</th><th>Key interface or budget</th></tr></thead>
+                <tbody>
+                  <tr><td>Radar</td><td>Ettus B205mini-i + ORCA, 45 MHz conversion and amplifier, dipoles</td><td>Tx/Rx isolation &ge; 30 dB; 2.8&ndash;4.3 W plus amplifier</td></tr>
+                  <tr><td>Avionics</td><td>Raspberry Pi, ESP32-S3, GPS + RTC, BNO055 IMU, barometers</td><td>Shared GPS time base for every pulse; attitude to &plusmn;2&deg;</td></tr>
+                  <tr><td>Power</td><td>INIU 20,000 mAh pack</td><td>74 Wh capacity against 10.7&ndash;16.0 W in flight</td></tr>
+                  <tr class="governing-row"><td>Structures &amp; thermal</td><td>Foam enclosure over a PLA frame</td><td>0&ndash;45 &deg;C band set by battery and SDR; 4 lb mass target</td></tr>
+                  <tr><td>Comms &amp; tracking</td><td>RockBLOCK 9603 Iridium, SPOT, Featherweight</td><td>&ge; 2 independently powered trackers</td></tr>
+                  <tr><td>Recovery</td><td>1 ft drogue, 4 ft main, chute release, swivel</td><td>Landing descent &le; 5 m/s</td></tr>
+                  <tr><td>Launch ops</td><td>HABSim, site selection, scrub criteria</td><td>Ground track over homogeneous ice; recoverable landing</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <figure class="figure-block" style="margin:0;">
+            <div class="figure-frame fit-contain" style="aspect-ratio:4/3;">
+              <img src="../images/grass-sdr.jpg" alt="Ettus USRP B205mini-i software-defined radio" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>FIG 04.</strong> Ettus B205mini-i: 24 g, running the lab's open-source ORCA radar code.</figcaption>
+          </figure>
+        </div>
+
+        <div class="figure-grid-2" style="margin:28px 0 0;">
+          <figure class="figure-block">
+            <div class="figure-frame">
+              <img src="../images/grass-avionics.jpg" alt="Flight computer board with GPS, IMU and sensor breakouts" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Avionics.</strong> Flight computer board carrying the GPS, IMU, barometric sensors and logging that give every radar pulse a time, position and attitude.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/grass-trackers.jpg" alt="Featherweight GPS tracker and RockBLOCK Iridium modem with antennas" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Tracking.</strong> Independently powered trackers: Featherweight GPS (radio link) and RockBLOCK Iridium (satellite link).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="grass-thermal" data-nav="Thermal">
+      <div class="container-article">
+        <span class="case-section-eyebrow">04 / Thermal Analysis</span>
+        <h2 class="case-section-title">Can a Foam Box Keep the Radar Alive?</h2>
+
+        <div class="prose" style="margin-bottom:22px;">
+          <p>
+            The question was whether the electronics could ride in a Styrofoam box without freezing during the &minus;56 &deg;C tropopause crossing or overheating from 16 W trapped inside. I set the thermal requirements from manufacturer limits, built the power and mission timeline, and wrote a lumped transient model that runs both power cases through the full flight.
+          </p>
+        </div>
+
+        <div class="deep-tabs" role="tablist" aria-label="Thermal analysis">
+          <button type="button" class="deep-tab-btn active" role="tab" aria-selected="true" data-deep-tab="th-req">1. Requirements &amp; Loads</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="th-model">2. Lumped Model &amp; Results</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="th-enclosure">3. Enclosure Trade</button>
+        </div>
+
+        <div class="deep-panel active" id="deep-th-req" role="tabpanel">
+          <div class="sub-grid-2">
+            <div>
+              <span class="case-meta-label" style="margin-bottom:10px;">Component Limits (manufacturer ratings)</span>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead><tr><th>ID</th><th>Component</th><th>Range</th></tr></thead>
+                  <tbody>
+                    <tr class="governing-row"><td class="code-cell">TH-1</td><td>INIU 20,000 mAh power bank</td><td class="num-cell">0 to +45 &deg;C</td></tr>
+                    <tr class="governing-row"><td class="code-cell">TH-2</td><td>Ettus B205mini-i SDR</td><td class="num-cell">0 to +45 &deg;C</td></tr>
+                    <tr><td class="code-cell">TH-3</td><td>Raspberry Pi 5</td><td class="num-cell">0 to +50 &deg;C</td></tr>
+                    <tr><td class="code-cell">TH-4</td><td>ESP32-S3 flight computer</td><td class="num-cell">&minus;40 to +65 &deg;C</td></tr>
+                    <tr><td class="code-cell">TH-5</td><td>RockBLOCK 9603</td><td class="num-cell">&minus;40 to +85 &deg;C</td></tr>
+                    <tr><td class="code-cell">TH-6</td><td>BNO055, BMP390, MPL3115A2</td><td class="num-cell">&minus;40 to +85 &deg;C</td></tr>
+                    <tr><td class="code-cell">TH-7</td><td>microSD (industrial)</td><td class="num-cell">&minus;40 to +85 &deg;C</td></tr>
+                    <tr><td class="code-cell">TH-8</td><td>GPS, 45 MHz mod, amplifier</td><td>TBD (not selected)</td></tr>
+                    <tr><td class="code-cell">TH-9</td><td>PLA frame</td><td class="num-cell">&lt; ~55 &deg;C</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.84rem; color:var(--ink-muted);">The power bank and SDR set the 0&ndash;45 &deg;C design band.</p>
+            </div>
+            <div>
+              <span class="case-meta-label" style="margin-bottom:10px;">Internal Dissipation, Q = P<sub>load</sub> / &eta; (&eta; = 0.88)</span>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead><tr><th>Source</th><th>Case A</th><th>Case B</th></tr></thead>
+                  <tbody>
+                    <tr><td>B205mini-i + 45 MHz mod</td><td class="num-cell">2.8 W</td><td class="num-cell">4.3 W</td></tr>
+                    <tr><td>Raspberry Pi 5</td><td class="num-cell">5.0 W</td><td class="num-cell">6.5 W</td></tr>
+                    <tr><td>Amplifier (5% duty avg.)</td><td class="num-cell">0.4 W</td><td class="num-cell">1.5 W</td></tr>
+                    <tr><td>Avionics (always on)</td><td class="num-cell">1.2 W</td><td class="num-cell">1.8 W</td></tr>
+                    <tr class="governing-row"><td>Heat inside, radar on</td><td class="num-cell">10.7 W</td><td class="num-cell">16.0 W</td></tr>
+                    <tr><td>Heat inside, radar off</td><td class="num-cell">1.4 W</td><td class="num-cell">2.0 W</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <span class="case-meta-label" style="margin:16px 0 10px;">Mission Timeline</span>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead><tr><th>Phase</th><th>Duration</th><th>Profile</th></tr></thead>
+                  <tbody>
+                    <tr><td>Pad hold</td><td class="num-cell">45 min</td><td>0 m, 3 m/s wind; radar on at T&minus;5 min</td></tr>
+                    <tr><td>Ascent</td><td class="num-cell">100 min</td><td>0 &rarr; 30 km at 5 m/s</td></tr>
+                    <tr><td>Descent</td><td class="num-cell">33 min</td><td>30 km &rarr; 0 at 15 m/s</td></tr>
+                    <tr><td>Landed</td><td class="num-cell">180 min</td><td>Radar off, awaiting recovery</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deep-panel" id="deep-th-model" role="tabpanel">
+          <div class="equation-strip">
+            <div class="eq-box">
+              <span class="eq-label">Lumped Heat Balance</span>
+              <span class="eq-formula">C&middot;dT/dt = Q &minus; (T &minus; T<sub>&infin;</sub>) / R<sub>total</sub></span>
+            </div>
+            <div class="eq-box">
+              <span class="eq-label">Heat Path</span>
+              <span class="eq-formula">R<sub>total</sub> = R<sub>in</sub> + R<sub>wall</sub> + R<sub>out</sub>(z)</span>
+            </div>
+            <div class="eq-box">
+              <span class="eq-label">Outside Film</span>
+              <span class="eq-formula">R<sub>out</sub> = 1 / [(h<sub>conv</sub> + h<sub>rad</sub>)&middot;A<sub>out</sub>]</span>
+            </div>
+          </div>
+
+          <div class="sub-grid-2">
+            <div class="info-card">
+              <h4>Model Inputs</h4>
+              <ul class="clean-list" style="margin-bottom:0;">
+                <li>Core C = 880 J/K (aluminum core plate), T(0) = 20 &deg;C, dt = 1 s</li>
+                <li>R<sub>inside</sub> = 1.5 K/W; R<sub>wall</sub> = t<sub>w</sub> / (k<sub>EPS</sub>&middot;A<sub>mean</sub>) = 2.91 K/W</li>
+                <li>18 &times; 14 &times; 12 cm box, 15 mm EPS (k = 0.033 W/m&middot;K), A<sub>in</sub> = 0.127 m&sup2;, A<sub>out</sub> = 0.185 m&sup2;</li>
+                <li>Convection: Nu = 0.664&middot;Re<sup>1/2</sup>Pr<sup>1/3</sup> (laminar, Re &lt; 5&times;10<sup>5</sup>), L = 0.21 m; Sutherland's law for viscosity</li>
+                <li>Radiation linearized: h<sub>rad</sub> = 4&epsilon;&sigma;T<sub>&infin;</sub>&sup3;, &epsilon; = 0.90</li>
+                <li>NASA GRC atmosphere for T<sub>&infin;</sub>(z) and &rho;(z); solar neglected</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4>Simulation Loop</h4>
+              <ul class="clean-list" style="margin-bottom:0;">
+                <li>Each step: mission phase &rarr; altitude and air speed &rarr; atmosphere &rarr; heat load &rarr; outside film &rarr; R<sub>total</sub> &rarr; new core T</li>
+                <li>Runs once per power case; logs every 10 s until 180 min after landing</li>
+                <li>Also tracks energy used against the 74 Wh pack</li>
+                <li>Outputs: core min/max, a 0&ndash;45 &deg;C screen, and energy margin</li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="figure-block" style="margin-bottom:0;">
+            <div class="figure-frame fit-contain" style="aspect-ratio:1289/440;">
+              <img src="../images/grass-thermal-sim.jpg" alt="Simulated core temperature versus mission time for nominal and maximum power cases, staying within 0 to 45 degrees Celsius" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption">
+              <strong>FIG 05.</strong> Core temperature vs. mission time. Case A (nominal) bottoms out near 8 &deg;C just before landing; Case B (max power) peaks near 38 &deg;C early in ascent. Both stay inside the 0&ndash;45 &deg;C band while outside air drops to &minus;56 &deg;C.
+            </figcaption>
+          </figure>
+          <p class="note-callout">
+            <strong>Preliminary.</strong> This is a lumped first estimate. It has to be reconciled to the current PLA frame and BOM before it's used as a flight prediction, and verified with a powered cold-soak test.
+          </p>
+        </div>
+
+        <div class="deep-panel" id="deep-th-enclosure" role="tabpanel">
+          <div class="sub-grid-2">
+            <div>
+              <div class="table-wrap">
+                <table class="eng-table">
+                  <thead><tr><th></th><th>Open frame</th><th>Styrofoam box</th></tr></thead>
+                  <tbody>
+                    <tr><td>Mass</td><td>Set by frame material</td><td>Foam adds a fixed amount</td></tr>
+                    <tr class="governing-row"><td>Thermal</td><td>Electronics exposed to &minus;56 &deg;C air</td><td>Insulated from outside air</td></tr>
+                    <tr><td>Mounting &amp; access</td><td>Custom layout, easy on-site debugging</td><td>Limited to box shape; access through lid</td></tr>
+                    <tr><td>Protection</td><td>No built-in impact cushioning</td><td>Cushions impact</td></tr>
+                    <tr><td>Overheating risk</td><td>Low; heat escapes freely</td><td>Higher; heat is trapped</td></tr>
+                    <tr><td>Buoyancy</td><td>None</td><td>Floats</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.86rem; color:var(--ink-muted);">Selected: the foam box. The thermal model shows both power cases staying inside 0&ndash;45 &deg;C with roughly 8 &deg;C of margin, so its main risk, trapped heat, is covered while the box adds insulation and impact protection.</p>
+            </div>
+            <div class="figure-grid-2" style="grid-template-columns:1fr 1fr; margin:0;">
+              <figure class="figure-block">
+                <div class="figure-frame fit-contain">
+                  <img src="../images/grass-pathfinder-frame.jpg" alt="Open-frame pathfinder payload" onerror="this.style.display='none'" />
+                </div>
+                <figcaption class="figure-caption">Open frame (pathfinder)</figcaption>
+              </figure>
+              <figure class="figure-block">
+                <div class="figure-frame fit-contain">
+                  <img src="../images/grass-foam-box.jpg" alt="Electronics inside a Styrofoam box" onerror="this.style.display='none'" />
+                </div>
+                <figcaption class="figure-caption">Foam box</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="grass-recovery" data-nav="Structures &amp; Recovery">
+      <div class="container-article">
+        <span class="case-section-eyebrow">05 / Structures &amp; Recovery</span>
+        <h2 class="case-section-title">Getting the Data Back</h2>
+
+        <div class="sub-grid-2">
+          <div class="info-card">
+            <h4>Pathfinder Structures</h4>
+            <ul class="clean-list" style="margin-bottom:0;">
+              <li><strong>Modularity:</strong> avionics needed frequent on-site debugging, so shelves have zip-tie points for last-minute changes.</li>
+              <li><strong>Placement:</strong> heavier items low; tracking and antenna hardware and relevant sensors external, with antennas oriented correctly.</li>
+              <li><strong>Final design:</strong> will be custom to the flight hardware once the SDR configuration is settled.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>Parachutes</h4>
+            <ul class="clean-list" style="margin-bottom:12px;">
+              <li><strong>1 ft drogue:</strong> early descent; keeps the payload oriented before main release.</li>
+              <li><strong>4 ft main:</strong> held by a Jolly Logic Chute Release until 2,000 ft, then slows the final descent.</li>
+              <li><strong>Sizing:</strong> OpenRocket simulations of flight mass, canopy drag and deployment altitude, checked by hand.</li>
+            </ul>
+            <div class="eq-box"><span class="eq-label">Terminal-velocity hand check</span><span class="eq-formula">&frac12;&rho;v&sup2;C<sub>d</sub>A = mg &rarr; v = &radic;(2mg / &rho;C<sub>d</sub>A)</span></div>
+          </div>
+        </div>
+
+        <div class="sub-grid-2">
+          <div>
+            <span class="case-meta-label" style="margin-bottom:10px;">Triple-Redundant Tracking</span>
+            <div class="table-wrap">
+              <table class="eng-table">
+                <thead><tr><th>Tracker</th><th>Role</th><th>Link</th></tr></thead>
+                <tbody>
+                  <tr><td>RockBLOCK 9603</td><td>Iridium telemetry: GPS + flight data</td><td>Satellite</td></tr>
+                  <tr><td>SPOT</td><td>Independent satellite tracker</td><td>Satellite</td></tr>
+                  <tr><td>Featherweight</td><td>Off-the-shelf backup GPS tracker</td><td>Radio</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <span class="case-meta-label" style="margin:16px 0 10px;">Ground Tests</span>
+            <ul class="clean-list">
+              <li><strong>Line:</strong> the payload line must part at an impact force of no more than 50 lb, checked with a pull scale.</li>
+              <li><strong>Chute release:</strong> pack, set altitude, seal in a vacuum chamber, pull vacuum to simulate ascent, then vent to simulate descent.</li>
+              <li><strong>Drop test</strong> for landing-load margin.</li>
+            </ul>
+          </div>
+          <figure class="figure-block" style="margin:0;">
+            <div class="figure-frame fit-contain" style="aspect-ratio:552/662;">
+              <img src="../images/grass-habsim.jpg" alt="HABSim ensemble of predicted balloon tracks and landing probability contours" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>FIG 06.</strong> HABSim ensemble: hundreds of runs on NOAA GEFS forecasts (RK2 stepping, terrain-aware) become a cloud of landing sites with probability contours. It beat online predictors and is now the team's primary landing predictor.</figcaption>
+          </figure>
+        </div>
+
+        <div class="figure-grid-3">
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/grass-recovery-hw.jpg" alt="Jolly Logic chute release and a parachute" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Recovery hardware.</strong> Altitude-triggered chute release and main parachute.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/grass-pull-test.jpg" alt="Pull scale used to test the break force of the payload line" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Line pull test.</strong> Verifying the payload line parts at no more than 50 lb, as FAA Part 101 requires.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/grass-drop-test.jpg" alt="Drop test diagram: dropping from twice the height that matches landing speed" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Drop test.</strong> Dropping from twice the height that matches landing speed (h = v&sup2;/2g) onto concrete gives 2&times; landing energy for margin.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="grass-launch" data-nav="Launch Ops">
+      <div class="container-article">
+        <span class="case-section-eyebrow">06 / Launch Operations</span>
+        <h2 class="case-section-title">Greenland Concept of Operations</h2>
+
+        <div class="load-path-grid">
+          <div class="load-step"><span class="load-step-num">T&minus;12 WK+</span><div class="load-step-text">Permits &amp; partners: research permit, Danish CAA balloon authorization, Stanford Risk Mgmt / EH&amp;S / export control, local logistics</div></div>
+          <div class="load-step"><span class="load-step-num">T&minus;8 WK</span><div class="load-step-text">Ship &amp; book: helium in-country or by sea freight; balloons, chutes and Li batteries as DG cargo; SAR insurance</div></div>
+          <div class="load-step"><span class="load-step-num">T&minus;4 WK</span><div class="load-step-text">Model &amp; plan: site &ge; 5 km from aerodromes; recoverable vs. no-go zones; cold-soak test; Iridium as primary tracker</div></div>
+          <div class="load-step"><span class="load-step-num">T&minus;7 D</span><div class="load-step-text">Arrive &amp; notify: inventory He and gear; daily predictions; NOTAM with Naviair (Nuuk); share field plan</div></div>
+          <div class="load-step"><span class="load-step-num">T&minus;2 D</span><div class="load-step-text">Go / no-go: landing must be recoverable; co-leads + field safety lead call; daylight covers flight + recovery</div></div>
+          <div class="load-step"><span class="load-step-num">L&minus;0</span><div class="load-step-text">Launch: cold-weather PPE; call ATS per NOTAM; release and launch notice</div></div>
+          <div class="load-step"><span class="load-step-num">L+</span><div class="load-step-text">Track, recover in pre-cleared zones only; notify ATS; debrief and permit report</div></div>
+        </div>
+
+        <div class="sub-grid-2" style="margin-bottom:0;">
+          <div class="info-card">
+            <h4>Scrub Criteria (any one)</h4>
+            <ul class="clean-list" style="margin-bottom:0;">
+              <li><strong>Standard:</strong> precipitation at site &middot; visibility &lt; 5 mi &middot; cloud &gt; 50% &middot; ground winds &gt; 20 kt &middot; ATS or advisor says no</li>
+              <li><strong>Arctic:</strong> predicted landing on ice sheet, glacier, sea ice or water &middot; path into restricted airspace (e.g. Pituffik) or uncleared Nuuk TMA &middot; landing after daylight &middot; temperatures below hardware rating</li>
+              <li><strong>Recovery no-go:</strong> whiteout &middot; darkness &middot; wildlife &middot; beyond transport reach</li>
+            </ul>
+          </div>
+          <figure class="figure-block" style="margin:0;">
+            <div class="figure-frame">
+              <img src="../images/grass-launch-night.jpg" alt="SSI Balloons team filling a latex balloon by flashlight before a launch" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>FIG 07.</strong> Filling the latex balloon by flashlight during a pathfinder launch with the SSI Balloons team.</figcaption>
+          </figure>
+        </div>
+
+        <figure class="figure-block video-block portrait">
+          <video controls playsinline preload="none" poster="../images/grass-ascent-poster.jpg"><source src="../videos/grass-ascent.mp4" type="video/mp4" />Your browser does not support embedded video.</video>
+          <figcaption class="figure-caption"><strong>VIDEO.</strong> A pathfinder balloon climbing out after release, February 2026.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section wash-blush" id="grass-verification" data-nav="Verification">
+      <div class="container-article">
+        <span class="case-section-eyebrow">07 / Verification</span>
+        <h2 class="case-section-title">How Each Requirement Is Closed</h2>
+
+        <p style="font-size:0.95rem; color:var(--ink-muted); max-width:780px; margin:-8px 0 22px;">Each requirement is assigned to the subsystem that owns it and a method for showing it is met before the Greenland flight: analysis, ground test or inspection.</p>
+
+        <div class="table-wrap">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>Requirement</th>
+                <th>Owning subsystem</th>
+                <th>Verification method</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="code-cell">MR-1</td><td>Flight vehicle &amp; launch ops</td><td><strong>Analysis:</strong> balloon sizing and fill for a ~5 m/s ascent to &ge; 30 km burst</td></tr>
+              <tr><td class="code-cell">MR-2</td><td>Radar</td><td><strong>Test:</strong> bench check of both bands through the SDR and 45 MHz conversion chain</td></tr>
+              <tr><td class="code-cell">MR-3</td><td>Launch ops</td><td><strong>Analysis:</strong> HABSim ensemble predictions; site selection keeps the full ground track over homogeneous ice</td></tr>
+              <tr><td class="code-cell">MR-4</td><td>Avionics</td><td><strong>Test:</strong> GPS-timestamped logging of all sensors; IMU attitude to &plusmn;2&deg;</td></tr>
+              <tr><td class="code-cell">MR-5</td><td>Radar</td><td><strong>Analysis:</strong> link budget for &ge; 10 dB surface-echo SNR at 30 km; <strong>Test:</strong> transmit/receive isolation &ge; 30 dB</td></tr>
+              <tr class="governing-row"><td class="code-cell">MR-6</td><td>Recovery</td><td><strong>Test:</strong> line pull test (&le; 50 lb break force), vacuum-chamber chute release test, drop test; tracker flight tests</td></tr>
+              <tr><td class="code-cell">TH-1&ndash;9</td><td>Structures &amp; thermal</td><td><strong>Analysis:</strong> lumped transient thermal model, both power cases; <strong>Test:</strong> powered cold-soak</td></tr>
+              <tr><td class="code-cell">Launch</td><td>Launch ops</td><td><strong>Inspection:</strong> 4 lb mass check, FAA Part 101 / ICAO applicability, NOTAM, Stanford EH&amp;S review</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-grid-2" style="margin-top:28px; margin-bottom:0;">
+          <div class="info-card">
+            <h4>Status</h4>
+            <p style="font-size:0.9rem; color:var(--ink-muted); line-height:1.7;">The requirements baseline, experiment trades, system architecture, thermal design, recovery system and Greenland concept of operations are defined. Pathfinder flights have exercised the communications, tracking and recovery chain; radar integration is the next step.</p>
+          </div>
+          <div class="info-card">
+            <h4>Takeaways</h4>
+            <ul class="clean-list" style="margin-bottom:0;">
+              <li>Requirements flow down from the science, so every radar change ripples through mass, power, thermal and recovery.</li>
+              <li>Keeping the flowdown traceable to the measurement objective made those effects visible when the design changed.</li>
+              <li>Modeling before building let the thermal analysis drive the enclosure decision instead of trial and error.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="case-bottom-bar">
+    <div class="container-article case-bottom-inner">
+      <a class="case-nav-action" href="circumnavigate.html">&larr; Project Circumnavigate</a>
+      <a class="case-nav-action" href="../index.html#work">All Work</a>
+      <a class="case-nav-action" href="jetpack-labs.html">Next: Jetpack Labs &rarr;</a>
+    </div>
+    <p class="footer-copy" style="text-align:center; margin-top:28px;">&copy; <span data-year>2026</span> Michelle Zheng &middot; <a href="mailto:miczheng@stanford.edu">miczheng@stanford.edu</a></p>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/case-ascent.js"></script>
+</body>
+</html>

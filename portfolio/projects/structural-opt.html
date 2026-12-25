@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor-Driven Impulse Machine | Michelle Zheng</title>
+  <meta name="description" content="ME 104 motor-driven impulse machine: measured motor constants, a 400:1 gearbox and 3:1 pulley transmission, full load-path analysis and a 974 N·s load-frame test at 203 g." />
+  <meta property="og:title" content="Motor-Driven Impulse Machine | Michelle Zheng" />
+  <meta property="og:description" content="ME 104 motor-driven impulse machine: measured motor constants, a 400:1 gearbox and 3:1 pulley transmission, full load-path analysis and a 974 N·s load-frame test at 203 g." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1426'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='14' text-anchor='middle' fill='%23FFFFFF'%3EMZ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/case-ascent.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="case-header">
+    <div class="container-article case-header-inner">
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <a href="../index.html#work" class="case-back-btn">&larr; Selected Work</a>
+        <span class="case-breadcrumb-tag">06 / 06</span>
+      </div>
+      <nav class="case-jump-links" aria-label="Sections on this page">
+        <a href="#so-lift" class="case-jump-link">Design &amp; Analysis</a>
+        <a href="#so-takeaways" class="case-jump-link">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container-article">
+        <span class="case-kicker">Stanford ME 104 &middot; Mechanical Systems Design</span>
+        <h1 class="case-title">Motor-Driven Impulse Machine</h1>
+
+        <div class="tldr">
+          <div class="tldr-row"><span class="tldr-label">The project</span><p class="tldr-text">A minimum-mass machine that pushes on an MTS load frame for 10 s using only a small kit DC motor, graded on impulse per gram (ME 104, 4-person team, two weeks).</p></div>
+          <div class="tldr-row"><span class="tldr-label">My role</span><p class="tldr-text">Co-characterized the motor with teammates, ran the mechanism trade, sized the 400:1 gearbox and 3:1 pulley transmission, and led free-body diagrams and load equations for every part.</p></div>
+          <div class="tldr-row"><span class="tldr-label">Result</span><p class="tldr-text">974 N&middot;s at 203 g. The 54% shortfall from prediction was traced to gearbox efficiency at full load and an uncharacterized replacement motor.</p></div>
+        </div>
+
+        <figure class="figure-block">
+          <div class="figure-frame" style="aspect-ratio:1642/1190;">
+            <img src="../images/so-lift-cad.jpg" alt="CAD render of the impulse machine: gearmotor, pulley tower and walls on a round base" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="figure-caption"><strong>FIG 01.</strong> The impulse machine in CAD: the gearmotor winds string onto a capstan, and a 3:1 pulley system drives the rising box up into the load frame's pin coupler.</figcaption>
+        </figure>
+
+        <div class="highlight-strip">
+          <div class="highlight-card">
+            <span class="highlight-num">974 N&middot;s</span>
+            <p class="highlight-desc">Measured impulse at 203 g total mass</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">1.6 W</span>
+            <p class="highlight-desc">Motor's maximum-power point, found from our team's stall and no-load testing</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">400:1 &times; 3:1</span>
+            <p class="highlight-desc">Gearbox and pulley ratios that hold the motor at that point</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">318 N</span>
+            <p class="highlight-desc">Ideal push on the platen: 3 strands &times; 106 N string tension</p>
+          </div>
+        </div>
+
+        <div class="case-meta-grid">
+          <div>
+            <span class="case-meta-label">Role</span>
+            <span class="case-meta-val">Motor Characterization (shared), Transmission Design, Load Path Analysis</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Team</span>
+            <span class="case-meta-val">4 engineers, ~2 weeks</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Methods</span>
+            <span class="case-meta-val">DC Motor Testing, Trade Studies, FBDs, Inverse Sizing, Buckling, Static &amp; Buckling FEA, Load-Frame Testing</span>
+          </div>
+          <div>
+            <span class="case-meta-label">Design Target</span>
+            <span class="case-meta-val">FoS &ge; 2 on every failure mode at minimum mass</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section wash-mist" id="so-lift" data-nav="Design &amp; Analysis">
+      <div class="container-article">
+        <span class="case-section-eyebrow">01 / Design &amp; Analysis</span>
+        <h2 class="case-section-title">From Motor Curve to Load Frame</h2>
+
+        <div class="two-col-split">
+          <div class="prose">
+            <p>
+              The machine sits on the lower platen of an MTS load frame, under the pin coupler. Once the motor starts, a box rises until it presses against the coupler. The MTS then pulls the platens apart at a constant 0.005 m/s for 10 s while its load cell records force. The score is impulse, J = &int;F&nbsp;dt, against the machine's mass.
+            </p>
+            <p>
+              Because time and speed are both fixed, force is the only lever: F = &eta;P / v. All of the force comes from the motor, so the design problem becomes extracting the most power from it and delivering that power to the platen with as little loss and mass as possible.
+            </p>
+          </div>
+
+          <aside class="ownership-box">
+            <h3>My Role</h3>
+            <ul class="clean-list">
+              <li><strong>Motor characterization.</strong> With teammates, measured coil resistance, motor constant, friction torque and gearbox efficiency; used the results to set the operating point.</li>
+              <li><strong>Transmission.</strong> Ran the mechanism trade study and sized the gear ratio, capstan and pulley system.</li>
+              <li><strong>Load path.</strong> Led the free-body diagrams and load equations for every component, from the gearbox output to the legs, with teammates reviewing the analysis.</li>
+            </ul>
+            <p class="teammate-credit">
+              <strong>Team:</strong> Teammates led loss modeling, inverse sizing of the shafts, box and walls, material and catalog selection, and CAD and FEA. The whole team fabricated and tested.
+            </p>
+          </aside>
+        </div>
+
+        <div class="table-wrap" style="margin-top:8px;">
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>Requirement</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Stroke</td><td>50 mm (platen gap 150 &rarr; 200 mm)</td></tr>
+              <tr><td>Duration and speed</td><td>10 s at a constant 0.005 m/s</td></tr>
+              <tr><td>Power source</td><td>Provided DC motor and planetary gearbox kit only, &le; 2.5 V</td></tr>
+              <tr><td>Contact</td><td>Pin coupler and outer platen ring only</td></tr>
+              <tr class="governing-row"><td>Objective</td><td>Maximum impulse at minimum mass, ranked against the class</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="figure-grid-2" style="margin:32px 0 32px;">
+          <figure class="figure-block">
+            <div class="figure-frame">
+              <img src="../images/so-machine-built.jpg" alt="The finished impulse machine on a table: black printed tower and legs with the gearmotor mounted at the base" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Built.</strong> The finished machine at 203 g.</figcaption>
+          </figure>
+          <figure class="figure-block">
+            <div class="figure-frame fit-contain">
+              <img src="../images/so-mts-setup.jpg" alt="The MTS test system: lower platen, pin coupler and pin bore" onerror="this.style.display='none'" />
+            </div>
+            <figcaption class="figure-caption"><strong>Test interface.</strong> MTS lower platen, pin coupler and pin bore that set the geometry.</figcaption>
+          </figure>
+        </div>
+
+        <div class="deep-tabs" role="tablist" aria-label="Impulse machine analysis">
+          <button type="button" class="deep-tab-btn active" role="tab" aria-selected="true" data-deep-tab="motor">1. Motor</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="trans">2. Transmission</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="loads">3. Load Path</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="sizing">4. Sizing &amp; FEA</button>
+          <button type="button" class="deep-tab-btn" role="tab" aria-selected="false" data-deep-tab="test">5. Test</button>
+        </div>
+
+        <!-- 1. Motor -->
+        <div class="deep-panel active" id="deep-motor" role="tabpanel">
+          <div class="prose" style="margin-bottom:20px;">
+            <p>
+              A DC motor delivers maximum power at full voltage, half its stall torque and half its no-load speed. We were told the datasheet was unreliable, so we measured the three unknowns that set those limits: coil resistance R, motor constant k and internal friction torque T<sub>fric</sub>.
+            </p>
+          </div>
+          <div class="equation-strip">
+            <div class="eq-box">
+              <span class="eq-label">Voltage balance</span>
+              <span class="eq-formula">V = k&theta;&#775;<sub>m</sub> + iR</span>
+            </div>
+            <div class="eq-box">
+              <span class="eq-label">Torque balance</span>
+              <span class="eq-formula">T = ki &minus; T<sub>fric</sub></span>
+            </div>
+            <div class="eq-box">
+              <span class="eq-label">Max power</span>
+              <span class="eq-formula">&theta;&#775; = &frac12;&theta;&#775;<sub>nl</sub>, &nbsp;T = &frac12;T<sub>stall</sub></span>
+            </div>
+          </div>
+          <div class="two-col-split">
+            <div class="table-wrap">
+              <table class="eng-table">
+                <thead><tr><th>Test</th><th>Method</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>Stall</td><td>Rotor locked under a heavy weight, so there is no back EMF and V = iR. Swept 1&ndash;2.5 V, read current, averaged several trials</td><td class="num-cell">R = 0.78 &Omega;</td></tr>
+                  <tr><td>No load</td><td>At 2.5 V: i<sub>nl</sub> = 0.353 A; hand-timed output shaft at 10.3 rad/s &times; 100:1 &rarr; &theta;&#775;<sub>m</sub> &asymp; 1,030 rad/s. k = (V &minus; i<sub>nl</sub>R)/&theta;&#775;<sub>m</sub></td><td class="num-cell">k = 2.16 &times; 10<sup>&minus;3</sup> N&middot;m/A</td></tr>
+                  <tr><td>Friction</td><td>With no load, all torque goes to friction: T<sub>fric</sub> = k&middot;i<sub>nl</sub></td><td class="num-cell">0.76 mN&middot;m</td></tr>
+                  <tr><td>Gearbox</td><td>Known masses hung from a capstan set the output torque; measured current gave motor torque. &eta; = mgr / [N(ki &minus; T<sub>fric</sub>)]</td><td class="num-cell">&asymp; 0.90 per stage</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <table class="eng-table">
+                <thead><tr><th>At 2.5 V</th><th>Max</th><th>Operating (&frac12;)</th></tr></thead>
+                <tbody>
+                  <tr><td>Speed</td><td class="num-cell">1,033 rad/s</td><td class="num-cell">515 rad/s</td></tr>
+                  <tr><td>Torque</td><td class="num-cell">6.2 mN&middot;m</td><td class="num-cell">3.1 mN&middot;m</td></tr>
+                  <tr class="governing-row"><td>Power</td><td class="num-cell">&ndash;</td><td class="num-cell">1.6 W</td></tr>
+                </tbody>
+              </table>
+              <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:10px;">T<sub>stall</sub> = (k/R)V &minus; T<sub>fric</sub>; &theta;&#775;<sub>nl</sub> = V/k &minus; RT<sub>fric</sub>/k&sup2;. The predicted no-load speed matched the measured 1,030 rad/s, a check on all three constants.</p>
+            </div>
+          </div>
+          <div class="figure-grid-2" style="margin-top:24px;">
+            <figure class="figure-block">
+              <div class="figure-frame fit-contain">
+                <img src="../images/so-motor-rig.jpg" alt="Motor test rig clamped to the bench" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>Test rig.</strong> Motor and gearbox clamped for stall and no-load testing.</figcaption>
+            </figure>
+            <figure class="figure-block">
+              <div class="figure-frame fit-contain">
+                <img src="../images/so-motor-curve.jpg" alt="Motor torque and mechanical power versus speed, with the maximum-power point marked" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>Motor curve.</strong> Torque falls linearly with speed, so power peaks at half the no-load speed.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 2. Transmission -->
+        <div class="deep-panel" id="deep-trans" role="tabpanel">
+          <div class="table-wrap">
+            <table class="eng-table">
+              <thead><tr><th></th><th>Rack &amp; pinion</th><th>Lever / linkage</th><th>Lead screw</th><th>Pulley (selected)</th></tr></thead>
+              <tbody>
+                <tr><td>Force multiplier</td><td>Medium</td><td>High</td><td>Very high</td><td>Scales with strands</td></tr>
+                <tr><td>Ratio over stroke</td><td>Constant</td><td>Changes with angle</td><td>Constant</td><td>Constant</td></tr>
+                <tr><td>Load type</td><td>Tooth contact</td><td>Bending, asymmetric</td><td>Torsion + compression</td><td>Tension + compression</td></tr>
+                <tr><td>Friction loss</td><td>Every tooth contact</td><td>Low</td><td>High (sliding threads)</td><td>Low (bearings)</td></tr>
+                <tr><td>Tolerance sensitivity</td><td>High (printed teeth)</td><td>Medium</td><td>Medium</td><td>Low</td></tr>
+                <tr><td>Main risk</td><td>Skipped teeth</td><td>Angled push, complex FBDs</td><td>Twisting and buckling</td><td>String stretch</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose" style="margin:20px 0;">
+            <p>
+              A lever's ratio changes as it rotates, so the motor couldn't stay at its best speed through the stroke. A lead screw carries torque and the full push at once and loses a lot of power in its threads, and since F = &eta;P/v, that loss comes straight out of force. A pulley system gave a constant ratio, low friction on bearings and simple, symmetric FBDs.
+            </p>
+            <p>
+              I then worked backward from the platen. A 3:1 pulley means the string must reel in at 3 &times; 0.005 = 0.015 m/s. The gearbox turns 515 rad/s into &theta;&#775;<sub>m</sub>/N at the capstan, so the capstan radius is r<sub>c</sub> = 3v<sub>platen</sub>N / &theta;&#775;<sub>m</sub>. Repeating this for every ratio the kit allows:
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="eng-table">
+              <thead><tr><th>Gear ratio</th><th>Stages</th><th>Efficiency (0.90<sup>n</sup>)</th><th>Capstan radius</th><th>Fits output shaft?</th></tr></thead>
+              <tbody>
+                <tr><td>16:1 (4&middot;4)</td><td>2</td><td class="num-cell">0.81</td><td class="num-cell">0.5 mm</td><td>No</td></tr>
+                <tr><td>25:1 (5&middot;5)</td><td>2</td><td class="num-cell">0.81</td><td class="num-cell">0.7 mm</td><td>No</td></tr>
+                <tr><td>80:1 (4&middot;4&middot;5)</td><td>3</td><td class="num-cell">0.73</td><td class="num-cell">2.3 mm</td><td>No</td></tr>
+                <tr><td>100:1 (5&middot;5&middot;4)</td><td>3</td><td class="num-cell">0.73</td><td class="num-cell">2.9 mm</td><td>No</td></tr>
+                <tr class="governing-row"><td>400:1 (5&middot;5&middot;4&middot;4)</td><td>4</td><td class="num-cell">0.66</td><td class="num-cell">11.7 mm</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="equation-strip" style="margin-top:24px;">
+            <div class="eq-box">
+              <span class="eq-label">Capstan speed</span>
+              <span class="eq-formula">515 / 400 = 1.29 rad/s</span>
+            </div>
+            <div class="eq-box">
+              <span class="eq-label">Capstan radius</span>
+              <span class="eq-formula">r<sub>c</sub> = 0.015 / 1.29 = 11.7 mm</span>
+            </div>
+            <div class="eq-box">
+              <span class="eq-label">String tension and push</span>
+              <span class="eq-formula">T = 1.237 / 0.01165 &asymp; 106 N; &nbsp;F = 3T &asymp; 318 N</span>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--ink-muted); margin:-12px 0 0;">Only 400:1 gave a capstan larger than the gearbox output shaft. It costs about 10% of the power per extra stage, but a lower ratio would have needed many more pulley strands. The 318 N is the ideal push; with 0.66 gearbox efficiency the prediction was about 210 N.</p>
+        </div>
+
+        <!-- 3. Load path -->
+        <div class="deep-panel" id="deep-loads" role="tabpanel">
+          <div class="prose" style="margin-bottom:20px;">
+            <p>
+              I traced loads in two passes: the torque path from the gearbox to the capstan, then the force path from the string to the platen. Every load was kept as a multiple of the gearbox output torque &tau; or the string tension T, so the team could see how each part scaled before numbers went in.
+            </p>
+            <p>
+              <strong>Torque path.</strong> The gearbox output, spring pin, coupler and drive shaft are in series, so at steady speed each carries the full &tau; = 400 &times; 3.09 mN&middot;m = 1.237 N&middot;m (ideal gearbox, conservative). The stock spring pin is rated about 1.0 N&middot;m, a factor of safety of 0.8, so we replaced it. The gearbox housing reacts the same torque into two M3 screws 20 mm from the shaft: about 31 N each against a 3,500 N rating.
+            </p>
+            <p>
+              <strong>Force path.</strong> Each top pulley carries two strands (2T); the bottom pulley plus the string's tie-off bracket give the three strands (3T) that lift the box. The legs are splayed 30&deg; from vertical to clear the platen's no-contact zone, which adds 16% to their load.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="eng-table">
+              <thead><tr><th>Part</th><th>Load</th><th>Design value</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>Spring pin, coupler</td><td>&tau;</td><td class="num-cell">1.237 N&middot;m</td><td>Torsion</td></tr>
+                <tr><td>String</td><td>T = &tau; / r<sub>c</sub></td><td class="num-cell">106 N</td><td>Tension</td></tr>
+                <tr class="governing-row"><td>Top shaft</td><td>4T</td><td class="num-cell">425 N</td><td>3-point bending</td></tr>
+                <tr><td>Each wall</td><td>2T</td><td class="num-cell">212 N</td><td>Compression</td></tr>
+                <tr><td>Bottom shaft</td><td>3T</td><td class="num-cell">318 N</td><td>3-point bending</td></tr>
+                <tr><td>Each box side</td><td>3/2 T</td><td class="num-cell">159 N</td><td>Compression, buckling</td></tr>
+                <tr><td>Pin coupler</td><td>3T</td><td class="num-cell">318 N</td><td>Contact</td></tr>
+                <tr><td>Each leg</td><td>2T / cos 30&deg;</td><td class="num-cell">245 N</td><td>Compression, bending</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="figure-grid-2" style="margin-top:24px;">
+            <figure class="figure-block">
+              <div class="figure-frame fit-contain">
+                <img src="../images/so-fbd-capstan.jpg" alt="Hand-drawn FBD of the capstan: motor torque balanced by string tension, and the gearbox mount screws reacting the torque" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>Capstan.</strong> Output torque becomes string tension; mount screws react the torque.</figcaption>
+            </figure>
+            <figure class="figure-block">
+              <div class="figure-frame fit-contain">
+                <img src="../images/so-fbd-top.jpg" alt="Hand-drawn FBDs of the top pulleys and shaft: 2T per pulley, 4T on the shaft, 2T into each wall" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>Top pulleys.</strong> 2T per pulley, 4T on the shaft, 2T into each wall.</figcaption>
+            </figure>
+            <figure class="figure-block">
+              <div class="figure-frame fit-contain">
+                <img src="../images/so-fbd-box.jpg" alt="Hand-drawn FBD of the rising box: 3/2 T in each side, 3T pushing on the pin coupler" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>Rising box.</strong> 3/2 T compression in each side; 3T on the pin coupler.</figcaption>
+            </figure>
+            <figure class="figure-block">
+              <div class="figure-frame fit-contain">
+                <img src="../images/so-fbd-base.jpg" alt="Hand-drawn FBD of the base: walls carrying 2T down into legs angled 30 degrees" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>Base.</strong> 2T per wall into legs at 30&deg;: F<sub>leg</sub> = 2T / cos&nbsp;&theta;.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 4. Sizing & FEA (team) -->
+        <div class="deep-panel" id="deep-sizing" role="tabpanel">
+          <div class="prose" style="margin-bottom:20px;">
+            <p>
+              Teammates sized each part from these loads at a factor of safety of 2. The shafts are in three-point bending: setting peak stress to S<sub>y</sub>/FoS gives D = (16F<sub>w</sub>&ell;&middot;FoS / &pi;S<sub>y</sub>)<sup>1/3</sup>, about 5 mm in carbon steel for both. The walls and box sides share geometry and failure modes, so one analysis covered compression at the slot (the smallest section) and buckling of each side of the slot as a pinned-pinned column. That gave 4 &times; 20 mm walls and 2.9 &times; 18.5 mm box sides.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="eng-table">
+              <thead><tr><th>Part</th><th>Requirement</th><th>Selection</th><th>Margin</th></tr></thead>
+              <tbody>
+                <tr><td>String</td><td>Break strength &gt; FoS&middot;T = 212 N; small diameter, low stretch</td><td>Dyneema fishing line</td><td>&ndash;</td></tr>
+                <tr><td>Bearings</td><td>5 mm bore; radial 2T&middot;FoS = 424 N</td><td>Shielded 440C SS, 5 &times; 9 &times; 3 mm</td><td>Rated 424 N (95 lb)</td></tr>
+                <tr><td>Mount screws</td><td>31 N per screw</td><td>M3 A2-70</td><td>FoS &asymp; 100</td></tr>
+                <tr><td>Spring pin</td><td>1.237 N&middot;m torsion</td><td>Replaced stock pin (FoS 0.8)</td><td>&ndash;</td></tr>
+                <tr><td>Coupler</td><td>1.237 N&middot;m torsion</td><td>Printed PLA, 5.35 N&middot;m capacity</td><td>FoS 4.3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose" style="margin:20px 0;">
+            <p>
+              FEA used plain PLA properties with separation contacts. Stress in the box and walls was mostly axial and uniform across the thin sections, matching the hand analysis, with some bending near the legs that the flange limited. In buckling, the box sides failed in plane first and the wall legs first, both as the hand analysis predicted, with a factor of safety above 2. The box study was run at 244 N, an earlier load estimate based on 0.77 gearbox efficiency.
+            </p>
+          </div>
+          <div class="figure-grid-2">
+            <figure class="figure-block">
+              <div class="figure-frame fit-contain">
+                <img src="../images/so-fea-box-stress.jpg" alt="FEA von Mises stress in the rising box" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>Box stress.</strong> Mostly axial, uniform across the sides.</figcaption>
+            </figure>
+            <figure class="figure-block">
+              <div class="figure-frame fit-contain">
+                <img src="../images/so-fea-walls-stress.jpg" alt="FEA von Mises stress in the walls and legs" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>Wall stress.</strong> Axial, with local bending near the legs.</figcaption>
+            </figure>
+            <figure class="figure-block">
+              <div class="figure-frame fit-contain">
+                <img src="../images/so-lift-fea-box.jpg" alt="FEA buckling mode of the box" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>Box buckling.</strong> First mode: in-plane buckling of the sides.</figcaption>
+            </figure>
+            <figure class="figure-block">
+              <div class="figure-frame fit-contain">
+                <img src="../images/so-lift-fea-walls.jpg" alt="FEA buckling mode of the walls and legs" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>Wall buckling.</strong> First mode in the legs; FoS &gt; 2.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 5. Test -->
+        <div class="deep-panel" id="deep-test" role="tabpanel">
+          <div class="two-col-split">
+            <figure class="figure-block" style="margin:0;">
+              <div class="figure-frame fit-contain" style="aspect-ratio:875/656;">
+                <img src="../images/so-test-curve.jpg" alt="Load-frame force versus displacement: ramp to about 110 N by 25 mm, plateau near 120 N, drop at 48 mm. Mass 203 g, impulse 974 N·s" onerror="this.style.display='none'" />
+              </div>
+              <figcaption class="figure-caption"><strong>FIG 02.</strong> Measured force vs. platen displacement on the MTS.</figcaption>
+            </figure>
+            <div class="prose">
+              <p>
+                <strong>0&ndash;12 mm:</strong> steep ramp while the string and structure stretch. The motor runs above 515 rad/s here, so it makes less torque.<br />
+                <strong>12&ndash;25 mm:</strong> slower rise as the stretch settles.<br />
+                <strong>25&ndash;47 mm:</strong> plateau at about 110&ndash;124 N, with the motor held near 515 rad/s by the kinematics.<br />
+                <strong>~48 mm:</strong> the stroke ends and contact is lost.
+              </p>
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-top:24px;">
+            <table class="eng-table">
+              <thead><tr><th></th><th>Predicted</th><th>Measured</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td>Platen force</td><td class="num-cell">&asymp; 210 N</td><td class="num-cell">&asymp; 120 N</td><td class="num-cell">&minus;43%</td></tr>
+                <tr class="governing-row"><td>Impulse</td><td class="num-cell">&asymp; 2,100 N&middot;s</td><td class="num-cell">974 N&middot;s</td><td class="num-cell">&minus;54%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose" style="margin-top:20px;">
+            <p>
+              <strong>Root causes.</strong> The original motor burned out on test day, and the replacement was never characterized. Gearbox efficiency was measured at light load but the gearbox ran at full load, where losses are higher. String stretch cost the first quarter of the stroke. And friction losses in the bearings and shaft slots were left out of the prediction. The plateau confirms the kinematics held the motor at its intended speed; the force at that speed was lower than predicted.
+            </p>
+          </div>
+          <figure class="figure-block video-block portrait">
+          <video controls playsinline preload="none" poster="../images/impulse-test-poster.jpg"><source src="../videos/impulse-test.mp4" type="video/mp4" />Your browser does not support embedded video.</video>
+          <figcaption class="figure-caption"><strong>VIDEO.</strong> The load-frame test: the box rises into the pin coupler and the MTS pulls the platens apart for 10 s.</figcaption>
+        </figure>
+        </div>
+
+        <figure class="figure-block video-block">
+          <video controls playsinline preload="none" poster="../images/impulse-design-review-poster.jpg"><source src="../videos/impulse-design-review.mp4" type="video/mp4" />Your browser does not support embedded video.</video>
+          <figcaption class="figure-caption"><strong>VIDEO.</strong> Team design review (8.5 min), recorded before the build. Its 90 g and 2,440 N&middot;s figures are pre-build estimates; the measured result was 974 N&middot;s at 203 g.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section wash-blush" id="so-takeaways" data-nav="Results">
+      <div class="container-article">
+        <span class="case-section-eyebrow">02 / Results</span>
+        <h2 class="case-section-title">Results &amp; Takeaways</h2>
+
+        <div class="challenges-grid">
+          <article class="challenge-card">
+            <span class="challenge-num">01</span>
+            <h3>Measure the Motor First</h3>
+            <p>Characterizing the motor turned an unreliable datasheet into three constants that set the whole design: the operating point, the gear ratio and the capstan radius. The predicted no-load speed matching the measured one gave confidence before anything was built.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">02</span>
+            <h3>Test at Operating Conditions</h3>
+            <p>The impulse machine reached 974 N&middot;s at 203 g, 54% below prediction. The biggest causes were a gearbox efficiency measured at light load and a replacement motor that was never characterized. Next time: test efficiency at full load, pretension the string and budget for friction losses.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-num">03</span>
+            <h3>Keep Loads Symbolic</h3>
+            <p>Writing every load as a multiple of &tau; or T meant one number, the 1.237 N&middot;m gearbox output, set the whole structure. When the efficiency estimate changed, every part's load updated at once, and the slender box sides and wall legs buckled first in FEA, as the hand analysis predicted.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="case-bottom-bar">
+    <div class="container-article case-bottom-inner">
+      <a class="case-nav-action" href="curling-robot.html">&larr; Autonomous Curling Robot</a>
+      <a class="case-nav-action" href="../index.html#work">All Work</a>
+      <a class="case-nav-action" href="nfac.html">Next: NFAC Fan Blade Test Fixture &rarr;</a>
+    </div>
+    <p class="footer-copy" style="text-align:center; margin-top:28px;">&copy; <span data-year>2026</span> Michelle Zheng &middot; <a href="mailto:miczheng@stanford.edu">miczheng@stanford.edu</a></p>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/case-ascent.js"></script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michelle Zheng | Mechanical &amp; Aerospace Engineering Portfolio</title>
+  <meta name="description" content="Mechanical engineering and aerospace hardware portfolio of Michelle Zheng, Stanford University." />
+  <meta property="og:title" content="Michelle Zheng | Engineering Portfolio" />
+  <meta property="og:description" content="Mechanical Engineering | Aeronautics &amp; Astronautics | Stanford University" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1426'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='14' text-anchor='middle' fill='%23FFFFFF'%3EMZ%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/ascent.css" />
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to work</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Michelle Zheng</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about-me" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Internships</a>
+        <a href="projects/leadership.html" class="nav-link">Leadership</a>
+        <a href="#work" class="nav-link" data-jump-tab="selected">Selected Work</a>
+        <a href="#work" class="nav-link" data-jump-tab="sidequests">More Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Intro: video in the background, photo and text on top -->
+    <section class="intro intro-bg" id="about" aria-label="Introduction">
+      <div class="intro-bg-media" aria-hidden="true">
+        <img src="images/hero-reel-poster.jpg" alt="" class="intro-bg-poster" />
+        <video class="intro-bg-video" autoplay muted loop playsinline preload="auto" poster="images/hero-reel-poster.jpg" tabindex="-1">
+          <source src="videos/hero-reel.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="intro-bg-overlay" aria-hidden="true"></div>
+
+      <div class="container intro-grid">
+        <div class="intro-text">
+          <h1 class="intro-title"><span class="t-light">Hi, I'm</span> <span class="t-bold">Michelle!</span></h1>
+          <p class="intro-sub"><span class="seg">Mechanical Engineering</span><span class="sep">|</span><span class="seg">Aeronautics &amp; Astronautics</span><span class="sep">|</span><span class="seg">Stanford University</span></p>
+          <div class="intro-actions">
+            <a href="#work" class="btn-primary">Explore Work &darr;</a>
+            <a href="#contact" class="btn-ghost">Let's Connect</a>
+          </div>
+        </div>
+
+        <figure class="intro-photo">
+          <img src="images/intro-portrait.jpg" alt="Michelle Zheng at Blue Origin in front of a Blue Moon lander mockup" onerror="this.style.display='none'" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. About -->
+    <section class="about-band" id="about-me" aria-label="About">
+      <div class="container about-band-inner">
+        <h2 class="band-label">About</h2>
+        <p class="about-band-text">I'm a Mechanical Engineering and Aeronautics &amp; Astronautics student at Stanford. There's so much meaningful work to be done that I've never been able to commit to just one problem &mdash; so I've found myself drawn to the engineering that helps many of them get solved: the test fixtures, thermal models, and integration work that ambitious projects stand on. I've been lucky to do that integrating payloads onto rockets at Blue Origin, testing 3D-printing materials at Stratasys, adapting high-altitude balloons for scientific research, and co-leading the Stanford Student Space Initiative, supporting 400+ students building hardware. It means I get to be a small part of so many different stories.</p>
+        <a class="about-more-link" href="projects/leadership.html">Read about my leadership &rarr;</a>
+      </div>
+    </section>
+
+    <!-- 2b. Prior internships -->
+    <section class="about-band exp-band" id="experience" aria-label="Prior internships">
+      <div class="container about-band-inner">
+        <h2 class="band-label">Prior Internships</h2>
+        <ul class="exp-logos" aria-label="Internships">
+          <li><img src="images/logo-blue-origin-white.png" alt="Blue Origin" /></li>
+          <li><img src="images/logo-stratasys-white.png" alt="Stratasys" /></li>
+          <li><img src="images/logo-drive-medical-white.png" alt="Drive Medical" /></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Work -->
+    <section class="portfolio-section" id="work">
+      <div class="container">
+        <div class="portfolio-header">
+          <h2 class="section-title mega-title" aria-label="Work"><span class="mt-outline" aria-hidden="true">Work</span><span class="mt-fill" aria-hidden="true">Work</span></h2>
+
+          <div class="segmented-tabs" role="tablist" aria-label="Portfolio categories">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-selected" id="tab-selected" data-tab="selected">
+              Selected Work (6)
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-sidequests" id="tab-sidequests" data-tab="sidequests">
+              More Projects (9)
+            </button>
+          </div>
+        </div>
+
+        <!-- SELECTED WORK: each card links to its project page in projects/ -->
+        <div class="tab-panel active" id="panel-selected" role="tabpanel" aria-labelledby="tab-selected">
+          <div class="feature-list">
+            <article class="feature-panel">
+              <a class="feature-media" href="projects/nfac.html" tabindex="-1" aria-hidden="true"><img src="images/nfac-team-fans.jpg" alt="The project team standing in front of the NFAC drive fans" loading="lazy" /></a>
+              <div class="feature-body">
+                <span class="feature-eyebrow">Featured &middot; In Progress &middot; ME 170A/B &times; NASA Ames NFAC</span>
+                <span class="feature-num">01</span>
+                <h3 class="feature-title"><a href="projects/nfac.html">NFAC Fan Blade Test Fixture</a></h3>
+                <p class="feature-sub">Self-standing 2,500 lbf welded steel test fixture for off-hub acceptance testing of the 108 new composite fan blades at NASA Ames&rsquo; NFAC. Currently in detailed design.</p>
+                
+                <div class="feature-actions">
+                  <a class="btn-primary" href="projects/nfac.html">View Project &rarr;</a>
+                  <span class="feature-note">Systems Engineer &amp; Frame Designer</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="feature-panel">
+              <a class="feature-media" href="projects/circumnavigate.html" tabindex="-1" aria-hidden="true"><img src="images/circumnavigate.jpg" alt="Circumnavigate tracker board hanging above its string of solar cells" loading="lazy" /></a>
+              <div class="feature-body">
+                
+                <span class="feature-num">02</span>
+                <h3 class="feature-title"><a href="projects/circumnavigate.html">Project Circumnavigate</a></h3>
+                <p class="feature-sub">Stanford's first balloon to circle the Earth: SSI-119 flew 94+ days and five laps. I worked on balloon materials testing, payload sizing, assembly and international flight compliance.</p>
+                <div class="card-tags"><span class="card-tag">Materials testing</span><span class="card-tag">Payload sizing</span><span class="card-tag">Launch ops</span></div>
+                <div class="feature-actions">
+                  <a class="btn-primary" href="projects/circumnavigate.html">View Project &rarr;</a>
+                  
+                </div>
+              </div>
+            </article>
+
+            <article class="feature-panel">
+              <a class="feature-media" href="projects/grass.html" tabindex="-1" aria-hidden="true"><img src="images/grass-launch-night.jpg" alt="SSI Balloons team filling a latex balloon at night before launch" loading="lazy" /></a>
+              <div class="feature-body">
+                
+                <span class="feature-num">03</span>
+                <h3 class="feature-title"><a href="projects/grass.html">Glacial Radar &amp; Stratospheric Sounder (GRASS)</a></h3>
+                <p class="feature-sub">A 0&ndash;30 km balloon radar experiment testing whether Earth's ice sheets can be sounded from orbit. I worked on requirements, thermal, recovery and Greenland launch planning with Stanford's Radio Glaciology Lab.</p>
+                <div class="card-tags"><span class="card-tag">Requirements flowdown</span><span class="card-tag">Thermal model</span><span class="card-tag">Recovery</span></div>
+                <div class="feature-actions">
+                  <a class="btn-primary" href="projects/grass.html">View Project &rarr;</a>
+                  
+                </div>
+              </div>
+            </article>
+
+            <article class="feature-panel">
+              <a class="feature-media" href="projects/jetpack-labs.html" tabindex="-1" aria-hidden="true"><span class="card-badge">Interactive tool inside</span><img src="images/jetpack-explorer.jpg" alt="Rendering of the Jetpack Labs pod docked to a GEO satellite" loading="lazy" /></a>
+              <div class="feature-body">
+                
+                <span class="feature-num">04</span>
+                <h3 class="feature-title"><a href="projects/jetpack-labs.html">Jetpack Labs (AA 261)</a></h3>
+                <p class="feature-sub">A satellite-servicing startup founded and pitched to an investor at N47 as the AA 261 final exam. I sized the 458 kg servicing pod and built a tool that screens all 568 tracked satellites in geostationary orbit.</p>
+                <div class="card-tags"><span class="card-tag">Spacecraft sizing</span><span class="card-tag">Propellant budgets</span><span class="card-tag">Startup pitch</span></div>
+                <div class="feature-actions">
+                  <a class="btn-primary" href="projects/jetpack-labs.html">View Project &rarr;</a>
+                  
+                </div>
+              </div>
+            </article>
+
+            <article class="feature-panel">
+              <a class="feature-media" href="projects/curling-robot.html" tabindex="-1" aria-hidden="true"><img src="images/card-curling.jpg" alt="The curling robot driving down the arena toward the house" loading="lazy" /></a>
+              <div class="feature-body">
+                
+                <span class="feature-num">05</span>
+                <h3 class="feature-title"><a href="projects/curling-robot.html">Autonomous Curling Robot</a></h3>
+                <p class="feature-sub">Autonomous robot for a head-to-head curling tournament: IR beacon scanning, gyro heading hold, PD line following and gravity-ramp puck delivery on two Arduinos (ME 210).</p>
+                <div class="card-tags"><span class="card-tag">Mechatronics</span><span class="card-tag">Sensor fusion</span><span class="card-tag">PD control</span></div>
+                <div class="feature-actions">
+                  <a class="btn-primary" href="projects/curling-robot.html">View Project &rarr;</a>
+                  
+                </div>
+              </div>
+            </article>
+
+            <article class="feature-panel">
+              <a class="feature-media tall" href="projects/structural-opt.html" tabindex="-1" aria-hidden="true"><img src="images/impulse-clean.jpg" alt="The finished impulse machine on a steel lab bench: black printed tower and legs with the gearmotor and capstan at the base" loading="lazy" /></a>
+              <div class="feature-body">
+                
+                <span class="feature-num">06</span>
+                <h3 class="feature-title"><a href="projects/structural-opt.html">Motor-Driven Impulse Machine</a></h3>
+                <p class="feature-sub">A minimum-mass machine that pushes against a load frame for 10 s using a small kit motor. With my team I characterized the motor; I sized the 400:1 gearbox and 3:1 pulley transmission and led the free-body diagrams for every load path. Our machine delivered 974 N&middot;s at 203 g (ME 104).</p>
+                <div class="card-tags"><span class="card-tag">Motor characterization</span><span class="card-tag">Transmission design</span><span class="card-tag">FBDs</span></div>
+                <div class="feature-actions">
+                  <a class="btn-primary" href="projects/structural-opt.html">View Project &rarr;</a>
+                  
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- MORE PROJECTS: open a modal (content lives in assets/js/main.js) -->
+        <div class="tab-panel" id="panel-sidequests" role="tabpanel" aria-labelledby="tab-sidequests">
+          <div class="gallery-grid-3">
+            <article class="sidequest-card" data-modal="tbw" tabindex="0" role="button" aria-label="Open Truss-Braced Wing Regional Jet">
+              <div class="photo-frame">
+                <div class="schematic-fallback">
+                  <svg viewBox="0 0 132 84" fill="none" stroke="#26304F" stroke-width="1.1" aria-hidden="true">
+                    <path d="M20 42 L112 42" />
+                    <path d="M66 24 L66 60" stroke="#3662D6" />
+                    <path d="M58 42 L50 56 M74 42 L82 56" stroke-dasharray="2 2" />
+                  </svg>
+                </div>
+                <img src="images/card-tbw.jpg" alt="CAD render of the truss-braced wing regional jet against a dusk sky" onerror="this.style.display='none'" />
+              </div>
+              <h3 class="card-title">Truss-Braced Wing Regional Jet</h3>
+              <p class="card-subtitle">Conceptual design of a 90-seat, high-aspect-ratio regional jet, carried through aerodynamics, propulsion, loads, stability and field performance over three design revisions (AA 141).</p>
+            </article>
+
+            <a class="sidequest-card" href="projects/thermal-modeling.html" aria-label="Open Payload Thermal Modeling project page">
+              <div class="photo-frame">
+                <div class="schematic-fallback">
+                  <svg viewBox="0 0 132 84" fill="none" stroke="#26304F" stroke-width="1.1" aria-hidden="true">
+                    <rect x="42" y="18" width="48" height="48" rx="4" />
+                    <rect x="53" y="29" width="26" height="26" rx="2" stroke="#3662D6" stroke-dasharray="2 2" />
+                  </svg>
+                </div>
+                <img src="images/card-thermal.jpg" alt="Simulated temperature field through the foam payload cross-section at 9 km" onerror="this.style.display='none'" />
+              </div>
+              <h3 class="card-title">Payload Thermal Modeling</h3>
+              <p class="card-subtitle">Open-source 3D transient FEM (Gmsh + FEniCSx) with altitude-dependent boundary conditions (ME 123).</p>
+              <span class="card-page-link">Full project page &rarr;</span>
+            </a>
+
+            <article class="sidequest-card" data-modal="truss" tabindex="0" role="button" aria-label="Open Minimum-Mass Truss">
+              <div class="photo-frame fit-contain">
+                <div class="schematic-fallback">
+                  <svg viewBox="0 0 132 84" fill="none" stroke="#26304F" stroke-width="1.1" aria-hidden="true">
+                    <polygon points="30,64 66,20 102,64" />
+                    <line x1="66" y1="20" x2="66" y2="64" stroke="#3662D6" stroke-dasharray="3 3" />
+                  </svg>
+                </div>
+                <img src="images/structural-opt.jpg" alt="CAD render of the two-strut minimum-mass truss" onerror="this.style.display='none'" />
+              </div>
+              <h3 class="card-title">Minimum-Mass Truss</h3>
+              <p class="card-subtitle">1st place in the cohort for structural efficiency: a 13 g printed truss that held 1,763 N against a 200 N requirement (0.678 FoS/g, ME 104).</p>
+            </article>
+
+            <article class="sidequest-card" data-modal="theater" tabindex="0" role="button" aria-label="Open Mechanical Theater">
+              <div class="photo-frame fit-dark">
+                <div class="schematic-fallback">
+                  <svg viewBox="0 0 132 84" fill="none" stroke="#3662D6" stroke-width="1.1" aria-hidden="true">
+                    <circle cx="52" cy="42" r="15" />
+                    <circle cx="80" cy="42" r="11" stroke="#26304F" />
+                  </svg>
+                </div>
+                <img src="images/sidequest-theater.jpg" alt="Mechanical theater, final machine" onerror="this.style.display='none'" />
+              </div>
+              <h3 class="card-title">Mechanical Theater</h3>
+              <p class="card-subtitle">Designed and fabricated a weight-powered mechanical theater using escapements, pulleys, and gears.</p>
+            </article>
+
+            <article class="sidequest-card" data-modal="rocket" tabindex="0" role="button" aria-label="Open High Powered Rocket">
+              <div class="photo-frame">
+                <div class="schematic-fallback">
+                  <svg viewBox="0 0 132 84" fill="none" stroke="#26304F" stroke-width="1.1" aria-hidden="true">
+                    <path d="M66 16 L75 38 L75 62 L57 62 L57 38 Z" />
+                    <path d="M57 50 L48 64 L57 62 M75 50 L84 64 L75 62" stroke="#3662D6" />
+                  </svg>
+                </div>
+                <img src="images/sidequest-rocket.jpg" alt="Michelle's L1 rocket lifting off the pad on a plume of smoke" onerror="this.style.display='none'" />
+              </div>
+              <h3 class="card-title">High Powered Rocket</h3>
+              <p class="card-subtitle">Level 1 certification build flown on an H135W motor with SSI Rockets.</p>
+            </article>
+
+            <article class="sidequest-card" data-modal="kerf" tabindex="0" role="button" aria-label="Open Kerf-Cut Wood">
+              <div class="photo-frame">
+                <div class="schematic-fallback">
+                  <svg viewBox="0 0 132 84" fill="none" stroke="#26304F" stroke-width="1.1" aria-hidden="true">
+                    <path d="M26 28 L106 28 M26 42 L106 42 M26 56 L106 56" stroke-dasharray="9 6" />
+                  </svg>
+                </div>
+                <img src="images/sidequest-kerf.jpg" alt="Kerf-cut Duron panel resting on the acrylic test bench with a laser-cut ruler" onerror="this.style.display='none'" />
+              </div>
+              <h3 class="card-title">Kerf-Cut Wood</h3>
+              <p class="card-subtitle">Testing and FEA to predict directional bending in kerf-cut panels.</p>
+            </article>
+
+            <article class="sidequest-card" data-modal="dormbell" tabindex="0" role="button" aria-label="Open Dorm-Bell">
+              <div class="photo-frame">
+                <div class="schematic-fallback">
+                  <svg viewBox="0 0 132 84" fill="none" stroke="#3662D6" stroke-width="1.1" aria-hidden="true">
+                    <path d="M44 56 C44 30 88 30 88 56 Z" />
+                    <circle cx="66" cy="61" r="3.5" fill="#26304F" stroke="none" />
+                  </svg>
+                </div>
+                <img src="images/sidequest-dormbell.jpg" alt="Polished bronze Dorm-Bell with brass handle and aluminum bracket" onerror="this.style.display='none'" />
+              </div>
+              <h3 class="card-title">Dorm-Bell</h3>
+              <p class="card-subtitle">Sand-cast bronze bell with lathe-turned brass handles, polished to a mirror finish.</p>
+            </article>
+
+            <article class="sidequest-card" data-modal="refabricate" tabindex="0" role="button" aria-label="Open REFABRICATE">
+              <div class="photo-frame">
+                <div class="schematic-fallback">
+                  <svg viewBox="0 0 132 84" fill="none" stroke="#3662D6" stroke-width="1.1" aria-hidden="true">
+                    <rect x="38" y="22" width="56" height="40" rx="4" />
+                    <path d="M38 35 L94 35 M38 49 L94 49 M56 22 L56 62 M76 22 L76 62" stroke="#26304F" stroke-opacity="0.55" />
+                  </svg>
+                </div>
+                <img src="images/sidequest-refabricate.jpg" alt="Shredded scrap cotton filling" onerror="this.style.display='none'" />
+              </div>
+              <h3 class="card-title">REFABRICATE</h3>
+              <p class="card-subtitle">Scrap-cotton puffer fill trials for Ghanaian fashion brand Ade Dehye.</p>
+            </article>
+
+            <article class="sidequest-card" data-modal="lebloon" tabindex="0" role="button" aria-label="Open LeBloon">
+              <div class="photo-frame">
+                <div class="schematic-fallback">
+                  <svg viewBox="0 0 132 84" fill="none" stroke="#26304F" stroke-width="1.1" aria-hidden="true">
+                    <circle cx="66" cy="32" r="17" stroke="#3662D6" />
+                    <line x1="66" y1="49" x2="66" y2="66" stroke-dasharray="2 2" />
+                  </svg>
+                </div>
+                <img src="images/sidequest-lebloon.jpg" alt="A figure in a letterman jacket riding a balloon payload in the stratosphere" onerror="this.style.display='none'" />
+              </div>
+              <h3 class="card-title">LeBloon</h3>
+              <p class="card-subtitle">Sending LeBron&rsquo;s Ken doll to the stratosphere on a stable, trackable, recoverable balloon payload.</p>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. Contact -->
+  <footer class="site-footer" id="contact">
+    <svg class="footer-orbit" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M -80 260 Q 720 40 1520 240" fill="none" stroke="#26304F" stroke-width="1" stroke-opacity="0.28" />
+      <path d="M -80 295 Q 720 90 1520 280" fill="none" stroke="#3662D6" stroke-width="0.9" stroke-dasharray="4 6" stroke-opacity="0.35" />
+    </svg>
+
+    <div class="container footer-inner">
+      <h2 class="footer-heading" aria-label="Let's Connect"><span class="fh-word" aria-hidden="true">Let's</span> <span class="fh-word" aria-hidden="true">Connect</span></h2>
+
+      <div class="footer-actions">
+        <a href="mailto:miczheng@stanford.edu" class="btn-primary">miczheng@stanford.edu</a>
+        <button type="button" class="btn-outline" id="copyEmailBtn" data-email="miczheng@stanford.edu">Copy Email</button>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/miczheng/" target="_blank" rel="noopener" class="footer-text-link">LinkedIn &#8599;</a>
+      </div>
+
+      <p class="footer-copy">&copy; <span data-year>2026</span> Michelle Zheng</p>
+    </div>
+  </footer>
+
+  <!-- More Projects modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal-media" id="modalMedia">
+        <div class="schematic-fallback">
+          <svg viewBox="0 0 132 84" fill="none" stroke="#26304F" stroke-width="1.1" aria-hidden="true">
+            <ellipse cx="66" cy="42" rx="48" ry="20" stroke-dasharray="3 3" />
+            <circle cx="66" cy="42" r="10" stroke="#3662D6" />
+          </svg>
+        </div>
+        <img id="modalImg" src="" alt="" onerror="this.style.display='none'" />
+      </div>
+      <div class="modal-header-row">
+        <h3 class="modal-title" id="modalTitle"></h3>
+      </div>
+      <p class="modal-role" id="modalRole"></p>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/ascent.js"></script>
+</body>
+</html>
